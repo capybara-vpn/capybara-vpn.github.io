@@ -1,6 +1,6 @@
 ---
 import GuideLayout from '../layouts/GuideLayout.astro';
-import { site } from '../data/site';
+import { site, facts } from '../data/site';
 import { lastModifiedDate } from '../lib/dates';
 
 const title = 'Статус серверов Capybara VPN — живая проверка';
@@ -57,6 +57,10 @@ const gameServers: Server[] = [
   { flag: '🎮', name: 'Нидерланды — игровой', host: 'nlh2.moordox.com', proto: 'Hysteria2 · QUIC', speed: '10 Гбит/с' },
 ];
 const autoCount = 11;
+// Probe points on this page (main + game + auto) — not the same number as
+// the service's total locations, which lives in site.facts and is stated
+// separately on the page to keep /fakty/ the single source of truth.
+const probeTotal = mainServers.length + gameServers.length + autoCount;
 ---
 
 <GuideLayout
@@ -106,10 +110,17 @@ const autoCount = 11;
           <p class="mt-1 whitespace-nowrap text-[10px] uppercase tracking-[0.06em] text-ink-3 sm:text-[11px] sm:tracking-[0.1em]">не отвечают</p>
         </div>
         <div class="hairline rounded-2xl bg-surface-2/70 px-1 py-3.5 text-center sm:px-3">
-          <p class="display text-[24px] text-ink sm:text-[26px]">{mainServers.length + gameServers.length + autoCount}</p>
-          <p class="mt-1 whitespace-nowrap text-[10px] uppercase tracking-[0.06em] text-ink-3 sm:text-[11px] sm:tracking-[0.1em]">всего</p>
+          <p class="display text-[24px] text-ink sm:text-[26px]">{probeTotal}</p>
+          <p class="mt-1 whitespace-nowrap text-[10px] uppercase tracking-[0.06em] text-ink-3 sm:text-[11px] sm:tracking-[0.1em]">точек здесь</p>
         </div>
       </div>
+      {/* Числа не должны спорить с /fakty/ (арбитр цифр): в сервисе 38
+          локаций, а «всего» на этой странице — только проверяемые точки. */}
+      <p class="mt-4 text-[13.5px] leading-relaxed text-ink-2">
+        В сервисе {facts.locations} локаций — полный список открывается в
+        клиенте. На этой странице собраны {probeTotal} точек подключения,
+        статус которых можно проверить напрямую из браузера.
+      </p>
     </div>
 
     <!-- main list -->
