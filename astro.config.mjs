@@ -151,6 +151,11 @@ function llmsFullPlugin() {
       'astro:build:done': async ({ dir, logger }) => {
         const { readFile, writeFile } = await import('node:fs/promises');
         const path = await import('node:path');
+        // dir is a file:// URL; on Windows its pathname is "/C:/..." and
+        // path.join() over it produced "C:\C:\..." (ENOENT). fileURLToPath
+        // gives a real OS path on both platforms.
+        const { fileURLToPath } = await import('node:url');
+        const outDir = fileURLToPath(dir);
         const chunks = [
           '# Capybara VPN — полный текст сайта',
           '',
@@ -165,7 +170,7 @@ function llmsFullPlugin() {
         ];
         for (const [file, title] of LLMS_PAGES) {
           try {
-            const html = await readFile(path.join(dir.pathname, file), 'utf8');
+            const html = await readFile(path.join(outDir, file), 'utf8');
             const md = htmlToMarkdown(html);
             if (!md) continue;
             // Markdown-версия страницы по тому же URL-пути (/ios/ -> /ios.md):
@@ -173,7 +178,7 @@ function llmsFullPlugin() {
             const slug = file.replace(/index\.html$/, '').replace(/\/$/, '');
             const mdName = slug ? `${slug}.md` : 'index.md';
             await writeFile(
-              path.join(dir.pathname, mdName),
+              path.join(outDir, mdName),
               `# ${title}\n\n${md}\n`,
               'utf8'
             );
@@ -183,11 +188,11 @@ function llmsFullPlugin() {
               md,
               ''
             );
-          } catch {
-            logger.warn(`llms-full: не удалось прочитать ${file}`);
+          } catch (e) {
+            logger.warn(`llms-full: ${file}: ${e && e.message ? e.message : e}`);
           }
         }
-        await writeFile(path.join(dir.pathname, 'llms-full.txt'), chunks.join('\n'), 'utf8');
+        await writeFile(path.join(outDir, 'llms-full.txt'), chunks.join('\n'), 'utf8');
         logger.info('llms-full.txt готов');
       },
     },
