@@ -68,8 +68,11 @@ import { withBase } from '../lib/url';
         data-destination="browser"
       >
         <Icon name="globe" class="h-4 w-4" />
+        {/* Two mutually exclusive labels: display:none removes a span from
+            the accessibility tree, so the accessible name never doubles into
+            «Подключиться Подключить» (audit 2026-11-28). */}
         <span class="hidden min-[480px]:inline">Подключиться</span>
-        <span class="min-[480px]:sr-only">Подключить</span>
+        <span class="min-[480px]:hidden">Подключить</span>
         <span class="sr-only"> — Capybara VPN</span>
       </a>
 

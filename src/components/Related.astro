@@ -36,6 +36,10 @@ const items = [...relatedPaths, ...fill.map((g) => g.href)]
           >
             <span class="min-w-0">
               <span class="block text-[15px] font-semibold tracking-tight text-ink">{g.title}</span>
+              {/* Screen-reader/текстовый слой: title и note в DOM идут подряд,
+                  без разделителя они слипаются в «Как выбрать локацию 38
+                  вариантов…». Визуально это две строки — разделитель скрыт. */}
+              <span class="sr-only"> — </span>
               <span class="mt-0.5 block text-[13px] text-ink-3">{g.note}</span>
             </span>
             <span class="text-brand transition-transform group-hover:translate-x-1" aria-hidden="true">

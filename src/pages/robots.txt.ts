@@ -11,6 +11,14 @@ import { site } from '../data/site';
  * so they are gone. The .md mirrors and the llms files are free to crawl;
  * the search index keeps them out by cleaner means than robots.txt:
  * they are not in the sitemap (see the sitemap filter in astro.config.mjs).
+ *
+ * The two most "page-like" text files, /pricing.md and /llms.txt, also get
+ * `X-Robots-Tag: noindex` via a Cloudflare Transform Rule — GitHub Pages
+ * cannot set custom headers (owner decision, 2026-11-28). It is a header,
+ * not a robots.txt Disallow: GPTBot and PerplexityBot honor Disallow and
+ * would stop reading the GEO layer. For the same reason the footer no
+ * longer links to /pricing.md (40+ internal links made it the likeliest
+ * text file to be indexed); the file itself stays up for AI agents.
  */
 export async function GET() {
   const lines = [
