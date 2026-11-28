@@ -48,8 +48,11 @@ import { b } from '../lib/url';
         data-destination="browser"
       >
         <Icon name="globe" class="h-5 w-5" />
-        <span class="sm:hidden">Подключить</span>
-        <span class="hidden sm:inline">Продолжить в браузере</span>
+        {/* One label in the DOM: dual viewport-span pairs glue into
+            «Подключить Продолжить в браузере» in the text layer AI crawlers
+            read (audit follow-up, 2026-11-28). The button is full-width on
+            mobile, so the long form fits everywhere. */}
+        Продолжить в браузере
         <span class="sr-only"> — Capybara VPN</span>
       </a>
       <a
@@ -62,8 +65,7 @@ import { b } from '../lib/url';
         data-destination="telegram"
       >
         <Icon name="telegram" class="h-5 w-5" />
-        <span class="sm:hidden">В Telegram</span>
-        <span class="hidden sm:inline">Открыть в Telegram</span>
+        Открыть в Telegram
         <span class="sr-only"> — Capybara VPN</span>
       </a>
     </div>

@@ -24,6 +24,10 @@ export async function GET() {
   const lines = [
     '# Everything on this site may be crawled. No exceptions.',
     '# Text mirrors of the pages: /llms.txt (summary), /llms-full.txt (full).',
+    '# /pricing.md and /llms.txt carry X-Robots-Tag: noindex via a Cloudflare',
+    '# transform rule (owner, 2026-11-28) — they stay crawlable for AI agents',
+    '# but are kept out of the search index. No robots.txt Disallow: GPTBot',
+    '# and PerplexityBot honor it and would stop reading the mirrors.',
     '',
     'User-agent: *',
     'Allow: /',
