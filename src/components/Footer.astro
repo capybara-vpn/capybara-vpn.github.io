@@ -142,13 +142,9 @@ const groupKeys = Object.keys(GROUPS) as Group[];
         <a href={withBase('/refund/')} class="underline decoration-line-strong underline-offset-4 transition-colors hover:text-ink">Возврат</a>
         <a href={withBase('/contacts/')} class="underline decoration-line-strong underline-offset-4 transition-colors hover:text-ink">Контакты</a>
         <a href={withBase('/status/')} class="underline decoration-line-strong underline-offset-4 transition-colors hover:text-ink">Статус серверов</a>
-        <a
-          href={withBase('/pricing.md')}
-          class="underline decoration-line-strong underline-offset-4 transition-colors hover:text-ink"
-          title="Тарифы в Markdown — для ИИ-агентов и покупающих ботов"
-        >
-          Тарифы в Markdown
-        </a>
+        {/* /pricing.md intentionally not linked (owner, 2026-11-28): 40+
+            internal links made it the likeliest text file to land in the
+            search index. The file stays up for AI agents via llms.txt. */}
       </div>
     </div>
   </div>
