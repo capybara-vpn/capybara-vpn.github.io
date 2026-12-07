@@ -821,8 +821,10 @@ details.footer-col[open] .footer-body {
 
 #hero-window {
   transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-  transform-style: preserve-3d;
-  will-change: transform;
+  /* No transform-style: preserve-3d here: combined with the card's
+     overflow:hidden, Firefox drops inline SVG descendants (flags,
+     sparkline) when repainting the tilted subtree on hover. The
+     perspective() function in the transform itself suffices. */
 }
 
 /* Guide table of contents (built by the inline script in GuideLayout) */
