@@ -694,6 +694,9 @@ html.menu-open, html.menu-open body {
 }
 #header-search { animation: search-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) both; transform-origin: right center; }
 #search-results-wrap { animation: search-drop 0.25s ease both; }
+/* Scrollable list without a visible scrollbar (wheel/touch/keys still work) */
+#search-results { scrollbar-width: none; }
+#search-results::-webkit-scrollbar { display: none; }
 /* !important: Tailwind's utilities layer (lg:flex etc.) outranks the
    components layer these rules live in. */
 html.search-open #search-open { display: none !important; }
