@@ -28,6 +28,7 @@ const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   btn?.addEventListener('click', () => {
     set(root.dataset.theme === 'dark' ? 'light' : 'dark');
     track('theme_toggle', { to: root.dataset.theme || '?' });
+    trackYm('theme_toggle', { to: root.dataset.theme || '?' });
   });
 }
 
@@ -39,6 +40,7 @@ const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     menu?.classList.toggle('open', v);
     document.documentElement.classList.toggle('menu-open', v);
     btn?.setAttribute('aria-expanded', String(v));
+    if (v) menu?.querySelector<HTMLElement>('a')?.focus();
   };
   btn?.addEventListener('click', () => open(!menu?.classList.contains('open')));
   menu?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => open(false)));
@@ -46,6 +48,23 @@ const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (e.key === 'Escape' && menu?.classList.contains('open')) {
       open(false);
       btn?.focus();
+      return;
+    }
+    // Focus trap while the sheet is open: Tab cycles inside the menu.
+    if (e.key === 'Tab' && menu?.classList.contains('open')) {
+      const items = [...menu.querySelectorAll<HTMLElement>('a[href], button')].filter(
+        (el) => el.offsetParent !== null
+      );
+      if (!items.length) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
     }
   });
 }
@@ -69,6 +88,157 @@ function trackYm(name: string, params: Record<string, string> = {}) {
   } catch {
     /* noop */
   }
+}
+
+/* ---------- site search (header button, "/" or Ctrl/Cmd+K) ---------- */
+{
+  interface SearchEntry {
+    url: string;
+    title: string;
+    heading: string;
+    headings: string;
+    text: string;
+  }
+  const searchWrap = document.getElementById('header-search');
+  const resultsWrap = document.getElementById('search-results-wrap');
+  const input = document.getElementById('search-input') as HTMLInputElement | null;
+  const results = document.getElementById('search-results');
+  const openBtn = document.getElementById('search-open');
+  const basePath = (import.meta.env.BASE_URL ?? '/').replace(/\/$/, '');
+  let entries: SearchEntry[] | null = null;
+  let trackedOpen = false;
+
+  async function loadIndex(): Promise<SearchEntry[]> {
+    if (entries) return entries;
+    const res = await fetch(`${basePath}/search-index.json`);
+    entries = (await res.json()) as SearchEntry[];
+    return entries;
+  }
+
+  function snippet(text: string, tokens: string[]): string {
+    const lower = text.toLowerCase();
+    let idx = -1;
+    for (const tok of tokens) {
+      const i = lower.indexOf(tok);
+      if (i >= 0 && (idx < 0 || i < idx)) idx = i;
+    }
+    if (idx < 0) return text.slice(0, 160);
+    const start = Math.max(0, idx - 60);
+    return `${start > 0 ? '…' : ''}${text.slice(start, start + 180)}…`;
+  }
+
+  async function render(query: string) {
+    if (!results) return;
+    const tokens = query.toLowerCase().split(/\s+/).filter((t) => t.length >= 2);
+    results.innerHTML = '';
+    if (!tokens.length) {
+      resultsWrap?.classList.add('hidden');
+      return;
+    }
+    const data = await loadIndex();
+    const scored = data
+      .map((e) => {
+        const title = e.title.toLowerCase();
+        const heading = e.heading.toLowerCase();
+        const heads = e.headings.toLowerCase();
+        const text = e.text.toLowerCase();
+        let score = 0;
+        for (const tok of tokens) {
+          if (title.includes(tok)) score += 12;
+          if (heading.includes(tok)) score += 6;
+          if (heads.includes(tok)) score += 4;
+          score += Math.min(text.split(tok).length - 1, 10);
+        }
+        return { e, score };
+      })
+      .filter((s) => s.score > 0)
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 8);
+    resultsWrap?.classList.remove('hidden');
+    if (!scored.length) {
+      const li = document.createElement('li');
+      li.className = 'px-3 py-2 text-[13.5px] text-ink-3';
+      li.textContent = 'Ничего не нашлось. Попробуйте другие слова — например, название устройства или «белые списки».';
+      results.appendChild(li);
+      return;
+    }
+    for (const { e } of scored) {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.href = `${basePath}${e.url}`;
+      a.className = 'block rounded-xl px-3 py-2.5 transition-colors hover:bg-surface-2 focus-visible:bg-surface-2';
+      const titleEl = document.createElement('span');
+      titleEl.className = 'block text-[14.5px] font-semibold text-ink';
+      titleEl.textContent = e.heading || e.title;
+      const snip = document.createElement('span');
+      snip.className = 'mt-0.5 line-clamp-2 block text-[13px] leading-relaxed text-ink-2';
+      snip.textContent = snippet(e.text, tokens);
+      a.appendChild(titleEl);
+      a.appendChild(snip);
+      li.appendChild(a);
+      results.appendChild(li);
+    }
+  }
+
+  function setOpen(v: boolean) {
+    if (!searchWrap || !input) return;
+    searchWrap.classList.toggle('hidden', !v);
+    searchWrap.classList.toggle('flex', v);
+    document.documentElement.classList.toggle('search-open', v);
+    if (v) {
+      if (!trackedOpen) {
+        trackedOpen = true;
+        track('search_open', {});
+        trackYm('search_open', {});
+      }
+      input.value = '';
+      results && (results.innerHTML = '');
+      resultsWrap?.classList.add('hidden');
+      input.focus();
+    } else {
+      resultsWrap?.classList.add('hidden');
+      openBtn?.focus();
+    }
+  }
+
+  openBtn?.addEventListener('click', () => setOpen(true));
+  document.getElementById('search-close')?.addEventListener('click', () => setOpen(false));
+  input?.addEventListener('input', () => {
+    void render(input.value);
+  });
+  input?.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      track('search_used', { query: input.value.trim().slice(0, 40) });
+      trackYm('search_used', { query: input.value.trim().slice(0, 40) });
+      const first = results?.querySelector<HTMLAnchorElement>('a');
+      if (first) window.location.href = first.href;
+    }
+  });
+  results?.addEventListener('click', (e) => {
+    const a = (e.target as HTMLElement).closest('a');
+    if (!a) return;
+    let path = a.href;
+    try {
+      path = new URL(a.href).pathname;
+    } catch {
+      /* keep raw href */
+    }
+    track('search_result_click', { url: path });
+    trackYm('search_result_click', { url: path });
+  });
+  document.addEventListener('keydown', (e) => {
+    const t = e.target as HTMLElement | null;
+    const typing = !!t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable);
+    const isOpen = searchWrap && !searchWrap.classList.contains('hidden');
+    if (e.key === 'Escape' && isOpen) {
+      setOpen(false);
+      return;
+    }
+    if ((e.key === '/' && !typing) || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k')) {
+      e.preventDefault();
+      setOpen(true);
+    }
+  });
 }
 
 /* ---------- header ---------- */
@@ -160,6 +330,7 @@ document.querySelectorAll<HTMLDetailsElement>('details.faq').forEach((d) => {
     if (d.open) {
       const q = d.querySelector('summary')?.textContent?.trim().slice(0, 80) || 'faq';
       track('faq_open', { question: q });
+      trackYm('faq_open', { question: q });
     }
   });
   d.addEventListener('click', (e) => {
@@ -201,6 +372,7 @@ const onScrollDepth = () => {
       fired.add(d);
       track('scroll_depth', { depth: `${d}` });
       track(`scroll_${d}`, {});
+      trackYm('scroll_depth', { depth: `${d}` });
     }
   }
   // reading progress bar shares the rAF slot
@@ -255,6 +427,88 @@ if (!reduced && window.matchMedia('(pointer: fine)').matches) {
     },
     { passive: true }
   );
+}
+
+/* ---------- active nav item ---------- */
+{
+  const path = window.location.pathname;
+  document
+    .querySelectorAll<HTMLAnchorElement>('#site-header nav a, #mobile-menu nav a')
+    .forEach((a) => {
+      try {
+        if (new URL(a.href).pathname === path) a.setAttribute('aria-current', 'page');
+      } catch {
+        /* href without a resolvable URL — skip */
+      }
+    });
+}
+
+/* ---------- magnetic primary buttons (fine pointer only) ---------- */
+if (!reduced && window.matchMedia('(pointer: fine)').matches) {
+  document.querySelectorAll<HTMLElement>('.btn-primary').forEach((btn) => {
+    btn.classList.add('btn-magnetic');
+    btn.addEventListener('pointermove', (e) => {
+      const r = btn.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      btn.style.transform = `translate(${(x * 6).toFixed(1)}px, ${(-1 + y * 4).toFixed(1)}px)`;
+    });
+    btn.addEventListener('pointerleave', () => {
+      btn.style.transform = '';
+    });
+  });
+}
+
+/* ---------- hero location selector (demo, no network probes) ---------- */
+{
+  const rows = document.querySelectorAll<HTMLButtonElement>('.hero-loc');
+  rows.forEach((row) => {
+    row.addEventListener('click', () => {
+      const loc = row.dataset.loc || '?';
+      track('location_select', { loc });
+      trackYm('location_select', { loc });
+      rows.forEach((r) => {
+        const active = r === row;
+        r.setAttribute('aria-pressed', String(active));
+        const stateEl = r.querySelector<HTMLElement>('.hero-state');
+        if (stateEl) {
+          stateEl.textContent = active ? 'выбрано' : '';
+          stateEl.classList.toggle('text-brand', active);
+          stateEl.classList.toggle('text-ink-3', !active);
+        }
+      });
+    });
+  });
+}
+
+/* ---------- back-to-top + hero window tilt ---------- */
+{
+  const toTop = document.getElementById('to-top');
+  const onScrollTop = () => toTop?.classList.toggle('is-visible', window.scrollY > 700);
+  onScrollTop();
+  window.addEventListener('scroll', onScrollTop, { passive: true });
+  toTop?.addEventListener('click', () =>
+    window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' })
+  );
+
+  const win = document.getElementById('hero-window');
+  const hero = document.getElementById('hero');
+  if (win && hero && !reduced && window.matchMedia('(pointer: fine)').matches) {
+    let tiltRaf = 0;
+    hero.addEventListener('pointermove', (e) => {
+      if (tiltRaf) return;
+      tiltRaf = requestAnimationFrame(() => {
+        tiltRaf = 0;
+        const r = hero.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        win.style.transform = `perspective(1100px) rotateX(${(-y * 3.2).toFixed(2)}deg) rotateY(${(x * 4.2).toFixed(2)}deg)`;
+      });
+    });
+    hero.addEventListener('pointerleave', () => {
+      win.style.transform = '';
+    });
+  }
 }
 
 /* ---------- mobile sticky CTA visibility ---------- */
@@ -441,15 +695,15 @@ function setBannerVisible(visible: boolean) {
   // bottom strip of the screen, so the sticky bar steps aside while the
   // choice is pending.
   document.documentElement.classList.toggle('has-consent', visible);
-  // The "Cookie" pill only makes sense once a choice has been made.
-  document.getElementById('consent-manage-wrap')?.classList.toggle('hidden', visible);
+  // The footer "Настройки cookie" link only makes sense once a choice has
+  // been made — while the banner is up it would be a dead duplicate control.
+  document.getElementById('consent-manage')?.classList.toggle('hidden', visible);
 }
 
 function declineConsent(event: string) {
   writeSessionDecline();
   applyConsent('denied');
   setBannerVisible(false);
-  returnFocusToManage();
   track(event, {});
 }
 
@@ -464,7 +718,6 @@ document.getElementById('consent-accept')?.addEventListener('click', () => {
   writeStoredConsent('granted');
   applyConsent('granted');
   setBannerVisible(false);
-  returnFocusToManage();
   track('consent_granted', {});
 });
 document.getElementById('consent-decline')?.addEventListener('click', () => {
@@ -476,23 +729,10 @@ document.addEventListener('keydown', (e) => {
     declineConsent('consent_escape');
   }
 });
-// Tapping the page itself dismisses the bar as "not now" — the choice stays
-// available through the Cookie pill.
-document.addEventListener(
-  'click',
-  (e) => {
-    if (!banner || banner.classList.contains('hidden')) return;
-    const t = e.target as Node | null;
-    if (!t || banner.contains(t)) return;
-    if (document.getElementById('consent-manage')?.contains(t)) return;
-    declineConsent('consent_dismissed');
-  },
-  true
-);
+// No outside-click dismissal: an accidental tap anywhere recorded a
+// "decline" and yanked focus elsewhere. The bar is non-modal, so
+// it can simply stay until the visitor picks a button (or Esc).
 
-function returnFocusToManage() {
-  document.getElementById('consent-manage')?.focus();
-}
 document.getElementById('consent-manage')?.addEventListener('click', () => {
   try {
     localStorage.removeItem(CONSENT_KEY);

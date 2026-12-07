@@ -13,8 +13,10 @@ import Logo from './Logo.astro';
   <div class="ambient left-1/2 top-1/2 h-[480px] w-[min(820px,100vw)] -translate-x-1/2 -translate-y-1/2" style="background: var(--glow)" aria-hidden="true"></div>
   <div class="dotgrid absolute inset-0 opacity-60" aria-hidden="true"></div>
 
-  <div class="reveal relative mx-auto flex max-w-3xl flex-col items-center px-4 py-24 text-center sm:px-6 lg:py-32">
-    <Logo class="h-24 w-24 rounded-full object-cover shadow-[0_24px_70px_-22px_rgba(96,161,163,0.32)] ring-1 ring-line-strong sm:h-28 sm:w-28" alt={site.logo.alt} large />
+  <div class="reveal relative mx-auto flex max-w-3xl flex-col items-center px-4 py-20 text-center sm:px-6 lg:py-28">
+    <span class="border-conic relative block rounded-full p-[3px]">
+      <Logo class="block h-24 w-24 rounded-full object-cover shadow-[0_24px_70px_-22px_rgba(96,161,163,0.32)] sm:h-28 sm:w-28" alt={site.logo.alt} large />
+    </span>
     <h2 id="final-title" class="display mt-8 text-[clamp(2rem,1.2rem+3vw,3.4rem)] text-ink">
       Попробуйте Capybara сегодня
     </h2>
@@ -27,7 +29,7 @@ import Logo from './Logo.astro';
         href={site.browserUrl}
         target="_blank"
         rel="noopener noreferrer sponsored nofollow"
-        class="btn btn-primary px-8 py-4 text-[16px]"
+        class="btn btn-primary btn-shine px-8 py-4 text-[16px]"
         data-cta
         data-placement="final"
         data-destination="browser"

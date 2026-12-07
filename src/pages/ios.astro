@@ -1,5 +1,7 @@
 ---
 import GuideLayout from '../layouts/GuideLayout.astro';
+import ClientSteps from '../components/ClientSteps.astro';
+import DeviceFrame from '../components/DeviceFrame.astro';
 import { site } from '../data/site';
 import { b } from '../lib/url';
 import { lastModifiedDate } from '../lib/dates';
@@ -83,6 +85,18 @@ const faqs = [
   summary="Подключение на iPhone и iPad занимает около пяти минут: выбираете устройство в сервисе, получаете готовую ссылку для VPN-клиента и включаете соединение."
   faqs={faqs}
 >
+  <ClientSteps client="клиент" />
+
+  <DeviceFrame variant="phone" />
+
+  <h2>Сначала установите VPN-клиент</h2>
+  <p>
+    Соединение держит отдельная программа на iPhone или iPad — VPN-клиент. Установите любой, который
+    умеет добавлять подписку по ссылке: например, <strong>Streisand</strong> или <strong><a href={`${b}/happ/`}>Happ</a></strong> —
+    их можно найти в App Store по названию. Дальше всё одинаково для любого такого клиента:
+    сервис выдаёт готовую ссылку, вы вставляете её в клиент — и больше ничего настраивать не нужно.
+  </p>
+
   <h2>Шаг 1. Откройте сайт сервиса</h2>
   <p>
     Перейдите на <a href={`${b}/`}>сайт Capybara VPN</a> в Safari. Ничего

@@ -1,0 +1,32 @@
+---
+import Icon from './Icon.astro';
+import type { IconName } from '../lib/icon';
+
+interface Props {
+  /** Client name shown in step 2, e.g. "Happ". */
+  client?: string;
+}
+const { client = 'ваш VPN-клиент' } = Astro.props;
+
+const steps: { icon: IconName; title: string; text: string }[] = [
+  { icon: 'globe', title: 'Получите ссылку', text: 'В сервисе: первый день — 10 ГБ бесплатно, карта не нужна.' },
+  { icon: 'device', title: `Откройте ${client}`, text: 'Установите клиент, который добавляет подписку по ссылке.' },
+  { icon: 'server', title: 'Добавьте подписку', text: 'Вставьте ссылку целиком — серверы появятся сами.' },
+  { icon: 'bolt', title: 'Включите соединение', text: 'Выберите локацию из 38 — и пользуйтесь.' },
+];
+---
+
+<ol class="not-prose reveal grid grid-cols-2 gap-2.5 lg:grid-cols-4" aria-label="Как подключается VPN: четыре шага">
+  {
+    steps.map((s, i) => (
+      <li class="card spot relative overflow-hidden p-4">
+        <span class="display absolute right-3 top-2 text-[22px] text-brand/25" aria-hidden="true">{i + 1}</span>
+        <span class="icon-wrap flex h-9 w-9 items-center justify-center rounded-xl border border-brand/25 bg-brand-soft text-brand">
+          <Icon name={s.icon} class="h-4.5 w-4.5" />
+        </span>
+        <p class="mt-3 text-[13.5px] font-semibold leading-snug text-ink">{s.title}</p>
+        <p class="mt-1 text-[12.5px] leading-relaxed text-ink-2">{s.text}</p>
+      </li>
+    ))
+  }
+</ol>

@@ -2,11 +2,12 @@
 import { withBase } from '../lib/url';
 import { site, plans } from '../data/site';
 import Icon from './Icon.astro';
+import DeviceSelector from './DeviceSelector.astro';
 
 const fmt = (n: number) => `${n.toLocaleString('ru-RU')} ₽`;
 ---
 
-<section id="pricing" class="relative mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-28" aria-labelledby="pricing-title">
+<section id="pricing" class="relative mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:py-24" aria-labelledby="pricing-title">
   <div class="ambient left-1/2 top-24 h-[380px] w-[min(720px,100vw)] -translate-x-1/2" style="background: var(--glow)" aria-hidden="true"></div>
 
   <div class="reveal relative mx-auto max-w-2xl text-center">
@@ -20,7 +21,8 @@ const fmt = (n: number) => `${n.toLocaleString('ru-RU')} ₽`;
     </p>
   </div>
 
-  <div class="relative mt-14 grid gap-4 lg:grid-cols-3 lg:items-stretch">
+  <DeviceSelector />
+  <div class="relative mt-10 grid gap-4 lg:grid-cols-3 lg:items-stretch">
     {
       plans.map((p, i) => (
         <article
@@ -31,6 +33,7 @@ const fmt = (n: number) => `${n.toLocaleString('ru-RU')} ₽`;
               : 'card-hover spot',
           ]}
           style={`--reveal-delay:${i * 90}ms`}
+          data-plan-card={p.id}
           aria-label={`Тариф ${p.days} дней за ${p.price} рублей`}
         >
           {p.featured && (
@@ -54,11 +57,11 @@ const fmt = (n: number) => `${n.toLocaleString('ru-RU')} ₽`;
           </div>
 
           <p class="display mt-5 whitespace-nowrap text-[44px] leading-none text-ink">
-            <span data-count={p.price}>{p.price.toLocaleString('ru-RU')}</span><span class="ml-1 font-sans text-[0.55em] font-semibold align-baseline">₽</span>
+            <span data-count={p.price} data-price-for={p.id}>{p.price.toLocaleString('ru-RU')}</span><span class="ml-1 font-sans text-[0.55em] font-semibold align-baseline">₽</span>
           </p>
           <p class="mt-2.5 text-[13.5px] text-ink-3">
-            {p.per30Label}
-            {p.savings > 0 && <span> · экономия {fmt(p.savings)}</span>}
+            <span data-per30-for={p.id}>{p.per30Label}</span>
+            {p.savings > 0 && <span data-savings-for={p.id}> · экономия {fmt(p.savings)}</span>}
           </p>
 
           <ul class="mt-7 space-y-3 text-[14.5px] text-ink">
@@ -88,7 +91,7 @@ const fmt = (n: number) => `${n.toLocaleString('ru-RU')} ₽`;
             href={site.browserUrl}
             target="_blank"
             rel="noopener noreferrer sponsored nofollow"
-            class:list={['btn mt-8 w-full px-6 py-3.5 text-[15px]', p.featured ? 'btn-primary' : 'btn-ghost']}
+            class:list={['btn mt-8 w-full px-6 py-3.5 text-[15px]', p.featured ? 'btn-primary btn-shine' : 'btn-ghost']}
             data-cta
             data-placement="pricing"
             data-destination="browser"
@@ -148,3 +151,4 @@ const fmt = (n: number) => `${n.toLocaleString('ru-RU')} ₽`;
     </p>
   </div>
 </section>
+

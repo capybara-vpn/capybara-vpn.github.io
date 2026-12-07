@@ -52,6 +52,12 @@ jobs:
       - name: Type check
         run: npx astro check
 
+      # Отчёт свежести: страницы, которые давно не правились (белые списки,
+      # сравнение, локации). Не блокирует деплой — только строка в summary.
+      - name: Freshness report
+        continue-on-error: true
+        run: node scripts/freshness.mjs >> "$GITHUB_STEP_SUMMARY"
+
       - name: Build
         run: npm run build
         env:

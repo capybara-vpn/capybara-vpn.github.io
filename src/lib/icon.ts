@@ -18,6 +18,8 @@ export type IconName =
   | 'terminal'
   | 'tv'
   | 'card'
+  | 'share'
+  | 'search'
   | 'moon'
   | 'sun'
   | 'burger'

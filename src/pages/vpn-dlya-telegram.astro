@@ -1,0 +1,118 @@
+---
+import GuideLayout from '../layouts/GuideLayout.astro';
+import { site } from '../data/site';
+import { b } from '../lib/url';
+import { lastModifiedDate } from '../lib/dates';
+
+const title = 'VPN для Telegram: как открыть мессенджер, если он не работает';
+const description =
+  'Telegram не открывается в России без VPN. Пошагово: получите подписку в браузере, добавьте ссылку в клиент, включите туннель — и откройте Telegram.';
+const ogImage = '/og/vpn-dlya-telegram.jpg';
+
+const canonicalPath = '/vpn-dlya-telegram/';
+const modified = lastModifiedDate(canonicalPath);
+
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description: description,
+  inLanguage: 'ru',
+  publisher: { '@type': 'Organization', name: 'Capybara VPN', url: site.siteUrl,
+    logo: `${site.siteUrl}/logo-320.png` },
+  author: { '@type': 'Organization', name: 'Capybara VPN', url: site.siteUrl },
+  image: `${site.siteUrl}${ogImage}`,
+  mainEntityOfPage: `${site.siteUrl}/vpn-dlya-telegram/`,
+  datePublished: '2026-12-08',
+  dateModified: modified,
+};
+const breadcrumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Главная', item: site.siteUrl },
+    { '@type': 'ListItem', position: 2, name: 'VPN для Telegram', item: `${site.siteUrl}/vpn-dlya-telegram/` },
+  ],
+};
+
+const faqs = [
+  {
+    q: 'Telegram не открывается — с чего начинать, если бот недоступен?',
+    a: 'С браузерной версии сервиса: сайт открывается как обычный сайт, без Telegram. В браузере вы получите пробный день и ссылку для VPN-клиента, включите туннель — и уже после этого откроется сам Telegram.',
+  },
+  {
+    q: 'Нужен ли VPN для Telegram, если мессенджер иногда работает?',
+    a: 'Если Telegram открывается только через раз, а сообщения «висят» в отправке, туннель стабилизирует соединение: весь трафик мессенджера пойдёт одним зашифрованным каналом, и обрывы из-за фильтрации сети перестанут влиять на переписку.',
+  },
+  {
+    q: 'Telegram установлен на телефоне — нужно ли что-то переустанавливать?',
+    a: 'Нет. VPN работает отдельно от мессенджера: вы добавляете ссылку сервиса в VPN-клиент, включаете соединение и открываете обычный Telegram. Удалять и переустанавливать приложение не нужно.',
+  },
+  {
+    q: 'Что делать, если после включения VPN Telegram всё равно не грузится?',
+    a: 'Смените локацию в клиенте — их 38, и одна может быть перегружена или фильтруется именно в вашей сети. Проверьте, что соединение в клиенте действительно включено, и отключите второй VPN или прокси, если они запущены.',
+  },
+];
+---
+
+<GuideLayout
+  title={title}
+  description={description}
+  canonicalPath={canonicalPath}
+  crumbName="VPN для Telegram"
+  eyebrow="Гид · Сценарии"
+  heading="VPN для Telegram: открываем мессенджер через туннель"
+  lead="В России Telegram без VPN не открывается — поэтому начинать приходится наоборот: сначала туннель через браузерную версию сервиса, и только потом сам мессенджер. Разбираем по шагам."
+  guidePath="/vpn-dlya-telegram/"
+  articleLd={articleLd}
+  breadcrumbLd={breadcrumbLd}
+  articleSection="Сценарии"
+  datePublished="2026-12-08"
+  dateModified={modified}
+  ogImage={ogImage}
+  summary="Порядок простой: сайт сервиса в браузере → пробный день и ссылка-подписка → ссылка в VPN-клиенте → туннель включён → Telegram открывается как обычно. Переустанавливать мессенджер не нужно."
+  faqs={faqs}
+>
+  <h2>Почему начинать нужно с браузера</h2>
+  <p>
+    В России Telegram заблокирован и без VPN недоступен, поэтому заходить в сервис через
+    Telegram-бота, когда мессенджер не открывается, — замкнутый круг. Браузерная версия
+    Capybara VPN открывается как обычный сайт: в ней вы получите подписку, ссылку для
+    VPN-клиента и все настройки, а Telegram подключится уже через туннель.
+  </p>
+
+  <h2>Шаг 1. Получите пробный день в браузере</h2>
+  <p>
+    Откройте сайт Capybara VPN в браузере телефона или компьютера и выберите своё устройство.
+    Первый день — <strong>10 ГБ бесплатно, карта не нужна</strong>: этого хватает, чтобы
+    проверить, открывается ли Telegram именно в вашей сети.
+  </p>
+
+  <h2>Шаг 2. Добавьте ссылку в VPN-клиент</h2>
+  <p>
+    Сервис выдаст готовую ссылку с серверами. Добавьте её в VPN-клиент на устройстве —
+    тот, который умеет импорт подписки по ссылке (например, Happ или Streisand на iOS).
+    Вручную вводить серверы, порты и ключи не нужно.
+  </p>
+
+  <h2>Шаг 3. Включите туннель и откройте Telegram</h2>
+  <p>
+    Выберите локацию из <strong>38</strong> и включите соединение в клиенте. Теперь откройте
+    обычный Telegram: трафик мессенджера пойдёт через зашифрованный туннель, и переписка
+    перестанет зависеть от того, пропускает ли сеть мессенджер напрямую.
+  </p>
+
+  <h2>Если Telegram тормозит уже внутри туннеля</h2>
+  <ul>
+    <li><strong>Смените локацию.</strong> Загрузка и задержка различаются между странами заметно: соседняя часто решает проблему.</li>
+    <li><strong>Проверьте, что туннель действительно включён.</strong> Добавленная ссылка — ещё не соединение: в клиенте должен гореть статус подключения.</li>
+    <li><strong>Выключите второй VPN или прокси.</strong> Два туннеля одновременно не работают: второй вытесняет первый.</li>
+    <li><strong>Напишите в поддержку</strong> в Telegram (уже через туннель) — подскажут рабочую локацию под вашу сеть.</li>
+  </ul>
+
+  <blockquote>
+    Когда Telegram работает стабильно, у вас есть выбор входа в сам сервис: браузер — основной,
+    Telegram-бот — удобный, если мессенджер уже открыт. Разбор обоих — в гайде
+    <a href={`${b}/telegram-ili-brauzer/`}>«Telegram или браузер»</a>.
+  </blockquote>
+</GuideLayout>

@@ -1,5 +1,6 @@
 ---
 import Icon from './Icon.astro';
+import Flag from './Flag.astro';
 import type { IconName } from '../lib/icon';
 
 const cards: { icon: IconName; title: string; text: string; metric: string }[] = [
@@ -43,7 +44,7 @@ const cards: { icon: IconName; title: string; text: string; metric: string }[] =
 ---
 
 <!-- Bento: two wide feature tiles, then a 3-up row. Spotlight hover on all. -->
-<section id="benefits" class="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-24" aria-labelledby="benefits-title">
+<section id="benefits" class="relative mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:py-20" aria-labelledby="benefits-title">
   <div class="reveal flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
     <div class="max-w-2xl">
       <p class="eyebrow">Почему Capybara</p>
@@ -58,8 +59,8 @@ const cards: { icon: IconName; title: string; text: string; metric: string }[] =
 
   <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
     <!-- wide tile 1: speed -->
-    <article class="reveal card card-hover spot relative overflow-hidden p-7 sm:p-8 lg:col-span-3" style="--reveal-delay:0ms">
-      <div class="ambient -right-10 -top-10 h-44 w-44" style="background: var(--glow)" aria-hidden="true"></div>
+    <article class="reveal card card-hover spot relative overflow-hidden p-7 sm:p-8 lg:col-span-4" style="--reveal-delay:0ms">
+      <div class="ambient aurora -right-10 -top-10 h-44 w-44" style="background: var(--glow)" aria-hidden="true"></div>
       <span class="icon-wrap flex h-12 w-12 items-center justify-center rounded-2xl border border-brand/30 bg-brand-soft text-brand">
         <Icon name="gauge" class="h-6 w-6" />
       </span>
@@ -72,16 +73,19 @@ const cards: { icon: IconName; title: string; text: string; metric: string }[] =
     </article>
 
     <!-- wide tile 2: geography -->
-    <article class="reveal card card-hover spot relative overflow-hidden p-7 sm:p-8 lg:col-span-3" style="--reveal-delay:90ms">
-      <div class="ambient -left-10 -bottom-10 h-44 w-44" style="background: var(--glow-warm)" aria-hidden="true"></div>
+    <article class="reveal card card-hover spot relative overflow-hidden p-7 sm:p-8 lg:col-span-2" style="--reveal-delay:90ms">
+      <div class="ambient aurora-slow -left-10 -bottom-10 h-44 w-44" style="background: var(--glow-warm)" aria-hidden="true"></div>
       <span class="icon-wrap flex h-12 w-12 items-center justify-center rounded-2xl border border-brand/30 bg-brand-soft text-brand">
         <Icon name="globe" class="h-6 w-6" />
       </span>
       <p class="display mt-6 text-[clamp(2.2rem,1.4rem+2vw,3.2rem)] text-ink">38 локаций</p>
       <div class="mt-3 flex flex-wrap gap-1.5" aria-hidden="true">
-        {['🇳🇱', '🇩🇪', '🇫🇷', '🇺🇸', '🇯🇵', '🇸🇬', '🇸🇪', '🇵🇱', '+31'].map((f) => (
-          <span class="chip px-2.5 py-1 text-[13px]">{f}</span>
+        {(['nl', 'de', 'fr', 'us', 'jp', 'sg', 'se', 'pl'] as const).map((f) => (
+          <span class="chip px-2.5 py-1.5">
+            <Flag code={f} class="h-3.5 w-5 rounded-[3px] ring-1 ring-line-strong" />
+          </span>
         ))}
+        <span class="chip px-2.5 py-1 text-[13px]">+31</span>
       </div>
       <h3 class="mt-3 text-[19px] font-semibold tracking-tight text-ink">География на выбор</h3>
       <p class="mt-2.5 max-w-md text-[14.5px] leading-relaxed text-ink-2">38 локаций и 100+ серверов. Переключайтесь между странами в пару касаний.</p>
@@ -90,7 +94,7 @@ const cards: { icon: IconName; title: string; text: string; metric: string }[] =
     {
       cards.slice(2).map((c, i) => (
         <article
-          class="reveal card card-hover spot p-6 sm:p-7 lg:col-span-3"
+          class:list={['reveal card card-hover spot p-6 sm:p-7', i === 0 || i === 3 ? 'lg:col-span-2' : 'lg:col-span-4']}
           style={`--reveal-delay:${(i + 2) * 70}ms`}
         >
           <span class="icon-wrap flex h-12 w-12 items-center justify-center rounded-2xl border border-brand/30 bg-brand-soft text-brand">

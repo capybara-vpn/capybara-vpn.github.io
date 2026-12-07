@@ -1,5 +1,7 @@
 ---
 import GuideLayout from '../layouts/GuideLayout.astro';
+import ClientSteps from '../components/ClientSteps.astro';
+import DeviceFrame from '../components/DeviceFrame.astro';
 import { site } from '../data/site';
 import { b } from '../lib/url';
 import { lastModifiedDate } from '../lib/dates';
@@ -83,6 +85,18 @@ const faqs = [
   summary="На MacBook и iMac подключение занимает около пяти минут и не требует ручной настройки конфигов."
   faqs={faqs}
 >
+  <ClientSteps client="Happ или Streisand" />
+
+  <DeviceFrame variant="laptop" />
+
+  <h2>Сначала установите VPN-клиент</h2>
+  <p>
+    Соединение держит отдельная программа на Mac — VPN-клиент. Установите любой, который
+    умеет добавлять подписку по ссылке: например, <strong>Happ</strong> или <strong>Streisand</strong>.
+    Дальше всё одинаково для любого такого клиента: сервис выдаёт готовую ссылку,
+    вы вставляете её в клиент — и больше ничего настраивать не нужно.
+  </p>
+
   <h2>Шаг 1. Откройте сайт сервиса</h2>
   <p>
     Зайдите на <a href={`${b}/`}>сайт Capybara VPN</a> в Safari или Chrome на

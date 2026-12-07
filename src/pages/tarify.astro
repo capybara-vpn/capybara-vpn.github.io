@@ -1,6 +1,8 @@
 ---
 import GuideLayout from '../layouts/GuideLayout.astro';
-import { site } from '../data/site';
+import Icon from '../components/Icon.astro';
+import DeviceSelector from '../components/DeviceSelector.astro';
+import { site, plans } from '../data/site';
 import { b } from '../lib/url';
 import { lastModifiedDate } from '../lib/dates';
 
@@ -77,6 +79,44 @@ const faqs = [
   summary="Три тарифа: 30 дней за 249 ₽, 90 дней за 672 ₽ со скидкой 10% и 180 дней за 1195 ₽ со скидкой 20% — во всех безлимитный трафик, до 10 устройств на тариф (базово 1, слоты докупаются)."
   faqs={faqs}
 >
+  <DeviceSelector />
+
+  <div class="not-prose mt-8 grid gap-3 sm:grid-cols-3">
+    {
+      plans.map((p) => (
+        <article
+          class:list={['card relative flex flex-col p-5', p.featured ? 'border-conic shadow-[var(--shadow-pop)]' : 'spot']}
+          data-plan-card={p.id}
+          aria-label={`Тариф ${p.days} дней за ${p.price} рублей`}
+        >
+          {p.featured && (
+            <p class="absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-amber px-3 py-1 text-[10px] font-bold uppercase tracking-[0.08em] text-[#3a2a05]">
+              Максимальная экономия
+            </p>
+          )}
+          <p class="mono text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-3">{p.days} дней{p.discount ? ` · −${p.discount}%` : ''}</p>
+          <p class="display mt-2 text-[30px] leading-none text-ink"><span data-price-for={p.id}>{p.price.toLocaleString('ru-RU')}</span><span class="ml-0.5 font-sans text-[0.55em] font-semibold">₽</span></p>
+          <p class="mt-1.5 text-[12.5px] text-ink-3"><span data-per30-for={p.id}>{p.per30Label}</span>{p.savings > 0 && <span data-savings-for={p.id}> · экономия {p.savings} ₽</span>}</p>
+          <p class="mb-4 mt-3 text-[13px] leading-relaxed text-ink-2">Безлимит · до 10 устройств · VLESS · 38 локаций</p>
+          <a
+            href={site.browserUrl}
+            target="_blank"
+            rel="noopener noreferrer sponsored nofollow"
+            class:list={['btn mt-auto w-full px-4 py-3 text-[14px]', p.featured ? 'btn-primary btn-shine' : 'btn-ghost']}
+            data-cta
+            data-placement="pricing"
+            data-destination="browser"
+            data-tariff={p.id}
+            aria-label={`Подключить тариф ${p.days} дней за ${p.price} рублей в браузере`}
+          >
+            Подключить
+            <Icon name="arrow" class="btn-arrow h-4 w-4" />
+          </a>
+        </article>
+      ))
+    }
+  </div>
+
   <h2>Сравнение в одну таблицу</h2>
   <table>
     <thead>

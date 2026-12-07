@@ -29,8 +29,10 @@ export const fontUrls = {
   displayCyrillic: unboundedCyrillic,
 };
 
-/** Only the files that shape the first paint are preloaded. */
-export const preloadUrls = [interLatin, interCyrillic, unboundedLatin, unboundedCyrillic];
+/** Only the Cyrillic files shape the first paint of a Russian page: the
+ *  Latin subsets (83 KB together) load only if Latin glyphs actually render,
+ *  via font-display: swap, instead of competing with the LCP fonts. */
+export const preloadUrls = [interCyrillic, unboundedCyrillic];
 
 export const fontFaces = `
 @font-face{font-family:'Inter Variable';font-style:normal;font-display:swap;font-weight:100 900;src:url('${interLatin}') format('woff2-variations');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}

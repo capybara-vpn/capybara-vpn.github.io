@@ -195,9 +195,9 @@ export const faqs = [
 ] as const;
 
 export const nav = [
-  { href: '/#pricing', label: 'Тарифы' },
-  { href: '/#benefits', label: 'Возможности' },
+  { href: '/tarify/', label: 'Тарифы' },
   { href: '/#how', label: 'Как работает' },
-  { href: '/#faq', label: 'FAQ' },
-  { href: '/status/', label: 'Статус' },
+  { href: '/sravnenie/', label: 'Сравнение' },
+  { href: '/belye-spiski/', label: 'Белые списки' },
+  { href: '/status/', label: 'Локации' },
 ] as const;

@@ -5,6 +5,7 @@ import Footer from '../components/Footer.astro';
 import MobileCta from '../components/MobileCta.astro';
 import Consent from '../components/Consent.astro';
 import Related from '../components/Related.astro';
+import Icon from '../components/Icon.astro';
 import GuideCta from '../components/GuideCta.astro';
 import { b } from '../lib/url';
 import { formatRuDate } from '../lib/dates';
@@ -58,6 +59,26 @@ const {
   productLd = false,
   ogType = 'article',
 } = Astro.props;
+
+// Contextual closing CTA: the pitch follows the page's intent instead of
+// one generic block on every guide. Legal pages sell nothing — a user
+// checking the privacy policy should not meet a sales card under it.
+const LEGAL_PATHS = ['/oferta/', '/privacy/', '/contacts/', '/refund/'];
+const showGuideCta = !LEGAL_PATHS.includes(guidePath);
+const CTA_BY_PATH: Record<string, { title: string; text: string; primaryLabel: string }> = {
+  '/ne-rabotaet/': { title: 'Не помогло — спросите поддержку', text: 'Живые люди в Telegram подскажут рабочую локацию под вашу сеть. А бесплатный день проверит всё на вашем устройстве.', primaryLabel: 'Забрать бесплатный день' },
+  '/sravnenie/': { title: 'Выбрали по критериям — проверяйте', text: '249 ₽ за 30 дней, первый день бесплатно. Сравнили выше — теперь попробуйте на своих устройствах.', primaryLabel: 'Начать с бесплатного дня' },
+  '/tarify/': { title: 'Начните с бесплатного дня', text: '10 ГБ без карты: проверьте скорость и локации до оплаты любого тарифа.', primaryLabel: 'Забрать бесплатный день' },
+  '/probny-den/': { title: 'Заберите свой бесплатный день', text: '10 ГБ, карта не нужна — подключение за пару минут.', primaryLabel: 'Забрать 10 ГБ бесплатно' },
+  '/belye-spiski/': { title: 'Проверьте на своей SIM', text: 'Первый день бесплатный — 10 ГБ хватит, чтобы убедиться, что туннель проходит именно у вашего оператора.', primaryLabel: 'Проверить на своей сети' },
+};
+const platformCtas: Record<string, string> = {
+  '/ios/': 'iOS', '/android/': 'Android', '/windows/': 'Windows', '/macos/': 'macOS',
+  '/linux/': 'Linux', '/tv/': 'TV', '/router/': 'роутер',
+};
+const guideCta = CTA_BY_PATH[guidePath] ?? (platformCtas[guidePath]
+  ? { title: `Первый день на ${platformCtas[guidePath]} — бесплатно`, text: '10 ГБ без карты. Подключение за пару минут по инструкции выше.', primaryLabel: 'Забрать бесплатный день' }
+  : undefined);
 ---
 
 <BaseLayout title={title} description={description} canonicalPath={canonicalPath} ogType={ogType} ogImage={ogImage} pageFaqs={faqs.length ? faqs : undefined} showFaq={faqs.length > 0} serviceLd={serviceLd} productLd={productLd}>
@@ -75,15 +96,12 @@ const {
   )}
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(articleLd).replace(/</g, '\u003c')} />
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(breadcrumbLd).replace(/</g, '\u003c')} />
-  {/* Reading progress: a 2px brand line across the very top, driven by the
-      scroll handler (scaleX transform only — no layout work per frame). */}
-  <div class="pointer-events-none fixed inset-x-0 top-0 z-[60] h-[2.5px]" aria-hidden="true">
-    <div id="read-progress" class="h-full w-full bg-gradient-to-r from-brand via-brand to-amber"></div>
-  </div>
+  {/* Reading progress lives in BaseLayout now (all pages, incl. home). */}
   <div id="top">
     <Header />
     <main id="main" tabindex="-1">
-      <article class="relative mx-auto max-w-3xl px-4 pb-8 pt-[108px] sm:px-6">
+      <article class="relative mx-auto max-w-6xl px-4 pb-8 pt-[108px] sm:px-6">
+        <div class="max-w-3xl">
         <nav class="reveal text-[13px]" aria-label="Хлебные крошки">
           <ol class="flex flex-wrap items-center gap-2">
             <li class="flex items-center gap-2">
@@ -101,10 +119,16 @@ const {
           {lead}
         </p>
 
-        <p class="reveal mono mt-4 text-[12px] text-ink-3">
-          Обновлено{' '}
-          <time datetime={dateModified}>{formatRuDate(dateModified)}</time>
-        </p>
+        <div class="reveal mt-4 flex flex-wrap items-center justify-between gap-3">
+          <p class="mono text-[12px] text-ink-3">
+            Обновлено{' '}
+            <time datetime={dateModified}>{formatRuDate(dateModified)}</time>
+          </p>
+          <button id="share-btn" type="button" class="btn btn-ghost min-h-[44px] px-3.5 py-2 text-[12.5px]" aria-label="Поделиться ссылкой на эту страницу">
+            <Icon name="share" class="h-4 w-4" />
+            <span id="share-label">Поделиться</span>
+          </button>
+        </div>
 
         {
           summary && (
@@ -115,7 +139,18 @@ const {
           )
         }
 
-        <div class="guide-body reveal mt-9">
+        </div>
+
+        <div class="mt-7 grid lg:mt-10 lg:grid-cols-[minmax(0,1fr)_280px] lg:gap-12">
+          <div class="lg:order-2">
+            <nav id="guide-toc" class="reveal hidden rounded-2xl border border-line bg-surface px-5 py-4 lg:sticky lg:top-28" aria-label="Содержание страницы">
+              <p class="mono text-[10.5px] font-semibold uppercase tracking-[0.18em] text-brand">На этой странице</p>
+              <ol id="toc-list" class="mt-3 grid gap-1.5 text-[13.5px] text-ink-2"></ol>
+            </nav>
+          </div>
+
+          <div class="min-w-0 max-w-3xl lg:order-1">
+        <div class="guide-body reveal mt-9 lg:mt-0">
           <slot />
         </div>
 
@@ -146,8 +181,63 @@ const {
           )
         }
 
-        <GuideCta />
+        {showGuideCta && <GuideCta title={guideCta?.title} text={guideCta?.text} primaryLabel={guideCta?.primaryLabel} />}
         <Related current={guidePath} />
+        <script is:inline>
+          (function () {
+            var shareBtn = document.getElementById('share-btn');
+            var shareLabel = document.getElementById('share-label');
+            if (shareBtn) {
+              shareBtn.addEventListener('click', function () {
+                try { if (window.gtag) window.gtag('event', 'share_click', {}); } catch (e) {}
+                try {
+                  var ymId = document.documentElement.dataset.ymId;
+                  if (window.ym && ymId) window.ym(ymId, 'event', 'share_click', {});
+                } catch (e) {}
+                var data = { title: document.title, url: location.href };
+                function copied() {
+                  if (!shareLabel) return;
+                  var prev = shareLabel.textContent;
+                  shareLabel.textContent = 'Ссылка скопирована';
+                  setTimeout(function () { shareLabel.textContent = prev; }, 1800);
+                }
+                if (navigator.share) {
+                  navigator.share(data).catch(function () {});
+                } else if (navigator.clipboard && navigator.clipboard.writeText) {
+                  navigator.clipboard.writeText(data.url).then(copied).catch(function () {});
+                }
+              });
+            }
+            var heads = document.querySelectorAll('.guide-body h2');
+            var toc = document.getElementById('guide-toc');
+            var list = document.getElementById('toc-list');
+            if (!toc || !list || heads.length < 3) return;
+            var map = { а: 'a', б: 'b', в: 'v', г: 'g', д: 'd', е: 'e', ё: 'yo', ж: 'zh', з: 'z', и: 'i', й: 'y', к: 'k', л: 'l', м: 'm', н: 'n', о: 'o', п: 'p', р: 'r', с: 's', т: 't', у: 'u', ф: 'f', х: 'h', ц: 'ts', ч: 'ch', ш: 'sh', щ: 'shch', ъ: '', ы: 'y', ь: '', э: 'e', ю: 'yu', я: 'ya' };
+            var seen = {};
+            heads.forEach(function (h) {
+              var text = h.textContent.trim();
+              var slug = text.toLowerCase().split('').map(function (c) { return map[c] !== undefined ? map[c] : c; }).join('').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || 'section';
+              if (seen[slug]) slug = slug + '-' + seen[slug];
+              seen[slug] = (seen[slug] || 0) + 1;
+              if (!h.id) h.id = slug;
+              var anchor = document.createElement('a');
+              anchor.href = '#' + h.id;
+              anchor.className = 'manual-anchor';
+              anchor.setAttribute('aria-label', 'Ссылка на раздел: ' + text);
+              h.appendChild(anchor);
+              var li = document.createElement('li');
+              var a = document.createElement('a');
+              a.href = '#' + h.id;
+              a.textContent = text;
+              a.className = 'toc-link';
+              li.appendChild(a);
+              list.appendChild(li);
+            });
+            toc.classList.remove('hidden');
+          })();
+        </script>
+          </div>
+        </div>
       </article>
     </main>
     <Footer />

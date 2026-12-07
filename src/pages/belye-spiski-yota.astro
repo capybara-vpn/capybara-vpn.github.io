@@ -1,0 +1,113 @@
+---
+import GuideLayout from '../layouts/GuideLayout.astro';
+import { site, facts } from '../data/site';
+import { b } from '../lib/url';
+import { lastModifiedDate } from '../lib/dates';
+
+const title = 'Белые списки у Yota: что доступно и как обойти через VPN';
+const description =
+  'Белые списки у Yota: какие сервисы обычно остаются доступными, где смотреть официальный перечень, как проверить себя и почему VPN проходит это ограничение.';
+const ogImage = '/og/belye-spiski-yota.jpg';
+
+const canonicalPath = '/belye-spiski-yota/';
+const modified = lastModifiedDate(canonicalPath);
+
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description: description,
+  inLanguage: 'ru',
+  publisher: { '@type': 'Organization', name: 'Capybara VPN', url: site.siteUrl,
+    logo: `${site.siteUrl}/logo-320.png` },
+  image: `${site.siteUrl}${ogImage}`,
+  mainEntityOfPage: `${site.siteUrl}/belye-spiski-yota/`,
+  author: { '@type': 'Organization', name: 'Capybara VPN', url: site.siteUrl },
+  datePublished: '2026-12-08',
+  dateModified: modified,
+};
+const breadcrumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Главная', item: site.siteUrl },
+    { '@type': 'ListItem', position: 2, name: 'Белые списки Yota', item: `${site.siteUrl}/belye-spiski-yota/` },
+  ],
+};
+
+const faqs = [
+  {
+    q: 'Нужно ли менять тариф Yota, чтобы обойти ограничение?',
+    a: 'Нет. Ограничение действует на уровне сети, а VPN работает поверх любой SIM и любого тарифа: подключение добавляется на устройство, SIM и тариф остаются прежними.',
+  },
+  {
+    q: 'Где посмотреть официальный перечень Yota?',
+    a: 'На странице Yota «Белый список» по ссылке в тексте выше. Перечни операторов публичны и меняются со временем, поэтому сверяйтесь именно с официальной страницей, а не с пересказами.',
+  },
+  {
+    q: 'Что делать, если с VPN всё равно не открывается?',
+    a: 'Смените локацию — их 38, и разница между ними бывает заметной. Если конкретная локация не работает в вашей сети, поддержка подскажет рабочую.',
+  },
+];
+---
+
+<GuideLayout
+  title={title}
+  description={description}
+  canonicalPath={canonicalPath}
+  crumbName="Белые списки Yota"
+  eyebrow="Гид · Белые списки"
+  heading="Белые списки у Yota: что работает и как обойти"
+  lead="Мобильный интернет Yota открыл только госуслуги, банк и мессенджер? Это режим белого списка. Разбираем, где смотреть официальный перечень Yota и почему VPN проходит ограничение."
+  guidePath={canonicalPath}
+  articleLd={articleLd}
+  breadcrumbLd={breadcrumbLd}
+  articleSection="Основы"
+  datePublished="2026-12-08"
+  dateModified={modified}
+  ogImage={ogImage}
+  summary="В режиме белого списка Yota пускает трафик только к одобренным ресурсам — госуслугам, банкам, поиску и мессенджерам. Официальный перечень публикуется на сайте Yota. VPN проходит ограничение: весь трафик идёт одним зашифрованным туннелем."
+  faqs={faqs}
+>
+  <h2>Что такое белый список у Yota</h2>
+  <p>
+    Это режим ограничений мобильного интернета: сеть пускает трафик только к одобренным
+    ресурсам, а обращения ко всем остальным замедляет или блокирует. Обычно остаются
+    доступными госуслуги, банки и платежи, поиск, мессенджеры, крупные маркетплейсы, такси
+    и СМИ — точный состав меняется со временем. Полная картина — в
+    <a href={`${b}/belye-spiski/`}>общем гайде про белые списки</a>.
+  </p>
+
+  <h2>Официальный перечень Yota</h2>
+  <p>
+    Yota публикует перечень сервисов открыто:
+    <a href="https://www.yota.ru/whitelist" target="_blank" rel="noopener noreferrer">страница «Белый список» на сайте Yota</a>.
+    Сверьтесь с ним перед выводами: если проблемного сайта в перечне нет, в режиме ограничений
+    он с мобильного интернета Yota не откроется.
+  </p>
+
+  <h2>Как проверить, что у вас белый список</h2>
+  <ul>
+    <li>Откройте проблемный сайт на Wi-Fi и на мобильном интернете Yota: разная картина — дело в сети.</li>
+    <li>Банк и мессенджер открываются, остальные сайты — нет: это фильтрация, а не поломка.</li>
+    <li>Проверьте тот же сайт с другой SIM на другом устройстве.</li>
+  </ul>
+  <p>
+    Полный чек-лист с пояснениями — в
+    <a href={`${b}/belye-spiski/`}>общем гайде</a>.
+  </p>
+
+  <h2>Как обойти ограничение</h2>
+  <p>
+    Трафик Capybara VPN выглядит как обычный и проходит там, где действуют белые списки:
+    весь трафик устройства уходит в один зашифрованный туннель, и фильтр по спискам его не
+    видит. Выберите локацию из {facts.locations} и включите соединение; если конкретная
+    локация не поднимается — переключитесь на соседнюю или напишите в поддержку. Первый
+    день бесплатный — 10 ГБ без карты, этого хватает проверить свою сеть.
+  </p>
+
+  <blockquote>
+    Сайты не открываются и с VPN? Разбор по шагам —
+    <a href={`${b}/ne-rabotaet/`}>«что делать, если не работает»</a>.
+  </blockquote>
+</GuideLayout>

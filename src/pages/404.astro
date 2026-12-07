@@ -4,6 +4,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import MobileCta from '../components/MobileCta.astro';
 import Consent from '../components/Consent.astro';
+import Logo from '../components/Logo.astro';
 import { site } from '../data/site';
 import { b } from '../lib/url';
 ---
@@ -21,6 +22,7 @@ import { b } from '../lib/url';
     <div class="pointer-events-none absolute inset-x-0 top-0 h-[420px]" aria-hidden="true">
       <div class="ambient left-1/2 top-[-160px] h-[380px] w-[min(680px,100vw)] -translate-x-1/2" style="background: var(--glow)"></div>
     </div>
+    <Logo class="relative mb-2 h-28 w-28 rounded-full object-cover shadow-[0_24px_70px_-22px_rgba(96,161,163,0.4)] ring-1 ring-line-strong" alt="Капибара — маскот Capybara VPN" large />
     <p class="display reveal is-visible relative text-[clamp(5rem,20vw,9rem)] leading-none text-ink" aria-hidden="true">
       4<span class="grad-text">0</span>4
     </p>

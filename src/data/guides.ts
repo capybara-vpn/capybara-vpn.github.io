@@ -29,7 +29,7 @@ export const guides: Guide[] = [
     title: 'Белые списки операторов',
     note: 'что это, какие сайты в списке, как проверить и почему VPN обходит',
     group: 'основы',
-    related: ['/belye-spiski-mts/', '/belye-spiski-megafon/', '/belye-spiski-bilajn/', '/belye-spiski-t2/'],
+    related: ['/belye-spiski-mts/', '/belye-spiski-megafon/', '/belye-spiski-bilajn/', '/belye-spiski-t2/', '/belye-spiski-yota/'],
   },
   {
     href: '/belye-spiski-mts/',
@@ -58,6 +58,34 @@ export const guides: Guide[] = [
     note: 'что доступно у Т2 и как обойти',
     group: 'основы',
     related: ['/belye-spiski/', '/ne-rabotaet/', '/kak-vybrat-lokaciyu/', '/vpn-dlya-youtube/'],
+  },
+  {
+    href: '/belye-spiski-yota/',
+    title: 'Белые списки Yota',
+    note: 'что доступно у Yota и как обойти',
+    group: 'основы',
+    related: ['/belye-spiski/', '/ne-rabotaet/', '/kak-vybrat-lokaciyu/', '/vpn-dlya-youtube/'],
+  },
+  {
+    href: '/happ/',
+    title: 'Capybara VPN в Happ',
+    note: 'как добавить ссылку-подписку в клиент',
+    group: 'установка',
+    related: ['/probny-den/', '/android/', '/ios/', '/ne-rabotaet/'],
+  },
+  {
+    href: '/vpn-dlya-telegram/',
+    title: 'VPN для Telegram',
+    note: 'как открыть мессенджер через туннель',
+    group: 'сценарии',
+    related: ['/telegram-ili-brauzer/', '/probny-den/', '/kak-vklyuchit-vpn-na-telefone/', '/ne-rabotaet/'],
+  },
+  {
+    href: '/capybara-vs-amnezia/',
+    title: 'Capybara vs Amnezia',
+    note: 'цена, устройства и бесплатный доступ',
+    group: 'сервис',
+    related: ['/sravnenie/', '/tarify/', '/kak-vybrat-vpn/', '/probny-den/'],
   },
   {
     href: '/vpn-dlya-youtube/',
@@ -148,7 +176,7 @@ export const guides: Guide[] = [
     title: 'Telegram или браузер',
     note: 'два входа в один сервис',
     group: 'сервис',
-    related: ['/oplata/', '/ios/', '/vpn-bez-registracii/', '/bezopasnost-vpn/'],
+    related: ['/oplata/', '/ios/', '/vpn-bez-registracii/', '/vpn-dlya-telegram/'],
   },
   {
     href: '/ios/',
