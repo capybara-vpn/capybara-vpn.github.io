@@ -1,5 +1,6 @@
 ---
 import GuideLayout from '../layouts/GuideLayout.astro';
+import Logo from '../components/Logo.astro';
 import { site } from '../data/site';
 import { b } from '../lib/url';
 import { lastModifiedDate } from '../lib/dates';
@@ -83,6 +84,13 @@ const faqs = [
   summary="VPN на роутере поднимается один раз для всей домашней сети: телефоны, ноутбуки и телевизор работают без отдельной настройки."
   faqs={faqs}
 >
+  <figure class="not-prose reveal flex flex-col items-center gap-3 rounded-3xl border border-line bg-surface px-6 py-8 text-center">
+    <Logo class="h-24 w-24 rounded-full object-cover ring-1 ring-line-strong" alt="Капибара — маскот Capybara VPN" large />
+    <figcaption class="max-w-sm text-[14px] leading-relaxed text-ink-2">
+      Спокойная схема: один раз — на роутере, и вся домашняя сеть работает через туннель без настроек на каждом устройстве.
+    </figcaption>
+  </figure>
+
   <h2>Что меняется при настройке на роутере</h2>
   <p>
     Обычно VPN подключают на каждом устройстве отдельно: на телефоне, на

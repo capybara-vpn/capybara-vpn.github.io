@@ -1,0 +1,94 @@
+---
+/**
+ * Device-count selector (1-10) shared by the homepage pricing and /tarify/.
+ * Updates every [data-price-for] / [data-per30-for] / [data-savings-for]
+ * price on the page. Slot prices per plan period are derived from the
+ * service landing totals at 10 devices (1140 / 3075 / 5470 ₽):
+ * (1140-249)/9 = 99, (3075-672)/9 = 267, (5470-1195)/9 = 475.
+ */
+---
+
+<div class="reveal relative mx-auto mt-10 max-w-2xl rounded-3xl border border-line bg-surface/70 px-5 py-6 text-center backdrop-blur-sm sm:px-7">
+  <p class="text-[15px] font-semibold text-ink">Сколько устройств будете подключать?</p>
+  <p class="mx-auto mt-1.5 max-w-md text-[12.5px] leading-relaxed text-ink-3">
+    Выберите количество — цена в карточках обновится.
+  </p>
+  <div class="mt-4 flex flex-wrap items-center justify-center gap-2" role="group" aria-label="Количество устройств">
+    {
+      Array.from({ length: 10 }, (_, i) => i + 1).map((n) => (
+        <button
+          type="button"
+          class="dev-chip flex h-11 w-11 items-center justify-center rounded-full border border-line-strong bg-surface text-[14px] font-semibold text-ink-2 shadow-sm transition-all duration-300 hover:border-brand hover:text-ink"
+          data-devices={n}
+          aria-pressed={n === 1 ? 'true' : 'false'}
+          aria-label={`${n} ${n === 1 ? 'устройство' : n < 5 ? 'устройства' : 'устройств'}`}
+        >
+          {n}
+        </button>
+      ))
+    }
+  </div>
+  <p id="devices-rec" class="mx-auto mt-4 min-h-[40px] max-w-md text-[13.5px] leading-relaxed text-ink-2" aria-live="polite">
+    <strong class="text-ink">1 устройство:</strong> базовая цена любого тарифа уже включает ваше устройство — выбирайте срок по выгодности.
+  </p>
+</div>
+
+<script>
+  const chips = document.querySelectorAll<HTMLButtonElement>('.dev-chip');
+  const rec = document.getElementById('devices-rec');
+  if (chips.length && rec) {
+    const SLOT_PRICE: Record<string, number> = { '30d': 99, '90d': 267, '180d': 475 };
+    const PLAN_DAYS: Record<string, number> = { '30d': 30, '90d': 90, '180d': 180 };
+    const BASE_PRICE: Record<string, number> = { '30d': 249, '90d': 672, '180d': 1195 };
+    const fmt = (v: number) => `${v.toLocaleString('ru-RU')} ₽`;
+    const slotWord = (n: number) => (n === 1 ? 'слот' : n >= 2 && n <= 4 ? 'слота' : 'слотов');
+    const trackBoth = (name: string, params: Record<string, string>) => {
+      const w = window as unknown as {
+        gtag?: (...a: unknown[]) => void;
+        ym?: (...a: unknown[]) => void;
+      };
+      const ymId = document.documentElement.dataset.ymId;
+      try {
+        w.gtag?.('event', name, params);
+      } catch {
+        /* noop */
+      }
+      try {
+        if (w.ym && ymId) w.ym(ymId, 'event', name, params);
+      } catch {
+        /* noop */
+      }
+    };
+    const applyDevices = (n: number) => {
+      chips.forEach((c) => c.setAttribute('aria-pressed', String(Number(c.dataset.devices || '1') === n)));
+      rec.innerHTML =
+        n === 1
+          ? '<strong class="text-ink">1 устройство:</strong> базовая цена любого тарифа уже включает ваше устройство — выбирайте срок по выгодности.'
+          : `<strong class="text-ink">${n} устройств:</strong> базовый тариф + ${n - 1} ${slotWord(n - 1)} — итого за срок смотрите в карточках ниже, всего до 10 устройств на тариф.`;
+      for (const id of Object.keys(SLOT_PRICE)) {
+        const total = BASE_PRICE[id] + (n - 1) * SLOT_PRICE[id];
+        const months = PLAN_DAYS[id] / 30;
+        const per30 = Math.round(total / months);
+        const refTotal = (BASE_PRICE['30d'] + (n - 1) * SLOT_PRICE['30d']) * months;
+        const priceEl = document.querySelector<HTMLElement>(`[data-price-for="${id}"]`);
+        if (priceEl) {
+          priceEl.textContent = total.toLocaleString('ru-RU');
+          priceEl.dataset.count = String(total);
+        }
+        const per30El = document.querySelector<HTMLElement>(`[data-per30-for="${id}"]`);
+        if (per30El) per30El.textContent = id === '180d' && n === 1 ? 'около 199 ₽ / 30 дней' : `${fmt(per30)} / 30 дней`;
+        const savingsEl = document.querySelector<HTMLElement>(`[data-savings-for="${id}"]`);
+        if (savingsEl) savingsEl.textContent = ` · экономия ${fmt(Math.round(refTotal - total))}`;
+        const card = document.querySelector<HTMLElement>(`[data-plan-card="${id}"]`);
+        if (card) card.setAttribute('aria-label', `Тариф ${PLAN_DAYS[id]} дней за ${total} рублей`);
+      }
+    };
+    chips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const n = Number(chip.dataset.devices || '1');
+        trackBoth('devices_select', { count: String(n) });
+        applyDevices(n);
+      });
+    });
+  }
+</script>

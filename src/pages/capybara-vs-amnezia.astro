@@ -1,0 +1,168 @@
+---
+import GuideLayout from '../layouts/GuideLayout.astro';
+import { site } from '../data/site';
+import { b } from '../lib/url';
+import { lastModifiedDate } from '../lib/dates';
+
+const title = 'Capybara VPN vs Amnezia: цена, устройства и бесплатный доступ';
+const description =
+  'Capybara VPN и Amnezia по одинаковым критериям: цена помесячно, бесплатный доступ, устройства, локации и логи. Публичные данные на 21 октября 2026 года.';
+const ogImage = '/og/capybara-vs-amnezia.jpg';
+
+const canonicalPath = '/capybara-vs-amnezia/';
+const modified = lastModifiedDate(canonicalPath);
+
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description: description,
+  inLanguage: 'ru',
+  publisher: { '@type': 'Organization', name: 'Capybara VPN', url: site.siteUrl,
+    logo: `${site.siteUrl}/logo-320.png` },
+  author: { '@type': 'Organization', name: 'Capybara VPN', url: site.siteUrl },
+  image: `${site.siteUrl}${ogImage}`,
+  mainEntityOfPage: `${site.siteUrl}/capybara-vs-amnezia/`,
+  datePublished: '2026-12-08',
+  dateModified: modified,
+};
+const breadcrumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Главная', item: site.siteUrl },
+    { '@type': 'ListItem', position: 2, name: 'Capybara vs Amnezia', item: `${site.siteUrl}/capybara-vs-amnezia/` },
+  ],
+};
+
+const faqs = [
+  {
+    q: 'Какой сервис дешевле при помесячной оплате?',
+    a: 'Capybara: 249 ₽ за 30 дней без оплаты за год вперёд. У Amnezia самая низкая цена — 290 ₽ в месяц, но только при оплате сразу за два года (6 960 ₽); помесячно и за год дороже.',
+  },
+  {
+    q: 'У какого сервиса бесплатный доступ больше?',
+    a: 'У Amnezia есть постоянный бесплатный тариф, но он открывает только социально значимые сайты и не пускает YouTube. У Capybara — полноценные сутки с 10 ГБ без банковской карты и без ограничения по сайтам на тест.',
+  },
+  {
+    q: 'Сколько устройств можно подключить?',
+    a: 'У Amnezia в премиуме — до 7 устройств в базовой цене. У Capybara базово одно одновременное подключение, дополнительные слоты докупаются в сервисе до 10 на тариф.',
+  },
+  {
+    q: 'Это честное сравнение?',
+    a: 'Capybara — наш сервис, и мы говорим об этом прямо. Критерии одинаковы для обеих строк, ограничения Capybara не вычеркнуты: одно устройство в базе, нет self-hosted и нет своего приложения. Полная таблица пяти сервисов — на странице «Сравнение VPN-сервисов».',
+  },
+];
+---
+
+<GuideLayout
+  title={title}
+  description={description}
+  canonicalPath={canonicalPath}
+  crumbName="Capybara vs Amnezia"
+  eyebrow="Гид · Сравнение"
+  heading="Capybara VPN vs Amnezia: в чём разница"
+  lead="Два подхода к одному вопросу: Capybara — готовые серверы по короткой подписке за 249 ₽, Amnezia — управляемый VPN с бесплатным тарифом и своим сервером. Сравниваем по одинаковым критериям, интересы раскрываем прямо: Capybara — наш сервис."
+  guidePath={canonicalPath}
+  articleLd={articleLd}
+  breadcrumbLd={breadcrumbLd}
+  articleSection="Сервис"
+  datePublished="2026-12-08"
+  dateModified={modified}
+  ogImage={ogImage}
+  summary="Решают три вещи: цена помесячно (249 ₽ против 290 ₽ только при оплате за два года), бесплатный доступ (сутки с 10 ГБ без карты против постоянного тарифа только на «важные» сайты) и устройства (базово 1 со слотами до 10 против 7 в премиуме)."
+  faqs={faqs}
+>
+  <div class="table-scroll table-compare" role="region" aria-label="Capybara VPN и Amnezia — таблица прокручивается вбок" tabindex="0">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Критерий</th>
+          <th scope="col">Capybara VPN</th>
+          <th scope="col">Amnezia</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Цена помесячно</th>
+          <td><strong>249 ₽ за 30 дней</strong></td>
+          <td>290 ₽ — только при оплате за 2 года (6 960 ₽)</td>
+        </tr>
+        <tr>
+          <th scope="row">Бесплатно</th>
+          <td><strong>Сутки: 10 ГБ, карта не нужна</strong></td>
+          <td>Постоянный Free-тариф, но только «важные» сайты, без YouTube</td>
+        </tr>
+        <tr>
+          <th scope="row">Трафик</th>
+          <td>Безлимит во всех тарифах</td>
+          <td>Безлимит</td>
+        </tr>
+        <tr>
+          <th scope="row">Устройства</th>
+          <td>1 в базовой цене, слоты докупаются (до 10)</td>
+          <td>До 7</td>
+        </tr>
+        <tr>
+          <th scope="row">Локации</th>
+          <td>38 локаций, 100+ серверов</td>
+          <td>20 стран</td>
+        </tr>
+        <tr>
+          <th scope="row">Логи</th>
+          <td><strong>Не хранятся, серверы RAM-only</strong></td>
+          <td>Не собирают, RAM-only</td>
+        </tr>
+        <tr>
+          <th scope="row">Свой сервер</th>
+          <td>Нет</td>
+          <td>Есть — свой сервер и свой IP</td>
+        </tr>
+        <tr>
+          <th scope="row">Поддержка</th>
+          <td><strong>Живой человек в Telegram</strong></td>
+          <td>Документация и каналы</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="table-hint">Таблица шире экрана — прокручивается вбок, в том числе на телефоне. Цифры конкурентов — с публичных страниц Amnezia на 21 октября 2026 года; перед покупкой перепроверьте на сайте сервиса.</p>
+
+  <h2>Цена: месячная честность против длинной подписки</h2>
+  <p>
+    Главный ценовой нюанс Amnezia — самые низкие цифры действуют только при оплате за год
+    или два вперёд: 290 ₽ в месяц превращаются в 6 960 ₽ одним платежом. Capybara продаёт
+    честные короткие периоды: 249 ₽ за 30 дней, а длинные тарифы дешевле за месяц
+    (90 дней — 672 ₽, 180 дней — 1195 ₽, около 199 ₽ в пересчёте). Если VPN нужен «попробовать»,
+    переплачивать за два года не требуется.
+  </p>
+
+  <h2>Бесплатный доступ: сутки без ограничений против постоянного с ограничениями</h2>
+  <p>
+    У Amnezia бесплатный тариф постоянный, но открывает только социально значимые сайты —
+    YouTube, например, не пускает. У Capybara бесплатные сутки ограничены временем и объёмом
+    (10 ГБ), зато без ограничений по сайтам и без банковской карты: этого хватает, чтобы
+    проверить скорость, локации и работу на своих устройствах.
+  </p>
+
+  <h2>Когда выбрать Capybara</h2>
+  <ul>
+    <li>Нужен один телефон или компьютер и подключение за пару минут без настройки серверов.</li>
+    <li>Не хочется платить за год или два вперёд: помесячная цена — самая низкая из пары.</li>
+    <li>Важна поддержка живого человека в Telegram, а не только документация.</li>
+  </ul>
+
+  <h2>Когда выбрать Amnezia</h2>
+  <ul>
+    <li>Нужно много устройств сразу из базовой цены — до семи.</li>
+    <li>Нужен свой сервер на своём IP (self-hosted) или постоянный бесплатный тариф на «важные» сайты.</li>
+    <li>Готовы платить за длинный период ради минимальной цены месяца.</li>
+  </ul>
+
+  <blockquote>
+    Это сравнение двух сервисов из пяти в нашей большой таблице — с AdGuard VPN, Hiro VPN
+    и Happ. Полная версия с десятью критериями — на странице
+    <a href={`${b}/sravnenie/`}>«Сравнение VPN-сервисов»</a>, а тарифы Capybara —
+    <a href={`${b}/tarify/`}>на странице тарифов</a>.
+  </blockquote>
+</GuideLayout>

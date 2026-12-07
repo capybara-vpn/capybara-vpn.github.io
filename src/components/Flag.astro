@@ -1,0 +1,39 @@
+---
+/**
+ * Inline SVG country flags (24x18). Emoji flags are not an option: Windows
+ * has no colour-flag emoji font and renders regional-indicator pairs as
+ * bare letters ("SE", "NL"), which reads as a bug next to the country name.
+ * Simplified but recognisable artwork: stripes, crosses and cantons only.
+ */
+interface Props {
+  code: 'nl' | 'de' | 'fr' | 'us' | 'jp' | 'sg' | 'se' | 'pl' | 'lt' | 'ee' | 'fi' | 'ru' | 'by' | 'kz';
+  class?: string;
+}
+const { code, class: cls = 'h-[18px] w-6' } = Astro.props;
+
+const art: Record<string, string> = {
+  nl: '<rect width="24" height="6" fill="#AE1C28"/><rect y="6" width="24" height="6" fill="#FFFFFF"/><rect y="12" width="24" height="6" fill="#21468B"/>',
+  de: '<rect width="24" height="6" fill="#000000"/><rect y="6" width="24" height="6" fill="#DD0000"/><rect y="12" width="24" height="6" fill="#FFCE00"/>',
+  fr: '<rect width="8" height="18" fill="#0055A4"/><rect x="8" width="8" height="18" fill="#FFFFFF"/><rect x="16" width="8" height="18" fill="#EF4136"/>',
+  pl: '<rect width="24" height="9" fill="#FFFFFF"/><rect y="9" width="24" height="9" fill="#DC143C"/>',
+  se: '<rect width="24" height="18" fill="#006AA7"/><rect x="7" width="3" height="18" fill="#FECC00"/><rect y="7.5" width="24" height="3" fill="#FECC00"/>',
+  fi: '<rect width="24" height="18" fill="#FFFFFF"/><rect x="6" width="3.5" height="18" fill="#002F6C"/><rect y="7.25" width="24" height="3.5" fill="#002F6C"/>',
+  lt: '<rect width="24" height="6" fill="#FDB913"/><rect y="6" width="24" height="6" fill="#006A44"/><rect y="12" width="24" height="6" fill="#C1272D"/>',
+  ee: '<rect width="24" height="6" fill="#0072C6"/><rect y="6" width="24" height="6" fill="#000000"/><rect y="12" width="24" height="6" fill="#FFFFFF"/>',
+  ru: '<rect width="24" height="6" fill="#FFFFFF"/><rect y="6" width="24" height="6" fill="#0039A9"/><rect y="12" width="24" height="6" fill="#D52B1E"/>',
+  by: '<rect width="24" height="12" fill="#C8102E"/><rect y="12" width="24" height="6" fill="#007A33"/><rect width="3.5" height="18" fill="#FFFFFF"/>',
+  jp: '<rect width="24" height="18" fill="#FFFFFF"/><circle cx="12" cy="9" r="4" fill="#BC002D"/>',
+  us: '<rect width="24" height="18" fill="#FFFFFF"/><rect width="24" height="2.57" fill="#B22234"/><rect y="5.14" width="24" height="2.57" fill="#B22234"/><rect y="10.28" width="24" height="2.57" fill="#B22234"/><rect y="15.43" width="24" height="2.57" fill="#B22234"/><rect width="11" height="9.5" fill="#3C3B6E"/><circle cx="2.4" cy="2.4" r="0.85" fill="#FFFFFF"/><circle cx="5.5" cy="2.4" r="0.85" fill="#FFFFFF"/><circle cx="8.6" cy="2.4" r="0.85" fill="#FFFFFF"/><circle cx="2.4" cy="5.6" r="0.85" fill="#FFFFFF"/><circle cx="5.5" cy="5.6" r="0.85" fill="#FFFFFF"/><circle cx="8.6" cy="5.6" r="0.85" fill="#FFFFFF"/><circle cx="2.4" cy="8.6" r="0.85" fill="#FFFFFF"/><circle cx="5.5" cy="8.6" r="0.85" fill="#FFFFFF"/><circle cx="8.6" cy="8.6" r="0.85" fill="#FFFFFF"/>',
+  sg: '<rect width="24" height="9" fill="#EF3340"/><rect y="9" width="24" height="9" fill="#FFFFFF"/><circle cx="6" cy="4.5" r="2.7" fill="#FFFFFF"/><circle cx="7.1" cy="4.5" r="2.4" fill="#EF3340"/>',
+  kz: '<rect width="24" height="18" fill="#00AFCA"/><circle cx="10" cy="9" r="3" fill="#FEC50C"/><circle cx="10" cy="9" r="1.6" fill="#00AFCA"/><rect x="13.5" y="7" width="7" height="1.6" fill="#FEC50C"/><rect x="13.5" y="10.4" width="7" height="1.6" fill="#FEC50C"/>',
+};
+---
+
+<svg
+  class={cls}
+  viewBox="0 0 24 18"
+  preserveAspectRatio="xMidYMid slice"
+  aria-hidden="true"
+  focusable="false"
+  set:html={art[code]}
+/>

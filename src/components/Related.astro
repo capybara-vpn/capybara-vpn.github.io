@@ -19,7 +19,7 @@ const fill = guides.filter((g) => g.href !== current && !relatedPaths.includes(g
 const items = [...relatedPaths, ...fill.map((g) => g.href)]
   .map((p) => byPath[p])
   .filter(Boolean)
-  .slice(0, 4);
+  .slice(0, Math.max(4, relatedPaths.length));
 ---
 
 <nav class="reveal mt-14" aria-label="Читайте также">

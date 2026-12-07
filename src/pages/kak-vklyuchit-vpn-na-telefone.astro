@@ -1,5 +1,7 @@
 ---
 import GuideLayout from '../layouts/GuideLayout.astro';
+import ClientSteps from '../components/ClientSteps.astro';
+import DeviceFrame from '../components/DeviceFrame.astro';
 import { site } from '../data/site';
 import { b } from '../lib/url';
 import { lastModifiedDate } from '../lib/dates';
@@ -83,6 +85,19 @@ const faqs = [
   summary="Подключение на телефоне занимает пять минут: сервис выдаёт готовую ссылку с вашими серверами, вы добавляете её в VPN-клиент, выбираете локацию из 38 и нажимаете «Подключиться». Ручной настройки нет."
   faqs={faqs}
 >
+  <ClientSteps client="клиент на телефоне" />
+
+  <DeviceFrame variant="phone" />
+
+  <h2>Сначала установите VPN-клиент</h2>
+  <p>
+    На телефоне соединение держит отдельная программа — VPN-клиент. На iPhone и iPad подойдёт
+    любой клиент с добавлением подписки по ссылке, например <strong>Streisand</strong> или
+    <strong>Happ</strong>; на Android — например <strong>Happ</strong> или <strong>v2rayNG</strong>.
+    Сервис выдаёт ссылку с готовыми серверами — вставляется в клиент в два касания, настраивать
+    серверы вручную не нужно.
+  </p>
+
   <h2>Как это устроено</h2>
   <p>
     VPN-сервис отвечает за серверы, локации и протокол, а соединение

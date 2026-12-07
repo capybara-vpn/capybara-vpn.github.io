@@ -168,10 +168,65 @@ const faqs = [
     <li><a href="https://kuban.mts.ru/personal/belyj-spisok-servisov" target="_blank" rel="noopener noreferrer">МТС — «Белый список сервисов»</a> (страница Краснодарского края — у МТС перечни региональные)</li>
     <li><a href="https://moscow.megafon.ru/offline_services/" target="_blank" rel="noopener noreferrer">МегаФон — сервисы без ограничений</a></li>
     <li><a href="https://moskva.beeline.ru/whitelist-unlock/" target="_blank" rel="noopener noreferrer">Билайн — «Белый список»</a></li>
-    <li><a href="https://www.yota.ru/whitelist" target="_blank" rel="noopener noreferrer">Yota — перечень сервисов</a></li>
+    <li><a href="https://www.yota.ru/whitelist" target="_blank" rel="noopener noreferrer">Yota — перечень сервисов</a> (<a href={`${b}/belye-spiski-yota/`}>наш разбор</a>)</li>
     <li><a href="https://msk.t2.ru/promo/whitelist" target="_blank" rel="noopener noreferrer">Т2 — «Белый список»</a></li>
     <li><a href="https://digital.gov.ru/news" target="_blank" rel="noopener noreferrer">Минцифры — новости об обновлениях общероссийского перечня</a></li>
   </ul>
+
+  <div class="not-prose card spot relative overflow-hidden p-6 sm:p-7">
+    <p class="mono text-[11px] font-semibold uppercase tracking-[0.18em] text-brand">Проверка за минуту</p>
+    <p class="mt-2 text-[17px] font-semibold text-ink">Ваш оператор — покажем его официальный перечень</p>
+    <p class="mt-1.5 text-[13.5px] leading-relaxed text-ink-2">
+      Выберите оператора: страница покажет ссылку на живой перечень именно этого оператора и подскажет, что сверить в первую очередь.
+    </p>
+    <div class="mt-4 flex flex-col gap-3 sm:flex-row sm:items-end">
+      <label class="grid flex-1 gap-1.5 text-[12px] font-medium text-ink-3">
+        Оператор
+        <select id="wl-operator" class="min-h-[44px] rounded-xl border border-line bg-surface px-3 py-2.5 text-[14.5px] text-ink">
+          <option value="mts">МТС</option>
+          <option value="megafon">МегаФон</option>
+          <option value="bilajn">Билайн</option>
+          <option value="t2">Т2</option>
+          <option value="yota">Yota</option>
+        </select>
+      </label>
+    </div>
+    <div id="wl-result" class="mt-4 grid gap-2 text-[14px] leading-relaxed text-ink-2" aria-live="polite"></div>
+    <p class="mt-3 text-[12px] text-ink-3">Перечни у операторов меняются — официальная страница всегда точнее этой подсказки.</p>
+  </div>
+  <script is:inline>
+    (function () {
+      var data = {
+        mts: { name: 'МТС', url: 'https://kuban.mts.ru/personal/belyj-spisok-servisov', note: 'Перечни МТС региональные: на странице выберите свой город и сверьте категории — госуслуги, банки, поиск, мессенджеры.' },
+        megafon: { name: 'МегаФон', url: 'https://moscow.megafon.ru/offline_services/', note: 'Страница «сервисы без ограничений»: сверьте, есть ли там проблемный сервис. Если открылась версия другого региона, найдите услуги вашего.' },
+        bilajn: { name: 'Билайн', url: 'https://moskva.beeline.ru/whitelist-unlock/', note: 'Официальная страница «Белый список»: ищите свой сервис по названию и категории.' },
+        t2: { name: 'Т2', url: 'https://msk.t2.ru/promo/whitelist', note: 'Официальный перечень Т2: проверьте категории банков, СБП, поиска и такси, а затем — проблемный сайт с домашнего Wi-Fi.' },
+        yota: { name: 'Yota', url: 'https://www.yota.ru/whitelist', note: 'Перечень сервисов Yota без ограничений: сверьте проблемный сайт со списком и повторите проверку в домашней сети.' },
+      };
+      var sel = document.getElementById('wl-operator');
+      var out = document.getElementById('wl-result');
+      if (!sel || !out) return;
+      function render() {
+        var d = data[sel.value];
+        if (!d) return;
+        out.innerHTML = '';
+        var p = document.createElement('p');
+        p.innerHTML = '<strong class="text-ink">Официальный перечень — ' + d.name + ':</strong> ';
+        var a = document.createElement('a');
+        a.href = d.url;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.textContent = d.url.replace('https://', '');
+        p.appendChild(a);
+        var p2 = document.createElement('p');
+        p2.textContent = d.note;
+        out.appendChild(p);
+        out.appendChild(p2);
+      }
+      sel.addEventListener('change', render);
+      render();
+    })();
+  </script>
 
   <h2>Что делать</h2>
   <ul>

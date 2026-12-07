@@ -51,6 +51,10 @@ const guideNotes: Record<string, string> = {
   '/vpn-bez-registracii/': 'вход без почты, телефона и карты',
   '/kak-vklyuchit-vpn-na-telefone/': 'iPhone и Android за 5 минут',
   '/vpn-dlya-windows-11/': 'подключение на Windows 11',
+  '/happ/': 'как добавить ссылку-подписку Capybara в клиент Happ',
+  '/vpn-dlya-telegram/': 'как открыть Telegram через VPN-туннель, начиная с браузера',
+  '/capybara-vs-amnezia/': 'Capybara и Amnezia по одинаковым критериям: цена, устройства, бесплатный доступ',
+  '/belye-spiski-yota/': 'белые списки у Yota: официальный перечень и обход',
 };
 
 const fmtPrice = (n: number) => `${n.toLocaleString('ru-RU')} ₽`;
@@ -81,6 +85,13 @@ export async function GET() {
     ...guides.map(
       (g) => `- [${g.title}](${mdUrl(g.href)})${guideNotes[g.href] ? `: ${guideNotes[g.href]}` : ''}`
     ),
+    // Pages outside the guides registry (status + legal) — listed explicitly
+    // so agents reading only llms.txt still find them.
+    `- [Возврат средств](${mdUrl('/refund/')}): ${guideNotes['/refund/']}`,
+    `- [Политика обработки данных](${mdUrl('/privacy/')}): ${guideNotes['/privacy/']}`,
+    `- [Условия оказания услуг](${mdUrl('/oferta/')}): ${guideNotes['/oferta/']}`,
+    `- [Контакты](${mdUrl('/contacts/')}): ${guideNotes['/contacts/']}`,
+    `- [Локации и серверы](${mdUrl('/status/')}): основные точки подключения и протоколы; полный список из 38 локаций открывается в клиенте`,
     '',
     '## Тарифы',
     '',

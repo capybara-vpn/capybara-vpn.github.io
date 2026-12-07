@@ -1,5 +1,6 @@
 ---
 import GuideLayout from '../layouts/GuideLayout.astro';
+import DeviceFrame from '../components/DeviceFrame.astro';
 import { site } from '../data/site';
 import { b } from '../lib/url';
 import { lastModifiedDate } from '../lib/dates';
@@ -30,10 +31,10 @@ const articleLd = {
   totalTime: 'PT10M',
   estimatedCost: { '@type': 'MonetaryAmount', currency: 'RUB', value: '249' },
   step: [
-    { '@type': 'HowToStep', name: 'Откройте сайт', text: `Откройте ${host} в браузере.` },
-    { '@type': 'HowToStep', name: 'Выберите устройство', text: 'Укажите TV: 1 день бесплатно, карта не нужна.' },
-    { '@type': 'HowToStep', name: 'Заберите пробный период', text: 'Получите 10 ГБ трафика на тест и следуйте инструкции.' },
-    { '@type': 'HowToStep', name: 'Включите', text: 'Выберите локацию и включите соединение.' },
+    { '@type': 'HowToStep', name: 'Откройте сайт', text: `Откройте ${host} в браузере и укажите устройство TV: первый день бесплатно, карта не нужна.` },
+    { '@type': 'HowToStep', name: 'Способ 1 — настройте на самом телевизоре', text: 'Если на Smart TV есть VPN-клиент: добавьте полученную ссылку, выберите локацию и включите соединение.' },
+    { '@type': 'HowToStep', name: 'Способ 2 — настройте на роутере', text: 'Если клиент на телевизоре нет: внесите параметры подключения в роутер один раз — и вся домашняя сеть работает через VPN.' },
+    { '@type': 'HowToStep', name: 'Проверьте видео', text: 'Откройте видео на телевизоре; если тормозит — смените локацию из 38.' },
   ],
 };
 const breadcrumbLd = {
@@ -83,6 +84,8 @@ const faqs = [
   summary="На телевизоре VPN подключается двумя способами: клиентом на самом TV или один раз на роутере — тогда все домашние устройства работают без настройки."
   faqs={faqs}
 >
+    <DeviceFrame variant="tv" />
+
   <h2>Способ 1. Настроить на самом телевизоре</h2>
   <p>
     Подходит для Android TV и для телевизоров с другими системами, где есть

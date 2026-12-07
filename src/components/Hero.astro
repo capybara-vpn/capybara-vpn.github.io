@@ -1,6 +1,7 @@
 ---
 import { site, facts } from '../data/site';
 import Icon from './Icon.astro';
+import Flag from './Flag.astro';
 
 import { b } from '../lib/url';
 ---
@@ -15,7 +16,7 @@ import { b } from '../lib/url';
   <!-- ambient ground: one effect, dealt to the hero -->
   <div class="pointer-events-none absolute inset-x-0 top-0" aria-hidden="true">
     <div class="ambient left-1/2 top-[-340px] h-[540px] w-[min(960px,100vw)] -translate-x-1/2" style="background: var(--glow)"></div>
-    <div class="ambient left-[max(-160px,6%)] top-[140px] h-[360px] w-[360px]" style="background: var(--glow-warm)"></div>
+    <div class="ambient aurora-slow left-[max(-160px,6%)] top-[140px] h-[360px] w-[360px]" style="background: var(--glow-warm)"></div>
     <div class="ambient right-[-140px] top-[380px] h-[320px] w-[min(320px,60vw)]" style="background: var(--glow)"></div>
   </div>
   <div class="dotgrid pointer-events-none absolute inset-x-0 top-0 h-[620px]" aria-hidden="true"></div>
@@ -42,7 +43,7 @@ import { b } from '../lib/url';
         href={site.browserUrl}
         target="_blank"
         rel="noopener noreferrer sponsored nofollow"
-        class="btn btn-primary w-full px-7 py-4 text-[15px] sm:w-auto"
+        class="btn btn-primary btn-shine w-full px-7 py-4 text-[15px] sm:w-auto"
         data-cta
         data-placement="hero"
         data-destination="browser"
@@ -81,22 +82,22 @@ import { b } from '../lib/url';
       </div>
       <div class="hairline rounded-2xl bg-surface/60 px-4 py-3 backdrop-blur-sm">
         <dt class="text-[10px] uppercase tracking-[0.14em] text-ink-3">Локации</dt>
-        <dd class="mt-1 text-[15px] font-semibold text-ink">{facts.locations}</dd>
+        <dd class="mt-1 text-[15px] font-semibold text-ink"><span data-count={facts.locations}>{facts.locations}</span></dd>
       </div>
       <div class="hairline rounded-2xl bg-surface/60 px-4 py-3 backdrop-blur-sm">
         <dt class="text-[10px] uppercase tracking-[0.14em] text-ink-3">Серверы</dt>
-        <dd class="mt-1 text-[15px] font-semibold text-ink">{facts.servers}</dd>
+        <dd class="mt-1 text-[15px] font-semibold text-ink"><span data-count="100">100</span>+</dd>
       </div>
       <div class="hairline rounded-2xl bg-surface/60 px-4 py-3 backdrop-blur-sm">
         <dt class="text-[10px] uppercase tracking-[0.14em] text-ink-3">Каналы</dt>
-        <dd class="mt-1 text-[15px] font-semibold text-ink">до {facts.speed}</dd>
+        <dd class="mt-1 text-[15px] font-semibold text-ink">до <span data-count="10">10</span> Гбит/с</dd>
       </div>
     </dl>
   </div>
 
   <!-- the window: a lit frame holding the connection card, fading into the ground -->
   <div data-hero-in class="relative mx-auto mt-14 max-w-4xl px-4 sm:px-6" style="--hero-i:6">
-    <div class="relative" aria-hidden="true">
+    <div id="hero-window" class="relative">
       <!-- lit frame with a soft fade at the foot -->
       <div
         class="absolute -inset-x-3 -top-3 bottom-[-72px] rounded-[40px] border border-line-strong sm:-inset-x-6"
@@ -131,29 +132,37 @@ import { b } from '../lib/url';
           <span class="chip mono text-[11px] uppercase tracking-[0.12em] text-brand">VLESS</span>
         </div>
 
-        <!-- location + latency: three slides cycling every 3.2s -->
-        <div class="slide-cycle relative mt-6 h-16">
-          <div class="absolute inset-0 flex items-center justify-between rounded-2xl border border-line bg-surface-2/70 px-4 sm:px-5" style="animation-delay: 0s">
+        <!-- Location rows: a selectable client demo (no live ping —
+             hosts change too often to publish them; see /status/). -->
+        <div class="mt-6 grid gap-2" role="group" aria-label="Локации Capybara VPN: нажмите, чтобы замерить отклик из браузера">
+          <button type="button" class="hero-loc flex min-h-[52px] items-center justify-between rounded-2xl border border-line bg-surface-2/70 px-4 text-left transition-colors hover:border-brand/40 sm:px-5" aria-pressed="true" data-loc="Нидерланды">
             <span class="flex items-center gap-3">
-              <span class="text-[24px] leading-none">🇳🇱</span>
-              <span class="text-[17px] font-semibold tracking-tight text-ink">Нидерланды</span>
+              <Flag code="nl" class="h-[18px] w-6 shrink-0 rounded-[4px] ring-1 ring-line-strong" />
+              <span class="text-[16px] font-semibold tracking-tight text-ink">Нидерланды</span>
             </span>
-            <span class="mono text-[13px] font-semibold text-brand">24 мс</span>
-          </div>
-          <div class="absolute inset-0 flex items-center justify-between rounded-2xl border border-line bg-surface-2/70 px-4 sm:px-5" style="animation-delay: -3.2s">
+            <span class="hero-state mono text-[12.5px] font-semibold text-brand">выбрано</span>
+          </button>
+          <button type="button" class="hero-loc flex min-h-[52px] items-center justify-between rounded-2xl border border-line bg-surface-2/70 px-4 text-left transition-colors hover:border-brand/40 sm:px-5" aria-pressed="false" data-loc="Германия">
             <span class="flex items-center gap-3">
-              <span class="text-[24px] leading-none">🇩🇪</span>
-              <span class="text-[17px] font-semibold tracking-tight text-ink">Германия</span>
+              <Flag code="de" class="h-[18px] w-6 shrink-0 rounded-[4px] ring-1 ring-line-strong" />
+              <span class="text-[16px] font-semibold tracking-tight text-ink">Германия</span>
             </span>
-            <span class="mono text-[13px] font-semibold text-brand">31 мс</span>
-          </div>
-          <div class="absolute inset-0 flex items-center justify-between rounded-2xl border border-line bg-surface-2/70 px-4 sm:px-5" style="animation-delay: -6.4s">
+            <span class="hero-state mono text-[12.5px] font-semibold text-ink-3"></span>
+          </button>
+          <button type="button" class="hero-loc flex min-h-[52px] items-center justify-between rounded-2xl border border-line bg-surface-2/70 px-4 text-left transition-colors hover:border-brand/40 sm:px-5" aria-pressed="false" data-loc="Швеция">
             <span class="flex items-center gap-3">
-              <span class="text-[24px] leading-none">🇸🇪</span>
-              <span class="text-[17px] font-semibold tracking-tight text-ink">Швеция</span>
+              <Flag code="se" class="h-[18px] w-6 shrink-0 rounded-[4px] ring-1 ring-line-strong" />
+              <span class="text-[16px] font-semibold tracking-tight text-ink">Швеция</span>
             </span>
-            <span class="mono text-[13px] font-semibold text-brand">28 мс</span>
-          </div>
+            <span class="hero-state mono text-[12.5px] font-semibold text-ink-3"></span>
+          </button>
+          <button type="button" class="hero-loc flex min-h-[52px] items-center justify-between rounded-2xl border border-line bg-surface-2/70 px-4 text-left transition-colors hover:border-brand/40 sm:px-5" aria-pressed="false" data-loc="Финляндия">
+            <span class="flex items-center gap-3">
+              <Flag code="fi" class="h-[18px] w-6 shrink-0 rounded-[4px] ring-1 ring-line-strong" />
+              <span class="text-[16px] font-semibold tracking-tight text-ink">Финляндия</span>
+            </span>
+            <span class="hero-state mono text-[12.5px] font-semibold text-ink-3"></span>
+          </button>
         </div>
 
         <!-- connection switch: on (static — a toggle knob has no business bobbing) -->
@@ -188,5 +197,6 @@ import { b } from '../lib/url';
         </div>
       </div>
     </div>
+    <p class="relative mt-5 text-center text-[12px] text-ink-3">Так выглядит выбор локации в клиенте: нажмите на строку, чтобы переключить. Что доступно именно в вашей сети, точнее всего покажет бесплатный день.</p>
   </div>
 </section>

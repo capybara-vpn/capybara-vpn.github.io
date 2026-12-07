@@ -1,5 +1,7 @@
 ---
 import GuideLayout from '../layouts/GuideLayout.astro';
+import ClientSteps from '../components/ClientSteps.astro';
+import DeviceFrame from '../components/DeviceFrame.astro';
 import { site } from '../data/site';
 import { b } from '../lib/url';
 import { lastModifiedDate } from '../lib/dates';
@@ -83,6 +85,18 @@ const faqs = [
   summary="В Linux подключение занимает около пяти минут: получаете готовую ссылку для VPN-клиента, вручную ничего настраивать не нужно."
   faqs={faqs}
 >
+  <ClientSteps client="Nekoray" />
+
+  <DeviceFrame variant="laptop" />
+
+  <h2>Сначала установите VPN-клиент</h2>
+  <p>
+    Соединение держит отдельная программа на компьютере — VPN-клиент. Установите любой, который
+    умеет добавлять подписку по ссылке: например, <strong>Nekoray</strong>. Дальше всё одинаково:
+    сервис выдаёт готовую ссылку с серверами, вы вставляете её в клиент — и больше ничего
+    настраивать не нужно.
+  </p>
+
   <h2>Шаг 1. Откройте сайт сервиса</h2>
   <p>
     Зайдите на <a href={`${b}/`}>сайт Capybara VPN</a> из любого браузера на

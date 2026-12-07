@@ -203,10 +203,28 @@ html[data-theme="light"] {
 
 /* ---------- materials ---------- */
 .glass {
-  background: var(--glass-bg);
+  /* Liquid-glass recipe: translucent base + diagonal sheen + saturated blur.
+     True iOS refraction (per-pixel bending) is not available in CSS text
+     rendering, so the specular gradient + lit top edge carries the effect. */
+  background:
+    linear-gradient(135deg, color-mix(in oklab, white 13%, transparent), transparent 42%, color-mix(in oklab, white 5%, transparent) 72%, color-mix(in oklab, var(--brand) 9%, transparent)),
+    var(--glass-bg);
   border: 1px solid var(--glass-line);
-  backdrop-filter: blur(18px) saturate(1.6);
-  -webkit-backdrop-filter: blur(18px) saturate(1.6);
+  backdrop-filter: blur(20px) saturate(1.8) brightness(1.04);
+  -webkit-backdrop-filter: blur(20px) saturate(1.8) brightness(1.04);
+}
+.glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(180deg, color-mix(in oklab, white 34%, transparent), color-mix(in oklab, white 7%, transparent) 32%, transparent 62%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
 }
 
 .hairline {
@@ -468,19 +486,6 @@ html[data-theme="light"] {
   animation-play-state: paused;
 }
 
-/* ---------- connection-card loop (hero illustration) ---------- */
-@keyframes slide-cycle {
-  /* 3 slides x 3.2s; each row visible ~1/3 of the cycle */
-  0%, 26% { opacity: 1; transform: translateY(0); }
-  33%, 93% { opacity: 0; transform: translateY(8px); }
-  100% { opacity: 1; transform: translateY(0); }
-}
-.slide-cycle > * {
-  animation: slide-cycle 9.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-}
-.slide-cycle > *:nth-child(2) { animation-delay: -3.2s; }
-.slide-cycle > *:nth-child(3) { animation-delay: -6.4s; }
-
 @keyframes dash-flow {
   to { stroke-dashoffset: -36; }
 }
@@ -643,11 +648,10 @@ details.faq[open]:not(.is-closing) .faq-body {
   -webkit-backdrop-filter: blur(28px) saturate(1.4);
 }
 
-/* The open sheet owns the screen: the sticky dock, the consent card and the
-   cookie pill float at higher z-indexes and would punch through it. */
+/* The open sheet owns the screen: the sticky dock and the consent card
+   float at higher z-indexes and would punch through it. */
 html.menu-open #mobile-cta,
-html.menu-open #consent,
-html.menu-open #consent-manage-wrap {
+html.menu-open #consent {
   visibility: hidden;
 }
 
@@ -676,6 +680,31 @@ html.menu-open #consent-manage-wrap {
 }
 html.menu-open, html.menu-open body {
   overflow: hidden;
+}
+
+/* Header search: the input expands inside the pill, secondary header
+   items step aside while it is open. */
+@keyframes search-in {
+  from { opacity: 0; transform: translateX(14px) scaleX(0.94); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes search-drop {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: none; }
+}
+#header-search { animation: search-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) both; transform-origin: right center; }
+#search-results-wrap { animation: search-drop 0.25s ease both; }
+/* !important: Tailwind's utilities layer (lg:flex etc.) outranks the
+   components layer these rules live in. */
+html.search-open #search-open { display: none !important; }
+@media (min-width: 1024px) {
+  html.search-open #header-nav,
+  html.search-open #header-trial { display: none !important; }
+}
+@media (max-width: 639px) {
+  html.search-open #header-logo,
+  html.search-open #header-cta,
+  html.search-open #theme-toggle { display: none !important; }
 }
 
 /* ---------- footer columns ---------- */
@@ -761,46 +790,137 @@ details.footer-col[open] .footer-body {
   border-radius: 4px;
 }
 
-/* ---------- server status dots (client script rewrites className — global) ---------- */
-.status-dot {
-  display: inline-block;
-  width: 0.75rem;
-  height: 0.75rem;
-  border-radius: 9999px;
-  background: color-mix(in oklab, var(--ink) 25%, transparent);
-}
-.status-dot-idle {
-  background: color-mix(in oklab, var(--ink) 25%, transparent);
-}
-.status-dot-check {
-  background: var(--amber);
-  animation: status-pulse 1.1s ease-in-out infinite;
-}
-.status-dot-ok {
-  background: var(--brand);
-  box-shadow: 0 0 10px color-mix(in oklab, var(--brand) 55%, transparent);
-}
-.status-dot-slow {
-  background: var(--amber);
-  box-shadow: 0 0 10px color-mix(in oklab, var(--amber) 45%, transparent);
-}
-.status-dot-fail {
-  background: oklch(58% 0.19 25);
-  box-shadow: 0 0 10px oklch(58% 0.19 25 / 45%);
-}
-@keyframes status-pulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.35; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .status-dot-check { animation: none; }
-}
-
 /* ---------- reading progress ---------- */
 #read-progress {
   transform-origin: 0 50%;
   transform: scaleX(0);
   will-change: transform;
+}
+
+/* ---------- refresh: shine, aurora, toc, to-top ---------- */
+/* Light sweep across primary buttons on hover — the one scheduled
+   "delight" moment, triggered by the visitor's own action. */
+.btn-shine { overflow: hidden; }
+.btn-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, 0.35) 50%, transparent 60%);
+  transform: translateX(-130%);
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+.btn-shine:hover::after { transform: translateX(130%); }
+
+@keyframes aurora-drift {
+  0%, 100% { transform: translate3d(-2%, 0, 0) scale(1); }
+  50% { transform: translate3d(3%, -2.5%, 0) scale(1.07); }
+}
+.aurora { animation: aurora-drift 16s ease-in-out infinite; }
+.aurora-slow { animation: aurora-drift 22s ease-in-out infinite reverse; }
+
+#hero-window {
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* Guide table of contents (built by the inline script in GuideLayout) */
+#toc-list { list-style: decimal; padding-left: 1.25em; }
+#toc-list li::marker { color: var(--brand); font-weight: 600; }
+.toc-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  color: var(--ink-2);
+  transition: color 0.2s ease;
+}
+.toc-link:hover { color: var(--brand); }
+.guide-body h2 { scroll-margin-top: 104px; }
+
+/* Back-to-top pill (BaseLayout button, site.ts toggles .is-visible) */
+#to-top {
+  position: fixed;
+  right: 12px;
+  bottom: calc(140px + env(safe-area-inset-bottom));
+  z-index: 55;
+  display: flex;
+  height: 44px;
+  width: 44px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px) saturate(1.8) brightness(1.04);
+  -webkit-backdrop-filter: blur(20px) saturate(1.8) brightness(1.04);
+  color: var(--ink-2);
+  box-shadow: var(--shadow-card);
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease, color 0.2s ease;
+}
+#to-top.is-visible { opacity: 1; transform: none; pointer-events: auto; }
+#to-top:hover { color: var(--brand); }
+@media (min-width: 768px) {
+  /* Clear of the bottom edge and the mobile dock. */
+  #to-top { right: 20px; bottom: 76px; }
+}
+
+/* ---------- modern touches: view transitions, nav, anchors, advisor ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root) { animation: vt-out 0.22s ease both; }
+  ::view-transition-new(root) { animation: vt-in 0.3s cubic-bezier(0.22, 1, 0.36, 1) both; }
+}
+@keyframes vt-out { to { opacity: 0; transform: translateY(-6px); } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(10px); } }
+
+#site-header nav a { position: relative; }
+#site-header nav a::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 4px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--brand), var(--amber));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+#site-header nav a:hover::after,
+#site-header nav a[aria-current="page"]::after { transform: scaleX(1); }
+#site-header nav a[aria-current="page"] { color: var(--brand); }
+
+.manual-anchor {
+  margin-left: 0.4em;
+  opacity: 0;
+  color: var(--brand);
+  text-decoration: none;
+  font-weight: 600;
+  transition: opacity 0.2s ease;
+}
+.manual-anchor::before { content: "#"; }
+.guide-body h2:hover .manual-anchor,
+.manual-anchor:focus-visible { opacity: 1; }
+
+.btn-magnetic { will-change: transform; }
+
+.hero-loc[aria-pressed="true"] {
+  border-color: color-mix(in oklab, var(--brand) 55%, var(--line)) !important;
+  background: var(--brand-soft) !important;
+  color: var(--ink);
+}
+
+.dev-chip[aria-pressed="true"] {
+  border-color: var(--brand) !important;
+  background: var(--brand) !important;
+  color: var(--brand-ink) !important;
+  box-shadow: 0 6px 18px -6px color-mix(in oklab, var(--brand) 75%, transparent);
+  transform: scale(1.08);
 }
 
 /* ---------- misc ---------- */
@@ -906,6 +1026,12 @@ details.footer-col[open] .footer-body {
 .guide-body a:hover {
   text-decoration-color: var(--brand);
 }
+/* Buttons inside articles keep button colours: the generic guide link rule
+   above would paint primary-button text the same mint as its background
+   (invisible text on /tarify/ featured card) and underline ghost buttons. */
+.guide-body a.btn { text-decoration: none; font-weight: 590; }
+.guide-body a.btn-primary { color: var(--brand-ink); }
+.guide-body a.btn-ghost { color: var(--ink); }
 .guide-body ul, .guide-body ol {
   padding-left: 1.3em;
   display: grid;
@@ -1015,6 +1141,9 @@ details.footer-col[open] .footer-body {
 }
 
 /* ---------- state overrides (unlayered) ---------- */
+/* Header pill keeps a fixed comfortable height (64px): compacting it on
+   scroll made the 40-44px buttons sit tight against the pill edges again.
+   Only the shadow deepens on scroll (components layer, above). */
 .card-hover:hover .icon-wrap {
   color: var(--brand);
 }
@@ -1036,6 +1165,7 @@ html.has-consent #mobile-cta {
     fill: CanvasText;
     opacity: 0.25;
   }
+  .glass::before { display: none; }
 }
 
 /* Translucency is decoration, not information: frost it solid. */
@@ -1045,6 +1175,7 @@ html.has-consent #mobile-cta {
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
   }
+  .glass::before { display: none; }
   .menu-veil {
     background: var(--bg);
     backdrop-filter: none;
@@ -1063,10 +1194,14 @@ html.has-consent #mobile-cta {
     transform: none;
   }
   .orbit-slow, .orbit-rev, .floaty, .glow-pulse, .rail-track,
-  .slide-cycle > *, .spark-flow, .ping-dot::after,
+  .spark-flow, .ping-dot::after,
+  .aurora, .aurora-slow,
   .border-conic::before {
     animation: none !important;
   }
+  .btn-shine::after { display: none; }
+  #header-search, #search-results-wrap { animation: none; }
+  #hero-window { transition: none; }
   .rail { overflow-x: auto; }
   .reveal {
     opacity: 1;

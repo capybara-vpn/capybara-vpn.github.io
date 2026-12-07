@@ -77,7 +77,7 @@ const groupKeys = Object.keys(GROUPS) as Group[];
         <a href={withBase('/#platforms')} class="py-2 text-ink-2 transition-colors hover:text-ink">Устройства</a>
         <a href={withBase('/#pricing')} class="py-2 text-ink-2 transition-colors hover:text-ink">Тарифы</a>
         <a href={withBase('/#faq')} class="py-2 text-ink-2 transition-colors hover:text-ink">FAQ</a>
-        <a href={withBase('/status/')} class="py-2 text-ink-2 transition-colors hover:text-ink">Статус серверов</a>
+        <a href={withBase('/status/')} class="py-2 text-ink-2 transition-colors hover:text-ink">Локации и серверы</a>
       </nav>
 
       {
@@ -107,7 +107,7 @@ const groupKeys = Object.keys(GROUPS) as Group[];
                   {guides
                     .filter((g) => g.group === group)
                     .map((g) => (
-                      <a href={withBase(g.href)} class="py-2 text-ink-2 transition-colors hover:text-ink">
+                      <a href={withBase(g.href)} class="flex min-h-[44px] items-center py-1 text-ink-2 transition-colors hover:text-ink">
                         {g.title}
                       </a>
                     ))}
@@ -141,7 +141,8 @@ const groupKeys = Object.keys(GROUPS) as Group[];
         <a href={withBase('/oferta/')} class="underline decoration-line-strong underline-offset-4 transition-colors hover:text-ink">Условия</a>
         <a href={withBase('/refund/')} class="underline decoration-line-strong underline-offset-4 transition-colors hover:text-ink">Возврат</a>
         <a href={withBase('/contacts/')} class="underline decoration-line-strong underline-offset-4 transition-colors hover:text-ink">Контакты</a>
-        <a href={withBase('/status/')} class="underline decoration-line-strong underline-offset-4 transition-colors hover:text-ink">Статус серверов</a>
+        <a href={withBase('/status/')} class="underline decoration-line-strong underline-offset-4 transition-colors hover:text-ink">Локации</a>
+        <button id="consent-manage" type="button" class="hidden cursor-pointer text-[12.5px] underline decoration-line-strong underline-offset-4 transition-colors hover:text-ink" aria-label="Изменить настройки аналитики">Настройки cookie</button>
         {/* /pricing.md intentionally not linked (owner, 2026-11-28): 40+
             internal links made it the likeliest text file to land in the
             search index. The file stays up for AI agents via llms.txt. */}

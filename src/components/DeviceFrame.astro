@@ -1,0 +1,101 @@
+---
+import Flag from './Flag.astro';
+import Icon from './Icon.astro';
+import Logo from './Logo.astro';
+
+interface Props {
+  variant?: 'phone' | 'laptop' | 'tv';
+}
+const { variant = 'phone' } = Astro.props;
+
+const rows = [
+  { code: 'nl' as const, name: 'Нидерланды' },
+  { code: 'de' as const, name: 'Германия' },
+  { code: 'se' as const, name: 'Швеция' },
+];
+---
+
+<figure class="not-prose reveal my-2">
+  <div aria-hidden="true">
+    {
+      variant === 'phone' && (
+        <div class="mx-auto w-[220px] rounded-[2rem] border border-line-strong bg-surface p-3 shadow-[var(--shadow-pop)]">
+          <div class="mx-auto mb-3 h-1.5 w-16 rounded-full bg-surface-2" />
+          <div class="flex items-center gap-2 px-1">
+            <Logo class="h-7 w-7 rounded-full object-cover ring-1 ring-line-strong" />
+            <span class="text-[13px] font-semibold text-ink">Capybara VPN</span>
+            <span class="ml-auto inline-flex items-center gap-1 text-[10.5px] font-medium text-brand">
+              <span class="h-1.5 w-1.5 rounded-full bg-brand" /> Подключено
+            </span>
+          </div>
+          <div class="mt-3 grid gap-1.5">
+            {rows.map((r, i) => (
+              <div class:list={['flex items-center gap-2 rounded-xl border px-3 py-2.5 text-[13px]', i === 0 ? 'border-brand/50 bg-brand-soft font-semibold text-ink' : 'border-line bg-surface-2/60 text-ink-2']}>
+                <Flag code={r.code} class="h-3.5 w-5 shrink-0 rounded-[3px] ring-1 ring-line-strong" />
+                {r.name}
+                {i === 0 && <Icon name="check" class="ml-auto h-3.5 w-3.5 text-brand" />}
+              </div>
+            ))}
+          </div>
+          <div class="mt-3 rounded-full bg-brand py-2.5 text-center text-[13px] font-semibold text-[var(--brand-ink)]">Включить соединение</div>
+          <div class="mt-2.5 flex items-center justify-between px-1 text-[11px] text-ink-3">
+            <span>VLESS · 38 локаций</span>
+            <span>до 10 Гбит/с</span>
+          </div>
+        </div>
+      )
+    }
+    {
+      variant === 'laptop' && (
+        <div class="mx-auto max-w-[430px]">
+          <div class="rounded-2xl border border-line-strong bg-surface p-4 shadow-[var(--shadow-pop)]">
+            <div class="flex items-center gap-2">
+              <Logo class="h-7 w-7 rounded-full object-cover ring-1 ring-line-strong" />
+              <span class="text-[13.5px] font-semibold text-ink">Capybara VPN</span>
+              <span class="chip ml-auto px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-brand">VLESS</span>
+            </div>
+            <div class="mt-3 grid gap-1.5">
+              {rows.map((r, i) => (
+                <div class:list={['flex items-center gap-2.5 rounded-xl border px-3.5 py-2.5 text-[13.5px]', i === 0 ? 'border-brand/50 bg-brand-soft font-semibold text-ink' : 'border-line bg-surface-2/60 text-ink-2']}>
+                  <Flag code={r.code} class="h-4 w-6 shrink-0 rounded-[3px] ring-1 ring-line-strong" />
+                  {r.name}
+                  {i === 0 && <Icon name="check" class="ml-auto h-4 w-4 text-brand" />}
+                </div>
+              ))}
+            </div>
+            <div class="mt-3 flex items-center justify-between">
+              <span class="text-[12px] text-ink-3">Подписка добавлена · 38 локаций</span>
+              <span class="rounded-full bg-brand px-4 py-2 text-[12.5px] font-semibold text-[var(--brand-ink)]">Подключить</span>
+            </div>
+          </div>
+          <div class="mx-auto h-2.5 w-[94%] rounded-b-xl border border-t-0 border-line bg-surface-2" />
+        </div>
+      )
+    }
+    {
+      variant === 'tv' && (
+        <div class="mx-auto max-w-[460px]">
+          <div class="rounded-2xl border border-line-strong bg-surface p-4 shadow-[var(--shadow-pop)]">
+            <div class="flex items-center gap-2">
+              <Logo class="h-7 w-7 rounded-full object-cover ring-1 ring-line-strong" />
+              <span class="text-[13.5px] font-semibold text-ink">Capybara VPN</span>
+              <span class="ml-auto text-[11px] text-ink-3">Smart TV</span>
+            </div>
+            <div class="mt-3 grid gap-1.5">
+              {rows.map((r, i) => (
+                <div class:list={['flex items-center gap-2.5 rounded-xl border px-3.5 py-2.5 text-[13.5px]', i === 0 ? 'border-brand/50 bg-brand-soft font-semibold text-ink' : 'border-line bg-surface-2/60 text-ink-2']}>
+                  <Flag code={r.code} class="h-4 w-6 shrink-0 rounded-[3px] ring-1 ring-line-strong" />
+                  {r.name}
+                  {i === 0 && <Icon name="check" class="ml-auto h-4 w-4 text-brand" />}
+                </div>
+              ))}
+            </div>
+          </div>
+          <div class="mx-auto h-3 w-16 bg-surface-2" />
+          <div class="mx-auto h-2 w-44 rounded-full bg-surface-2" />
+        </div>
+      )
+    }
+  </div>
+  <figcaption class="mt-3 text-center text-[12px] text-ink-3">Схема экрана: добавление подписки и выбор локации в клиенте</figcaption>
+</figure>

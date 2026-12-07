@@ -4,19 +4,19 @@ import type { IconName } from '../lib/icon';
 import { guides } from '../data/guides';
 import { withBase } from '../lib/url';
 
-const platforms: { name: string; icon: IconName; note: string }[] = [
-  { name: 'iOS', icon: 'phone', note: 'iPhone · iPad' },
-  { name: 'Android', icon: 'phone', note: 'смартфоны · планшеты' },
-  { name: 'Windows', icon: 'grid', note: 'ПК · ноутбуки' },
-  { name: 'macOS', icon: 'laptop', note: 'Mac' },
-  { name: 'Linux', icon: 'terminal', note: 'десктоп' },
-  { name: 'TV', icon: 'tv', note: 'Smart TV' },
-  { name: 'Роутер', icon: 'router', note: 'Wi-Fi роутер' },
+const platforms: { name: string; icon: IconName; note: string; href: string }[] = [
+  { name: 'iOS', icon: 'phone', note: 'iPhone · iPad', href: '/ios/' },
+  { name: 'Android', icon: 'phone', note: 'смартфоны · планшеты', href: '/android/' },
+  { name: 'Windows', icon: 'grid', note: 'ПК · ноутбуки', href: '/windows/' },
+  { name: 'macOS', icon: 'laptop', note: 'Mac', href: '/macos/' },
+  { name: 'Linux', icon: 'terminal', note: 'десктоп', href: '/linux/' },
+  { name: 'TV', icon: 'tv', note: 'Smart TV', href: '/tv/' },
+  { name: 'Роутер', icon: 'router', note: 'Wi-Fi роутер', href: '/router/' },
 ] as const;
 ---
 
 <section id="platforms" class="relative border-y border-line bg-bg-2" aria-labelledby="platforms-title">
-  <div class="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-24">
+  <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:py-20">
     <div class="reveal mx-auto max-w-2xl text-center">
       <p class="eyebrow justify-center">Платформы</p>
       <h2 id="platforms-title" class="mt-4 text-[clamp(1.7rem,1rem+2.2vw,2.6rem)] font-bold leading-[1.1] tracking-[-0.025em] text-ink">
@@ -31,12 +31,15 @@ const platforms: { name: string; icon: IconName; note: string }[] = [
     <ul class="reveal mx-auto mt-10 grid max-w-4xl grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-7" aria-label="Поддерживаемые платформы">
       {
         platforms.map((p) => (
-          <li class="card card-hover spot flex flex-col items-center gap-1.5 px-3 py-6 text-center">
-            <span class="icon-wrap flex h-11 w-11 items-center justify-center rounded-xl border border-brand/25 bg-brand-soft text-brand">
-              <Icon name={p.icon} class="h-5.5 w-5.5" />
-            </span>
-            <h3 class="mt-2 text-[15px] font-semibold text-ink">{p.name}</h3>
-            <span class="text-[12px] text-ink-3">{p.note}</span>
+          <li class="card card-hover spot">
+            <a href={withBase(p.href)} class="group flex h-full flex-col items-center gap-1.5 px-3 py-6 text-center" aria-label={`Настройка на ${p.name}`}>
+              <span class="icon-wrap flex h-11 w-11 items-center justify-center rounded-xl border border-brand/25 bg-brand-soft text-brand">
+                <Icon name={p.icon} class="h-5.5 w-5.5" />
+              </span>
+              <h3 class="mt-2 text-[15px] font-semibold text-ink">{p.name}</h3>
+              <span class="text-[12px] text-ink-3">{p.note}</span>
+              <span class="mt-1 text-[11px] font-medium text-brand opacity-0 transition-opacity duration-300 group-hover:opacity-100">Инструкция</span>
+            </a>
           </li>
         ))
       }
@@ -60,7 +63,7 @@ const platforms: { name: string; icon: IconName; note: string }[] = [
           .map((g) => (
             <a
               href={withBase(g.href)}
-              class="chip min-h-[36px] px-3 py-1.5 transition-colors hover:border-brand/50 hover:text-ink"
+              class="chip min-h-[44px] px-3.5 py-1.5 transition-colors hover:border-brand/50 hover:text-ink"
             >
               {g.short}
             </a>

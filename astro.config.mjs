@@ -63,7 +63,7 @@ const LLMS_PAGES = [
   ['refund/index.html', 'Возврат средств'],
   ['privacy/index.html', 'Политика обработки данных'],
   ['contacts/index.html', 'Контакты'],
-  ['status/index.html', 'Статус серверов'],
+  ['status/index.html', 'Локации и серверы'],
   ['vpn-dlya-youtube/index.html', 'VPN для YouTube'],
   ['vpn-dlya-instagram/index.html', 'VPN для Instagram'],
   ['vpn-dlya-raboty/index.html', 'VPN для работы'],
@@ -75,6 +75,10 @@ const LLMS_PAGES = [
   ['vpn-bez-registracii/index.html', 'VPN без регистрации'],
   ['kak-vklyuchit-vpn-na-telefone/index.html', 'VPN на телефоне'],
   ['vpn-dlya-windows-11/index.html', 'VPN на Windows 11'],
+  ['happ/index.html', 'Capybara VPN в Happ'],
+  ['vpn-dlya-telegram/index.html', 'VPN для Telegram'],
+  ['capybara-vs-amnezia/index.html', 'Capybara vs Amnezia'],
+  ['belye-spiski-yota/index.html', 'Белые списки Yota'],
 ];
 
 /**
