@@ -39,9 +39,9 @@ import { withBase } from '../lib/url';
         aria-label="Запрос для поиска по сайту"
       />
       <button id="search-close" type="button" class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-line text-ink-2 transition-colors hover:border-brand hover:text-ink" aria-label="Закрыть поиск">
-        <Icon name="close" class="h-4 w-4" />
+        <Icon name="close" class="h-5 w-5" />
       </button>
-      <div id="search-results-wrap" class="glass absolute inset-x-0 top-[calc(100%+10px)] hidden rounded-3xl border border-line-strong p-2 shadow-[var(--shadow-pop)]">
+      <div id="search-results-wrap" class="absolute inset-x-0 top-[calc(100%+10px)] hidden rounded-3xl border border-line-strong bg-surface/95 p-2 shadow-[var(--shadow-pop)] backdrop-blur-xl">
         <ul id="search-results" class="grid max-h-[60vh] gap-1 overflow-y-auto pr-1"></ul>
         <p class="px-3 py-2 text-[12px] text-ink-3">Ищем по заголовкам, вопросам и тексту гайдов</p>
       </div>
@@ -64,20 +64,20 @@ import { withBase } from '../lib/url';
       <button
         id="search-open"
         type="button"
-        class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-line bg-surface/60 text-ink-2 transition-colors hover:border-brand hover:text-ink"
+        class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-line-strong text-ink transition-colors hover:border-brand hover:text-ink"
         aria-label="Поиск по сайту"
       >
-        <Icon name="search" class="h-4.5 w-4.5" />
+        <Icon name="search" class="h-5 w-5" />
       </button>
       <button
         id="theme-toggle"
         type="button"
-        class="hidden h-10 w-10 shrink-0 items-center justify-center rounded-full border border-line bg-surface/60 text-ink-2 transition-colors hover:border-brand hover:text-ink min-[480px]:flex"
+        class="hidden h-10 w-10 shrink-0 items-center justify-center rounded-full border border-line-strong text-ink transition-colors hover:border-brand hover:text-ink min-[480px]:flex"
         aria-label="Переключить светлую и тёмную тему"
       >
         {/* moon shows in light, sun in dark; toggled by html[data-theme] */}
-        <span class="i-moon flex"><Icon name="moon" class="h-4 w-4" /></span>
-        <span class="i-sun flex"><Icon name="sun" class="h-4 w-4" /></span>
+        <span class="i-moon flex"><Icon name="moon" class="h-5 w-5" /></span>
+        <span class="i-sun flex"><Icon name="sun" class="h-5 w-5" /></span>
       </button>
 
       <a
@@ -97,7 +97,7 @@ import { withBase } from '../lib/url';
         data-placement="header"
         data-destination="browser"
       >
-        <Icon name="globe" class="h-4 w-4" />
+        <Icon name="globe" class="h-5 w-5" />
         {/* Two mutually exclusive labels: display:none removes a span from
             the accessibility tree, so the accessible name never doubles into
             «Подключиться Подключить» (audit 2026-11-28). */}
@@ -109,13 +109,13 @@ import { withBase } from '../lib/url';
       <button
         id="menu-btn"
         type="button"
-        class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-line bg-surface/60 text-ink transition-colors hover:border-brand lg:hidden"
+        class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-line-strong text-ink transition-colors hover:border-brand lg:hidden"
         aria-label="Открыть меню"
         aria-expanded="false"
         aria-controls="mobile-menu"
       >
-        <span class="i-burger flex"><Icon name="burger" class="h-4.5 w-4.5" /></span>
-        <span class="i-close flex"><Icon name="close" class="h-4.5 w-4.5" /></span>
+        <span class="i-burger flex"><Icon name="burger" class="h-5 w-5" /></span>
+        <span class="i-close flex"><Icon name="close" class="h-5 w-5" /></span>
       </button>
     </div>
   </div>
@@ -142,7 +142,7 @@ import { withBase } from '../lib/url';
           >
             {n.label}
             <span class="text-brand" aria-hidden="true">
-              <Icon name="arrow" class="h-4.5 w-4.5" />
+              <Icon name="arrow" class="h-5 w-5" />
             </span>
           </a>
         ))
