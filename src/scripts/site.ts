@@ -12,7 +12,6 @@ const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
    the toggle and remembers the choice. */
 {
   const root = document.documentElement;
-  const btn = document.getElementById('theme-toggle');
   const meta = document.getElementById('meta-theme-color');
   const CHROME: Record<'light' | 'dark', string> = { light: '#f7f5f1', dark: '#151b20' };
   const set = (t: 'light' | 'dark') => {
@@ -25,10 +24,14 @@ const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       /* noop */
     }
   };
-  btn?.addEventListener('click', () => {
-    set(root.dataset.theme === 'dark' ? 'light' : 'dark');
-    track('theme_toggle', { to: root.dataset.theme || '?' });
-    trackYm('theme_toggle', { to: root.dataset.theme || '?' });
+  // Two toggle buttons exist: one in the header (640px+) and one in the
+  // mobile menu sheet (below 640px search/theme live there instead).
+  document.querySelectorAll('.theme-toggle-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      set(root.dataset.theme === 'dark' ? 'light' : 'dark');
+      track('theme_toggle', { to: root.dataset.theme || '?' });
+      trackYm('theme_toggle', { to: root.dataset.theme || '?' });
+    });
   });
 }
 
@@ -202,6 +205,14 @@ function trackYm(name: string, params: Record<string, string> = {}) {
   }
 
   openBtn?.addEventListener('click', () => setOpen(true));
+  // Mobile-menu entry point (header search button is hidden below 640px):
+  // close the sheet first, then expand the search in the pill.
+  document.getElementById('search-open-mobile')?.addEventListener('click', () => {
+    document.documentElement.classList.remove('menu-open');
+    document.getElementById('mobile-menu')?.classList.remove('open');
+    document.getElementById('menu-btn')?.setAttribute('aria-expanded', 'false');
+    setOpen(true);
+  });
   document.getElementById('search-close')?.addEventListener('click', () => setOpen(false));
   input?.addEventListener('input', () => {
     void render(input.value);
