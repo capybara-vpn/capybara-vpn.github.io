@@ -442,16 +442,27 @@ if (!reduced && window.matchMedia('(pointer: fine)').matches) {
 
 /* ---------- active nav item ---------- */
 {
-  const path = window.location.pathname;
-  document
-    .querySelectorAll<HTMLAnchorElement>('#site-header nav a, #mobile-menu nav a')
-    .forEach((a) => {
-      try {
-        if (new URL(a.href).pathname === path) a.setAttribute('aria-current', 'page');
-      } catch {
-        /* href without a resolvable URL — skip */
-      }
-    });
+  const markActiveNav = () => {
+    const path = window.location.pathname;
+    document
+      .querySelectorAll<HTMLAnchorElement>('#site-header nav a, #mobile-menu nav a')
+      .forEach((a) => {
+        try {
+          const url = new URL(a.href);
+          // Anchor links such as "/#how" share pathname "/" with the
+          // homepage. Comparing pathname alone falsely marks them as the
+          // current page on load, so only plain page links can be current.
+          if (!url.hash && url.pathname === path) {
+            a.setAttribute('aria-current', 'page');
+          } else {
+            a.removeAttribute('aria-current');
+          }
+        } catch {
+          /* href without a resolvable URL — skip */
+        }
+      });
+  };
+  markActiveNav();
 }
 
 /* ---------- magnetic primary buttons (fine pointer only) ---------- */
