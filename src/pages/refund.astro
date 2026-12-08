@@ -11,7 +11,6 @@ const ogImage = '/og/og-image.jpg';
 
 const canonicalPath = '/refund/';
 const modified = lastModifiedDate(canonicalPath);
-const officialTerms = 'https://capybara.black/terms';
 
 const articleLd = {
   '@context': 'https://schema.org',
@@ -126,7 +125,7 @@ const faqs = [
   <h2>Полный текст правил</h2>
   <p>
     Раздел о платежах и возвратах — в
-    <a href={officialTerms} target="_blank" rel="noopener noreferrer">условиях пользования сервисом</a>.
+    <a href={`${b}/oferta/#polnyy-tekst-usloviy`}>условиях оказания услуг</a> (раздел 6).
     Про оплату подробнее — в гайде <a href={`${b}/oplata/`}>«Как оплатить»</a>.
   </p>
 
