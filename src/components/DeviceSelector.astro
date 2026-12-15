@@ -2,13 +2,14 @@
 /**
  * Device-count selector (1-10) shared by the homepage pricing and /tarify/.
  * Updates every [data-price-for] / [data-per30-for] / [data-savings-for]
- * price on the page. Slot prices per plan period are derived from the
- * service landing totals at 10 devices (1140 / 3075 / 5470 ₽):
+ * price on the page. Slot prices are confirmed by the owner (2026-12-15) and
+ * live in src/data/site.ts next to plans:
+ * totals at 10 devices: 1140 / 3075 / 5470 ₽ →
  * (1140-249)/9 = 99, (3075-672)/9 = 267, (5470-1195)/9 = 475.
  */
 ---
 
-<div class="reveal relative mx-auto mt-10 max-w-2xl rounded-3xl border border-line bg-surface/70 px-5 py-6 text-center backdrop-blur-sm sm:px-7">
+<div class="reveal relative mx-auto mt-10 max-w-2xl rounded-3xl border border-line bg-surface/70 px-5 py-6 text-center backdrop-blur-sm sm:px-7" data-md-skip="true">
   <p class="text-[15px] font-semibold text-ink">Сколько устройств будете подключать?</p>
   <p class="mx-auto mt-1.5 max-w-md text-[12.5px] leading-relaxed text-ink-3">
     Выберите количество — цена в карточках обновится.
@@ -34,24 +35,42 @@
 </div>
 
 <script>
+  import { plans, deviceSlotPricing } from '../data/site';
+
   const chips = document.querySelectorAll<HTMLButtonElement>('.dev-chip');
   const rec = document.getElementById('devices-rec');
   if (chips.length && rec) {
-    const SLOT_PRICE: Record<string, number> = { '30d': 99, '90d': 267, '180d': 475 };
-    const PLAN_DAYS: Record<string, number> = { '30d': 30, '90d': 90, '180d': 180 };
-    const BASE_PRICE: Record<string, number> = { '30d': 249, '90d': 672, '180d': 1195 };
+    const SLOT_PRICE: Record<string, number> = Object.fromEntries(
+      plans.map((p) => [p.id, deviceSlotPricing[p.id].slot])
+    );
+    const PLAN_DAYS: Record<string, number> = Object.fromEntries(plans.map((p) => [p.id, p.days]));
+    const BASE_PRICE: Record<string, number> = Object.fromEntries(plans.map((p) => [p.id, p.price]));
     const fmt = (v: number) => `${v.toLocaleString('ru-RU')} ₽`;
     const slotWord = (n: number) => (n === 1 ? 'слот' : n >= 2 && n <= 4 ? 'слота' : 'слотов');
+    const consentGranted = () => {
+      try {
+        const raw = localStorage.getItem('capybara-consent-v1');
+        if (!raw) return false;
+        if (raw === 'granted') return true;
+        if (raw === 'denied') return false;
+        const parsed = JSON.parse(raw) as { v?: unknown; ts?: unknown };
+        return parsed.v === 'granted' && typeof parsed.ts === 'number' && Date.now() - parsed.ts < 180 * 86400000;
+      } catch {
+        return false;
+      }
+    };
     const trackBoth = (name: string, params: Record<string, string>) => {
       const w = window as unknown as {
         gtag?: (...a: unknown[]) => void;
         ym?: (...a: unknown[]) => void;
       };
       const ymId = document.documentElement.dataset.ymId;
-      try {
-        w.gtag?.('event', name, params);
-      } catch {
-        /* noop */
+      if (consentGranted()) {
+        try {
+          w.gtag?.('event', name, params);
+        } catch {
+          /* noop */
+        }
       }
       try {
         if (w.ym && ymId) w.ym(ymId, 'event', name, params);
@@ -80,7 +99,16 @@
         const savingsEl = document.querySelector<HTMLElement>(`[data-savings-for="${id}"]`);
         if (savingsEl) savingsEl.textContent = ` · экономия ${fmt(Math.round(refTotal - total))}`;
         const card = document.querySelector<HTMLElement>(`[data-plan-card="${id}"]`);
-        if (card) card.setAttribute('aria-label', `Тариф ${PLAN_DAYS[id]} дней за ${total} рублей`);
+        if (card) {
+          card.setAttribute('aria-label', `Тариф ${PLAN_DAYS[id]} дней за ${total} ₽`);
+          const cta = card.querySelector<HTMLAnchorElement>('a[data-cta]');
+          if (cta) {
+            cta.setAttribute(
+              'aria-label',
+              `Подключить тариф ${PLAN_DAYS[id]} дней за ${total.toLocaleString('ru-RU')} ₽ в браузере`
+            );
+          }
+        }
       }
     };
     chips.forEach((chip) => {
@@ -90,5 +118,8 @@
         applyDevices(n);
       });
     });
+    // Default state is always 1 device (matches the SSR markup and resets
+    // any previous interaction after view-transition navigation).
+    applyDevices(1);
   }
 </script>

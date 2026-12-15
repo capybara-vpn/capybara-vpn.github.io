@@ -4,10 +4,10 @@ import { fileURLToPath } from 'node:url';
 import { site, plans, facts, faqs } from '../data/site';
 
 /**
- * Search index for the client-side site search (header button + "/" key).
- * Built from the page sources themselves in both dev and production builds:
- * title, description, H1, H2 headings and the visible body text of every
- * page. Served at /search-index.json and fetched lazily on first open.
+ * Dev fallback for the client-side site search. In production builds the
+ * searchIndexPlugin in astro.config.mjs overwrites /search-index.json with
+ * entries extracted from the rendered HTML (exact dynamic facts, no template
+ * code). This endpoint keeps `astro dev` working without a build step.
  */
 const PAGES_DIR = path.join(path.resolve(fileURLToPath(new URL('../../', import.meta.url))), 'src', 'pages');
 
@@ -19,12 +19,43 @@ interface IndexEntry {
   text: string;
 }
 
+/** Remove JSX/Astro `{ ... }` expressions, including nested braces. */
+function stripExpressions(input: string): string {
+  let out = '';
+  let depth = 0;
+  let quote = '';
+  for (let i = 0; i < input.length; i++) {
+    const ch = input[i];
+    if (depth === 0) {
+      if (ch === '{') {
+        depth = 1;
+      } else {
+        out += ch;
+      }
+      continue;
+    }
+    if (quote) {
+      if (ch === '\\') {
+        i++;
+      } else if (ch === quote) {
+        quote = '';
+      }
+      continue;
+    }
+    if (ch === "'" || ch === '"' || ch === '`') quote = ch;
+    else if (ch === '{') depth++;
+    else if (ch === '}') depth--;
+  }
+  return out;
+}
+
 function stripTags(html: string): string {
-  return html
-    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
-    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
-    .replace(/<!--[\s\S]*?-->/g, ' ')
-    .replace(/\{[^{}]*\}/g, ' ')
+  return stripExpressions(
+    html
+      .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+      .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+      .replace(/<!--[\s\S]*?-->/g, ' ')
+  )
     .replace(/<[^>]+>/g, ' ')
     .replace(/&nbsp;/g, ' ')
     .replace(/&amp;/g, '&')
@@ -45,7 +76,6 @@ function grab(src: string, pattern: RegExp): string {
 export async function GET() {
   const entries: IndexEntry[] = [];
 
-  // Homepage has no consts in its source — compose from the shared data.
   entries.push({
     url: '/',
     title: site.seo.title,
@@ -75,7 +105,6 @@ export async function GET() {
       const headings = [...body.matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>/gi)]
         .map((m) => stripTags(m[1]))
         .join(' ');
-      // FAQ text lives in frontmatter — include it so questions are findable.
       const faqText = [...frontmatter.matchAll(/q:\s*'([^']+)'[\s\S]*?a:\s*'([^']+)'/g)]
         .map((m) => `${m[1]} ${m[2]}`)
         .join(' ');

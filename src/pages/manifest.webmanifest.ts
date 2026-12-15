@@ -9,12 +9,12 @@ export async function GET() {
     name: 'Capybara VPN',
     short_name: 'Capybara',
     description:
-      'Capybara VPN — быстрый VPN от 249 ₽. Подключение через Telegram или браузер.',
+      'Capybara VPN — быстрый VPN от 249 ₽. Подключение в браузере или через Telegram.',
     start_url: `${site.siteUrl}/`,
     scope: `${site.siteUrl}/`,
     display: 'standalone',
-    // Dark is the brand default; the light variant is applied when the
-    // visitor's system asks for it (see the boot script in BaseLayout).
+    lang: 'ru',
+    // Dark is the brand default; light is opt-in via the header toggle.
     background_color: '#151b20',
     theme_color: '#151b20',
     icons: [

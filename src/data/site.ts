@@ -9,6 +9,18 @@ export const TELEGRAM_URL =
 export const BROWSER_URL =
   'https://capybara.black/partner/p1_RR66EINZM499Lk-RNN4';
 
+// Clean public contacts (without partner tracking parameters).
+export const SUPPORT_URL = 'https://t.me/capybara_support';
+export const SUPPORT_EMAIL = 'info@capybara.press';
+export const SUPPORT_PHONE = '+44 7506 030 000';
+export const OPERATOR = {
+  name: 'MISUTECHLIMITED LTD',
+  regNumber: '3231120',
+  regDate: '09.02.2023',
+  address:
+    'SUITE C, LEVEL 7, WORLD TRUST TOWER, 50 STANLEY STREET, CENTRAL, HONG KONG',
+} as const;
+
 // Public site origin + base. Production is the custom domain root.
 // Change once before deploy.
 // Local dev: http://localhost:4321
@@ -58,7 +70,7 @@ export const site = {
   seo: {
     title: 'Capybara VPN — быстрый VPN от 249 ₽ для всех устройств',
     description:
-      'VPN от 249 ₽, 1 день бесплатно. Capybara VPN: VLESS, 38 локаций, подключение за пару минут через Telegram или браузер.',
+      'VPN от 249 ₽, первый день бесплатно. Capybara VPN: VLESS, 38 локаций, 10 ГБ без карты. Подключение в браузере или Telegram.',
     // meta keywords сознательно не используются: Яндекс и Google их не
     // читают, а одинаковый набор на всех страницах выглядел шаблонно.
   },
@@ -114,6 +126,13 @@ export const plans: Plan[] = [
   },
 ];
 
+/** Extra device slot prices, confirmed by the owner (2026-12-15). */
+export const deviceSlotPricing: Record<Plan['id'], { slot: number; total10: number }> = {
+  '30d': { slot: 99, total10: 1140 },
+  '90d': { slot: 267, total10: 3075 },
+  '180d': { slot: 475, total10: 5470 },
+};
+
 /** Only numbers that are treated as confirmed product facts. */
 export const facts = {
   protocol: 'VLESS',
@@ -134,7 +153,7 @@ export const facts = {
 export const faqs = [
   {
     q: 'Что такое Capybara VPN?',
-    a: 'Сервис для спокойного и быстрого доступа в интернет. Вы выбираете тариф, открываете Capybara VPN в Telegram или прямо в браузере и подключаетесь по короткой инструкции — без сложных настроек.',
+    a: 'Сервис для спокойного и быстрого доступа в интернет. Вы выбираете тариф, открываете Capybara VPN в браузере или Telegram и подключаетесь по короткой инструкции — без сложных настроек.',
   },
   {
     q: 'Это вообще законно?',
@@ -158,7 +177,7 @@ export const faqs = [
   },
   {
     q: 'Какие платформы поддерживаются?',
-    a: 'iOS, Android, Windows, macOS, Linux и TV. Интерфейс управления — Telegram-бот или браузерная версия, а подключение настраивается на вашем устройстве.',
+    a: 'iOS, Android, Windows, macOS, Linux, TV и роутеры. Интерфейс управления — браузерная версия или Telegram-бот, а подключение настраивается на вашем устройстве.',
   },
   {
     q: 'Что такое VLESS?',
@@ -174,7 +193,7 @@ export const faqs = [
   },
   {
     q: 'Как подключиться?',
-    a: 'Три шага: выберите тариф, откройте Capybara VPN в Telegram или в браузере и следуйте короткой инструкции — выберите локацию и включите соединение. Обычно это занимает несколько минут.',
+    a: 'Три шага: выберите тариф, откройте Capybara VPN в браузере или в Telegram и следуйте короткой инструкции — выберите локацию и включите соединение. Обычно это занимает несколько минут.',
   },
   {
     q: 'Как оплатить из России?',

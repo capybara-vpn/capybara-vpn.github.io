@@ -272,7 +272,7 @@ export const guides: Guide[] = [
   {
     href: '/fakty/',
     title: 'Факты в цифрах',
-    note: 'все числа сервиса на одной странице',
+    note: 'ключевые числа сервиса на одной странице',
     group: 'основы',
     related: ['/tarify/', '/official/', '/proverka-skorosti/', '/kak-vybrat-vpn/'],
   },

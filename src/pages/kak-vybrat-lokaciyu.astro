@@ -4,7 +4,7 @@ import { site } from '../data/site';
 import { b } from '../lib/url';
 import { lastModifiedDate } from '../lib/dates';
 
-const title = 'Как выбрать локацию в Capybara VPN: 38 локаций и что на них влияет';
+const title = 'Как выбрать локацию в Capybara VPN: 38 вариантов';
 const description =
   'Как выбрать локацию в Capybara VPN: 38 локаций, 100+ серверов. Ближе — не всегда быстрее: разбираем, от чего зависит скорость и как переключаться.';
 const ogImage = '/og/kak-vybrat-lokaciyu.jpg';
@@ -31,7 +31,7 @@ const breadcrumbLd = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
   itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Главная', item: site.siteUrl },
+    { '@type': 'ListItem', position: 1, name: 'Главная', item: `${site.siteUrl}/` },
     { '@type': 'ListItem', position: 2, name: 'Локации', item: `${site.siteUrl}/kak-vybrat-lokaciyu/` },
   ],
 };
@@ -47,7 +47,7 @@ const faqs = [
   },
   {
     q: 'Нужно ли менять локацию вручную?',
-    a: 'Нет. Локацию можно переключать в любой момент прямо в сервисе: если текущая начала тормозить, выберите другую и сравните ощущения.',
+    a: 'Да, локацию можно переключить в любой момент прямо в сервисе: если текущая начала тормозить, выберите другую и сравните скорость и стабильность.',
   },
   {
     q: 'Можно ли использовать VPN в чужой стране?',
@@ -104,9 +104,8 @@ const faqs = [
       несколько локаций и оставить ту, что отвечает быстрее.
     </li>
     <li>
-      <strong>Поездки.</strong> Локация может «поехать» вместе с вами: если
-      выбранный сервер стал дальше, переключитесь на ближайший к текущему
-      городу.
+      <strong>Поездки.</strong> Если вы переехали и выбранный сервер стал
+      далёким, переключитесь на локацию ближе к текущему городу.
     </li>
   </ul>
 

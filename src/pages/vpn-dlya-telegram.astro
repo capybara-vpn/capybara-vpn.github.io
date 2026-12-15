@@ -4,7 +4,7 @@ import { site } from '../data/site';
 import { b } from '../lib/url';
 import { lastModifiedDate } from '../lib/dates';
 
-const title = 'VPN для Telegram: как открыть мессенджер, если он не работает';
+const title = 'VPN для Telegram: как открыть мессенджер, если не работает';
 const description =
   'Telegram не открывается в России без VPN. Пошагово: получите подписку в браузере, добавьте ссылку в клиент, включите туннель — и откройте Telegram.';
 const ogImage = '/og/vpn-dlya-telegram.jpg';
@@ -30,7 +30,7 @@ const breadcrumbLd = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
   itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Главная', item: site.siteUrl },
+    { '@type': 'ListItem', position: 1, name: 'Главная', item: `${site.siteUrl}/` },
     { '@type': 'ListItem', position: 2, name: 'VPN для Telegram', item: `${site.siteUrl}/vpn-dlya-telegram/` },
   ],
 };

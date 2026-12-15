@@ -29,9 +29,10 @@ export const fontUrls = {
   displayCyrillic: unboundedCyrillic,
 };
 
-/** Only the Cyrillic files shape the first paint of a Russian page: the
- *  Latin subsets (83 KB together) load only if Latin glyphs actually render,
- *  via font-display: swap, instead of competing with the LCP fonts. */
+/** Both Cyrillic subsets shape the first paint; the Latin subsets load on
+ *  demand via unicode-range when Latin glyphs, digits or punctuation such as
+ *  the em dash actually render. They still download on pages that use Latin
+ *  text or Unbounded prices, so keep those subsets compact. */
 export const preloadUrls = [interCyrillic, unboundedCyrillic];
 
 export const fontFaces = `

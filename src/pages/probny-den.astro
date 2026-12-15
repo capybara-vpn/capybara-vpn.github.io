@@ -30,17 +30,17 @@ const articleLd = {
   totalTime: 'PT3M',
   estimatedCost: { '@type': 'MonetaryAmount', currency: 'RUB', value: '0' },
   step: [
-    { '@type': 'HowToStep', name: 'Откройте сервис', text: `Откройте ${host} через Telegram-бот или браузерную версию.` },
-    { '@type': 'HowToStep', name: 'Выберите устройство', text: 'Укажите, на каком устройстве будете тестировать.' },
-    { '@type': 'HowToStep', name: 'Заберите пробный период', text: 'Первый день бесплатно: 10 ГБ трафика, карта не нужна.' },
-    { '@type': 'HowToStep', name: 'Проверьте', text: 'Включите соединение и проверьте скорость и стабильность.' },
+    { '@type': 'HowToStep', name: 'Шаг 1. Откройте сервис', text: `Откройте ${host} в браузере или через Telegram-бот, если он уже открывается.` },
+    { '@type': 'HowToStep', name: 'Шаг 2. Укажите устройство', text: 'Укажите, на каком устройстве будете тестировать.' },
+    { '@type': 'HowToStep', name: 'Шаг 3. Заберите пробный период', text: 'Первый день бесплатно: 10 ГБ трафика, карта не нужна.' },
+    { '@type': 'HowToStep', name: 'Шаг 4. Проверьте, а не гадайте', text: 'Включите соединение и проверьте скорость и стабильность.' },
   ],
 };
 const breadcrumbLd = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
   itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Главная', item: site.siteUrl },
+    { '@type': 'ListItem', position: 1, name: 'Главная', item: `${site.siteUrl}/` },
     { '@type': 'ListItem', position: 2, name: 'Бесплатный день', item: `${site.siteUrl}/probny-den/` },
   ],
 };
@@ -92,9 +92,9 @@ const faqs = [
 
   <h2>Шаг 1. Откройте сервис</h2>
   <p>
-    Зайдите на <a href={`${b}/`}>сайт Capybara VPN</a> и откройте его через
-    Telegram-бот или в браузере. Дальше вы указываете своё устройство и
-    получаете подключение.
+    Зайдите на <a href={`${b}/`}>сайт Capybara VPN</a> и откройте браузерную
+    версию — или Telegram-бот, если мессенджер уже открывается. Дальше вы
+    указываете своё устройство и получаете подключение.
   </p>
 
   <h2>Шаг 2. Укажите устройство</h2>

@@ -9,12 +9,29 @@ interface Props {
 
 const { current } = Astro.props;
 
-const byPath = Object.fromEntries(guides.map((g) => [g.href, g]));
-const currentGuide = byPath[current];
+const extras: Record<string, { href: string; title: string; note: string }> = {
+  '/privacy/': { href: '/privacy/', title: 'Политика обработки данных', note: 'что и зачем обрабатывается' },
+  '/oferta/': { href: '/oferta/', title: 'Условия оказания услуг', note: 'подписка, платежи, возврат' },
+  '/refund/': { href: '/refund/', title: 'Возврат средств', note: 'правила и как оформить' },
+  '/contacts/': { href: '/contacts/', title: 'Контакты', note: 'поддержка и реквизиты' },
+  '/status/': { href: '/status/', title: 'Локации и серверы', note: 'основные точки и протоколы' },
+};
 
-// Explicit related links first, then fill up with the rest so every block
-// still shows four items.
-const relatedPaths = currentGuide?.related ?? [];
+const byPath: Record<string, { href: string; title: string; note: string }> = {
+  ...Object.fromEntries(guides.map((g) => [g.href, g])),
+  ...extras,
+};
+
+const overrides: Record<string, string[]> = {
+  '/privacy/': ['/oferta/', '/contacts/', '/refund/'],
+  '/oferta/': ['/privacy/', '/refund/', '/contacts/'],
+  '/refund/': ['/oferta/', '/oplata/', '/contacts/'],
+  '/contacts/': ['/oferta/', '/privacy/', '/refund/'],
+  '/status/': ['/fakty/', '/kak-vybrat-lokaciyu/', '/ne-rabotaet/', '/tarify/'],
+};
+
+const currentGuide = guides.find((g) => g.href === current);
+const relatedPaths = currentGuide?.related ?? overrides[current] ?? [];
 const fill = guides.filter((g) => g.href !== current && !relatedPaths.includes(g.href));
 const items = [...relatedPaths, ...fill.map((g) => g.href)]
   .map((p) => byPath[p])

@@ -1,22 +1,21 @@
 /**
- * Lightweight client behaviour: theme, header, mobile menu, card spotlights,
- * reveals, reading progress, analytics (consent-aware), mobile CTA visibility,
- * cursor glow, FAQ tracking.
+ * Lightweight client behaviour: theme, header, mobile menu, site search,
+ * card spotlights, reveals, reading progress, analytics (consent-aware),
+ * mobile CTA visibility, FAQ tracking, rail pause control.
  * No framework, no animation libraries: entrance motion is CSS + IntersectionObserver.
  */
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let analyticsAllowed = false;
 
 /* ---------- theme (light / dark) ----------
    The boot script in <head> has already set html[data-theme] before first
-   paint (system default unless the visitor chose one). This only reacts to
-   the toggle and remembers the choice. */
+   paint (dark by default, light only when stored). This reacts to the toggle. */
 {
   const root = document.documentElement;
   const meta = document.getElementById('meta-theme-color');
   const CHROME: Record<'light' | 'dark', string> = { light: '#f7f5f1', dark: '#151b20' };
   const set = (t: 'light' | 'dark') => {
     root.dataset.theme = t;
-    // Keep the browser chrome bar in sync with the active theme.
     if (meta) meta.setAttribute('content', CHROME[t]);
     try {
       localStorage.setItem('capybara-theme', t);
@@ -24,8 +23,7 @@ const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       /* noop */
     }
   };
-  // Two toggle buttons exist: one in the header (640px+) and one in the
-  // mobile menu sheet (below 640px search/theme live there instead).
+  // Two toggle buttons exist: one in the header (lg+) and one in the mobile menu.
   document.querySelectorAll('.theme-toggle-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       set(root.dataset.theme === 'dark' ? 'light' : 'dark');
@@ -39,18 +37,24 @@ const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 {
   const menu = document.getElementById('mobile-menu');
   const btn = document.getElementById('menu-btn');
-  const open = (v: boolean) => {
+  const open = (v: boolean, returnFocus = false) => {
     menu?.classList.toggle('open', v);
     document.documentElement.classList.toggle('menu-open', v);
     btn?.setAttribute('aria-expanded', String(v));
-    if (v) menu?.querySelector<HTMLElement>('a')?.focus();
+    btn?.setAttribute('aria-label', v ? 'Закрыть меню' : 'Открыть меню');
+    if (v) {
+      menu?.querySelector<HTMLElement>('a, button')?.focus();
+    } else if (returnFocus) {
+      btn?.focus();
+    }
   };
   btn?.addEventListener('click', () => open(!menu?.classList.contains('open')));
   menu?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => open(false)));
+  menu?.querySelector('.menu-veil')?.addEventListener('click', () => open(false, true));
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && menu?.classList.contains('open')) {
-      open(false);
-      btn?.focus();
+      e.preventDefault();
+      open(false, true);
       return;
     }
     // Focus trap while the sheet is open: Tab cycles inside the menu.
@@ -73,6 +77,7 @@ const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
 function track(name: string, params: Record<string, string> = {}) {
+  if (!analyticsAllowed) return;
   try {
     if (typeof (window as unknown as { gtag?: unknown }).gtag === 'function') {
       (window as unknown as { gtag: (...a: unknown[]) => void }).gtag('event', name, params);
@@ -106,16 +111,33 @@ function trackYm(name: string, params: Record<string, string> = {}) {
   const resultsWrap = document.getElementById('search-results-wrap');
   const input = document.getElementById('search-input') as HTMLInputElement | null;
   const results = document.getElementById('search-results');
+  const statusEl = document.getElementById('search-status');
   const openBtn = document.getElementById('search-open');
   const basePath = (import.meta.env.BASE_URL ?? '/').replace(/\/$/, '');
   let entries: SearchEntry[] | null = null;
+  let entriesPromise: Promise<SearchEntry[]> | null = null;
   let trackedOpen = false;
+  let activeIndex = -1;
+  let searchTimer = 0;
 
   async function loadIndex(): Promise<SearchEntry[]> {
     if (entries) return entries;
-    const res = await fetch(`${basePath}/search-index.json`);
-    entries = (await res.json()) as SearchEntry[];
-    return entries;
+    if (!entriesPromise) {
+      entriesPromise = fetch(`${basePath}/search-index.json`)
+        .then((res) => {
+          if (!res.ok) throw new Error(`search index: ${res.status}`);
+          return res.json() as Promise<SearchEntry[]>;
+        })
+        .then((data) => {
+          entries = data;
+          return data;
+        })
+        .catch((err) => {
+          entriesPromise = null;
+          throw err;
+        });
+    }
+    return entriesPromise;
   }
 
   function snippet(text: string, tokens: string[]): string {
@@ -130,15 +152,66 @@ function trackYm(name: string, params: Record<string, string> = {}) {
     return `${start > 0 ? '…' : ''}${text.slice(start, start + 180)}…`;
   }
 
+  function resultLinks(): HTMLAnchorElement[] {
+    if (!results) return [];
+    return [...results.querySelectorAll<HTMLAnchorElement>('a.search-result')];
+  }
+
+  function setStatus(text: string) {
+    if (statusEl) statusEl.textContent = text;
+  }
+
+  function setActive(next: number) {
+    const links = resultLinks();
+    if (!links.length) {
+      activeIndex = -1;
+      input?.removeAttribute('aria-activedescendant');
+      return;
+    }
+    activeIndex = (next + links.length) % links.length;
+    links.forEach((a, i) => {
+      const active = i === activeIndex;
+      a.setAttribute('aria-selected', String(active));
+      a.classList.toggle('bg-surface-2', active);
+      if (active) {
+        input?.setAttribute('aria-activedescendant', a.id);
+        a.scrollIntoView({ block: 'nearest' });
+      }
+    });
+  }
+
+  function clearResults() {
+    if (results) results.innerHTML = '';
+    resultsWrap?.classList.add('hidden');
+    input?.setAttribute('aria-expanded', 'false');
+    input?.removeAttribute('aria-activedescendant');
+    activeIndex = -1;
+    setStatus('');
+  }
+
   async function render(query: string) {
-    if (!results) return;
+    if (!results || !input) return;
     const tokens = query.toLowerCase().split(/\s+/).filter((t) => t.length >= 2);
     results.innerHTML = '';
     if (!tokens.length) {
-      resultsWrap?.classList.add('hidden');
+      clearResults();
       return;
     }
-    const data = await loadIndex();
+    let data: SearchEntry[];
+    try {
+      data = await loadIndex();
+    } catch {
+      resultsWrap?.classList.remove('hidden');
+      input.setAttribute('aria-expanded', 'true');
+      const li = document.createElement('li');
+      li.className = 'px-3 py-2 text-[13.5px] text-ink-3';
+      li.textContent = 'Не удалось загрузить поиск. Попробуйте обновить страницу.';
+      results.appendChild(li);
+      setStatus('Ошибка загрузки поиска');
+      return;
+    }
+    // Ignore a stale response if the user kept typing.
+    if (query !== input.value) return;
     const scored = data
       .map((e) => {
         const title = e.title.toLowerCase();
@@ -158,18 +231,26 @@ function trackYm(name: string, params: Record<string, string> = {}) {
       .sort((a, b) => b.score - a.score)
       .slice(0, 8);
     resultsWrap?.classList.remove('hidden');
+    input.setAttribute('aria-expanded', 'true');
+    activeIndex = -1;
     if (!scored.length) {
       const li = document.createElement('li');
       li.className = 'px-3 py-2 text-[13.5px] text-ink-3';
       li.textContent = 'Ничего не нашлось. Попробуйте другие слова — например, название устройства или «белые списки».';
       results.appendChild(li);
+      setStatus('Ничего не найдено');
       return;
     }
-    for (const { e } of scored) {
+    setStatus(`Найдено страниц: ${scored.length}`);
+    scored.forEach(({ e }, index) => {
       const li = document.createElement('li');
+      li.setAttribute('role', 'none');
       const a = document.createElement('a');
+      a.id = `search-option-${index}`;
+      a.setAttribute('role', 'option');
+      a.setAttribute('aria-selected', 'false');
       a.href = `${basePath}${e.url}`;
-      a.className = 'block rounded-xl px-3 py-2.5 transition-colors hover:bg-surface-2 focus-visible:bg-surface-2';
+      a.className = 'search-result block rounded-xl px-3 py-2.5 transition-colors hover:bg-surface-2 focus-visible:bg-surface-2';
       const titleEl = document.createElement('span');
       titleEl.className = 'block text-[14.5px] font-semibold text-ink';
       titleEl.textContent = e.heading || e.title;
@@ -180,7 +261,7 @@ function trackYm(name: string, params: Record<string, string> = {}) {
       a.appendChild(snip);
       li.appendChild(a);
       results.appendChild(li);
-    }
+    });
   }
 
   function setOpen(v: boolean) {
@@ -188,6 +269,7 @@ function trackYm(name: string, params: Record<string, string> = {}) {
     searchWrap.classList.toggle('hidden', !v);
     searchWrap.classList.toggle('flex', v);
     document.documentElement.classList.toggle('search-open', v);
+    openBtn?.setAttribute('aria-expanded', String(v));
     if (v) {
       if (!trackedOpen) {
         trackedOpen = true;
@@ -195,40 +277,57 @@ function trackYm(name: string, params: Record<string, string> = {}) {
         trackYm('search_open', {});
       }
       input.value = '';
-      results && (results.innerHTML = '');
-      resultsWrap?.classList.add('hidden');
+      clearResults();
       input.focus();
     } else {
-      resultsWrap?.classList.add('hidden');
-      openBtn?.focus();
+      clearResults();
+      const isDesktop = window.matchMedia('(min-width: 1024px)').matches;
+      const target = isDesktop ? openBtn : document.getElementById('menu-btn');
+      target?.focus();
     }
   }
 
   openBtn?.addEventListener('click', () => setOpen(true));
-  // Mobile-menu entry point (header search button is hidden below 640px):
+  // Mobile-menu entry point (header search button is hidden below lg):
   // close the sheet first, then expand the search in the pill.
   document.getElementById('search-open-mobile')?.addEventListener('click', () => {
     document.documentElement.classList.remove('menu-open');
     document.getElementById('mobile-menu')?.classList.remove('open');
-    document.getElementById('menu-btn')?.setAttribute('aria-expanded', 'false');
+    const menuBtn = document.getElementById('menu-btn');
+    menuBtn?.setAttribute('aria-expanded', 'false');
+    menuBtn?.setAttribute('aria-label', 'Открыть меню');
     setOpen(true);
   });
   document.getElementById('search-close')?.addEventListener('click', () => setOpen(false));
   input?.addEventListener('input', () => {
-    void render(input.value);
+    window.clearTimeout(searchTimer);
+    const value = input.value;
+    searchTimer = window.setTimeout(() => void render(value), 120);
   });
   input?.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      setActive(activeIndex + 1);
+      return;
+    }
+    if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      setActive(activeIndex - 1);
+      return;
+    }
     if (e.key === 'Enter') {
+      e.preventDefault();
       track('search_used', { query: input.value.trim().slice(0, 40) });
       trackYm('search_used', { query: input.value.trim().slice(0, 40) });
-      const first = results?.querySelector<HTMLAnchorElement>('a');
-      if (first) window.location.href = first.href;
+      const links = resultLinks();
+      const chosen = activeIndex >= 0 ? links[activeIndex] : links[0];
+      if (chosen) window.location.href = chosen.href;
     }
   });
   results?.addEventListener('click', (e) => {
     const a = (e.target as HTMLElement).closest('a');
     if (!a) return;
-    let path = a.href;
+    let path = a.getAttribute('href') || '';
     try {
       path = new URL(a.href).pathname;
     } catch {
@@ -239,9 +338,12 @@ function trackYm(name: string, params: Record<string, string> = {}) {
   });
   document.addEventListener('keydown', (e) => {
     const t = e.target as HTMLElement | null;
-    const typing = !!t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable);
-    const isOpen = searchWrap && !searchWrap.classList.contains('hidden');
+    const typing =
+      !!t &&
+      (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable);
+    const isOpen = !!searchWrap && !searchWrap.classList.contains('hidden');
     if (e.key === 'Escape' && isOpen) {
+      e.preventDefault();
       setOpen(false);
       return;
     }
@@ -259,7 +361,6 @@ const onScrollHeader = () => {
 };
 onScrollHeader();
 {
-  // rAF-throttled: at most one header update per frame.
   let headerRaf = 0;
   window.addEventListener(
     'scroll',
@@ -275,9 +376,7 @@ onScrollHeader();
 }
 
 /* ---------- reveal on scroll ----------
-   The observer itself is set up by the inline script in BaseLayout's head:
-   it must not wait for this module to arrive, or the sections below the
-   fold stay invisible on a slow connection. */
+   The observer itself is set up by the inline script in BaseLayout's head. */
 if (reduced || !('IntersectionObserver' in window)) {
   document.querySelectorAll<HTMLElement>('.reveal').forEach((el) => el.classList.add('is-visible'));
 }
@@ -298,7 +397,6 @@ if (reduced || !('IntersectionObserver' in window)) {
           const step = (t: number) => {
             const k = Math.min(1, (t - t0) / dur);
             const eased = 1 - Math.pow(1 - k, 3);
-            // digits only: the currency sign is a separate styled node
             el.textContent = `${Math.round(target * eased).toLocaleString('ru-RU')}`;
             if (k < 1) requestAnimationFrame(step);
           };
@@ -319,7 +417,6 @@ document.querySelectorAll<HTMLAnchorElement>('a[data-cta]').forEach((a) => {
       destination: a.dataset.destination || 'unknown',
       ...(a.dataset.tariff ? { tariff: a.dataset.tariff } : {}),
     });
-    // alias events required by spec
     const alias = `${a.dataset.placement || 'x'}_${a.dataset.destination || 'y'}_click`;
     track(alias, { ...(a.dataset.tariff ? { tariff: a.dataset.tariff as string } : {}) });
     trackYm('cta_click', {
@@ -330,12 +427,12 @@ document.querySelectorAll<HTMLAnchorElement>('a[data-cta]').forEach((a) => {
   });
 });
 
-/* ---------- FAQ: open tracking + JS-managed close ----------
-   A pure-CSS close on <details> is impossible: the UA hides the content
-   the moment [open] is removed, so the collapse never animates — and after
-   the first cycle Chrome stops animating the open too. So: intercept the
-   summary click on an open item, pin the body at 0fr with .is-closing
-   (CSS transition runs), remove [open] on transitionend. */
+document.getElementById('share-btn')?.addEventListener('click', () => {
+  track('share_click', {});
+  trackYm('share_click', {});
+});
+
+/* ---------- FAQ: open tracking + JS-managed close ---------- */
 document.querySelectorAll<HTMLDetailsElement>('details.faq').forEach((d) => {
   d.addEventListener('toggle', () => {
     if (d.open) {
@@ -348,12 +445,11 @@ document.querySelectorAll<HTMLDetailsElement>('details.faq').forEach((d) => {
     const t = e.target as HTMLElement | null;
     const onSummary = !!t?.closest('summary');
     if (!onSummary || t?.closest('a, button')) return;
-    // A click mid-close is swallowed: restarting the transition would snap.
     if (d.classList.contains('is-closing')) {
       e.preventDefault();
       return;
     }
-    if (!d.open) return; // opening: native path, CSS animates 0fr -> 1fr
+    if (!d.open) return;
     e.preventDefault();
     d.classList.add('is-closing');
     let finished = false;
@@ -364,13 +460,11 @@ document.querySelectorAll<HTMLDetailsElement>('details.faq').forEach((d) => {
       d.open = false;
     };
     d.querySelector('.faq-body')?.addEventListener('transitionend', finish, { once: true });
-    // Fallback: reduced motion zeroes the duration before transitionend
-    // can be relied on, and a hidden tab can pause rAF entirely.
     setTimeout(finish, 500);
   });
 });
 
-/* ---------- scroll depth ---------- */
+/* ---------- scroll depth + reading progress + steps line ---------- */
 const depths = [25, 50, 75, 90];
 const fired = new Set<number>();
 const onScrollDepth = () => {
@@ -386,10 +480,8 @@ const onScrollDepth = () => {
       trackYm('scroll_depth', { depth: `${d}` });
     }
   }
-  // reading progress bar shares the rAF slot
   const bar = document.getElementById('read-progress');
   if (bar && max > 0) bar.style.transform = `scaleX(${Math.min(1, window.scrollY / max)})`;
-  // sticky steps progress line
   const steps = document.getElementById('steps-line');
   const stepsSection = document.getElementById('how');
   if (steps && stepsSection) {
@@ -449,9 +541,6 @@ if (!reduced && window.matchMedia('(pointer: fine)').matches) {
       .forEach((a) => {
         try {
           const url = new URL(a.href);
-          // Anchor links such as "/#how" share pathname "/" with the
-          // homepage. Comparing pathname alone falsely marks them as the
-          // current page on load, so only plain page links can be current.
           if (!url.hash && url.pathname === path) {
             a.setAttribute('aria-current', 'page');
           } else {
@@ -503,7 +592,7 @@ if (!reduced && window.matchMedia('(pointer: fine)').matches) {
   });
 }
 
-/* ---------- back-to-top + hero window tilt ---------- */
+/* ---------- back-to-top + hero window tilt + mobile sticky CTA ---------- */
 {
   const toTop = document.getElementById('to-top');
   const onScrollTop = () => toTop?.classList.toggle('is-visible', window.scrollY > 700);
@@ -533,7 +622,6 @@ if (!reduced && window.matchMedia('(pointer: fine)').matches) {
   }
 }
 
-/* ---------- mobile sticky CTA visibility ---------- */
 const mobileCta = document.getElementById('mobile-cta');
 const finalCta = document.getElementById('final');
 if (mobileCta && 'IntersectionObserver' in window) {
@@ -560,9 +648,9 @@ if (glow && !reduced && window.matchMedia('(pointer: fine)').matches) {
       y = e.clientY;
       if (!raf) {
         raf = requestAnimationFrame(() => {
+          raf = 0;
           glow.style.opacity = '1';
           glow.style.transform = `translate(${x - 260}px, ${y - 260}px)`;
-          raf = 0;
         });
       }
     },
@@ -570,20 +658,21 @@ if (glow && !reduced && window.matchMedia('(pointer: fine)').matches) {
   );
 }
 
-/* ---------- footer columns: open on desktop, accordeon on mobile ---------- */
+/* ---------- footer columns: open on desktop, accordion on mobile ---------- */
 {
   const cols = document.querySelectorAll<HTMLDetailsElement>('details.footer-col');
   const mq = window.matchMedia('(min-width: 768px)');
   const syncFooterCols = () => {
-    // Two groups stay open on mobile (the most useful ones); on desktop
-    // every column renders expanded, like a regular footer grid.
     cols.forEach((d) => {
       d.open = mq.matches || d.dataset.footerDefault === 'open';
     });
   };
+  cols.forEach((d) => {
+    d.querySelector('summary')?.addEventListener('click', (e) => {
+      if (mq.matches) e.preventDefault();
+    });
+  });
   syncFooterCols();
-  // Older Safari: matchMedia queries expose addListener instead of the
-  // standard addEventListener — guard instead of assuming one API.
   if ('addEventListener' in mq) {
     mq.addEventListener('change', syncFooterCols);
   } else if ('addListener' in mq) {
@@ -591,9 +680,11 @@ if (glow && !reduced && window.matchMedia('(pointer: fine)').matches) {
   }
 }
 
-/* ---------- consent + GA4 lazy load (library only after consent) ---------- */
+/* ---------- consent + GA4 lazy load (library only after consent) ----------
+   Yandex Metrika loads inline in <head> on every page (owner decision —
+   2026-11-07). The consent gate covers GA4 only. */
 const CONSENT_KEY = 'capybara-consent-v1';
-const CONSENT_TTL_MS = 180 * 24 * 60 * 60 * 1000; // an explicit "yes" is remembered for half a year
+const CONSENT_TTL_MS = 180 * 24 * 60 * 60 * 1000;
 const CONSENT_SESSION_KEY = 'capybara-consent-session-v1';
 const banner = document.getElementById('consent');
 let gaConfigured = false;
@@ -606,7 +697,6 @@ function loadGtag(id: string) {
   s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(id)}`;
   s.onload = () => {
     try {
-      // gtag('js', ...) is already sent by the inline snippet in the head.
       const gtag = (window as unknown as { gtag: (...a: unknown[]) => void }).gtag;
       gtag('config', id);
     } catch {
@@ -622,12 +712,11 @@ function configureGA(id: string) {
   loadGtag(id);
 }
 
-/* ---------- consent + GA4 lazy load (library only after consent) ----------
-   Yandex Metrika is NOT here anymore: since 2026-11-07 it loads inline in
-   <head> on every page (owner decision — it must fire even on a bounce).
-   The consent gate covers GA4 only. */
-
 function applyConsent(value: 'granted' | 'denied') {
+  analyticsAllowed = value === 'granted';
+  const id =
+    document.documentElement.dataset.gaId ||
+    (document.getElementById('ga-id')?.textContent?.trim() ?? '');
   try {
     (window as unknown as { gtag: (...a: unknown[]) => void }).gtag('consent', 'update', {
       analytics_storage: value,
@@ -638,28 +727,27 @@ function applyConsent(value: 'granted' | 'denied') {
   } catch {
     /* noop */
   }
-  if (value === 'granted') {
-    const id =
-      document.documentElement.dataset.gaId ||
-      (document.getElementById('ga-id')?.textContent?.trim() ?? '');
-    if (id) configureGA(id);
+  try {
+    if (id) {
+      (window as unknown as Record<string, unknown>)[`ga-disable-${id}`] = value !== 'granted';
+    }
+  } catch {
+    /* noop */
   }
+  if (value === 'granted' && id) configureGA(id);
 }
 
 function readStoredConsent(): 'granted' | 'denied' | null {
-  // An explicit "Разрешить" is remembered across visits.
   try {
     const raw = localStorage.getItem(CONSENT_KEY);
-    if (raw === 'granted') return 'granted'; // legacy plain value
+    if (raw === 'granted') return 'granted';
     if (raw === 'denied') {
-      // A refusal must never silence the visitor for months: drop it and ask
-      // again on the next visit.
       localStorage.removeItem(CONSENT_KEY);
     } else if (raw) {
       const parsed = JSON.parse(raw) as { v?: unknown; ts?: unknown };
       if (parsed.v === 'granted' && typeof parsed.ts === 'number') {
         if (Date.now() - parsed.ts < CONSENT_TTL_MS) return 'granted';
-        localStorage.removeItem(CONSENT_KEY); // expired — ask again
+        localStorage.removeItem(CONSENT_KEY);
       } else if (parsed.v === 'denied') {
         localStorage.removeItem(CONSENT_KEY);
       }
@@ -667,8 +755,6 @@ function readStoredConsent(): 'granted' | 'denied' | null {
   } catch {
     /* noop */
   }
-  // "Не сейчас" only lasts for the current visit: the bar comes back on the
-  // next one instead of staying hidden for half a year.
   try {
     if (sessionStorage.getItem(CONSENT_SESSION_KEY) === 'denied') return 'denied';
   } catch {
@@ -690,7 +776,6 @@ function writeStoredConsent(value: 'granted') {
   }
 }
 
-/** "Не сейчас": remembered for this visit only. */
 function writeSessionDecline() {
   try {
     localStorage.removeItem(CONSENT_KEY);
@@ -706,19 +791,9 @@ function writeSessionDecline() {
 
 const stored = readStoredConsent();
 
-/**
- * Show or hide the consent bar.
- * The bar is a non-modal region: it never traps focus, so the page stays
- * fully usable while the choice is pending.
- */
 function setBannerVisible(visible: boolean) {
   banner?.classList.toggle('hidden', !visible);
-  // The mobile sticky CTA and the consent bar would fight for the same
-  // bottom strip of the screen, so the sticky bar steps aside while the
-  // choice is pending.
   document.documentElement.classList.toggle('has-consent', visible);
-  // The footer "Настройки cookie" link only makes sense once a choice has
-  // been made — while the banner is up it would be a dead duplicate control.
   document.getElementById('consent-manage')?.classList.toggle('hidden', visible);
 }
 
@@ -729,10 +804,14 @@ function declineConsent(event: string) {
   track(event, {});
 }
 
-if (stored === 'granted' || stored === 'denied') {
+if (stored === 'granted') {
   setBannerVisible(false);
-  applyConsent(stored);
+  applyConsent('granted');
+} else if (stored === 'denied') {
+  setBannerVisible(false);
+  applyConsent('denied');
 } else {
+  analyticsAllowed = false;
   setBannerVisible(true);
 }
 
@@ -742,18 +821,26 @@ document.getElementById('consent-accept')?.addEventListener('click', () => {
   setBannerVisible(false);
   track('consent_granted', {});
 });
+
 document.getElementById('consent-decline')?.addEventListener('click', () => {
   declineConsent('consent_declined');
 });
-// Keyboard users must be able to dismiss the banner: Esc = decline.
+
+// Esc dismisses the consent bar only when no other overlay handled the key.
+// Menu and search handlers call preventDefault() first, so one Esc never
+// silently declines analytics while closing a sheet.
 document.addEventListener('keydown', (e) => {
+  if (e.defaultPrevented) return;
+  if (
+    document.documentElement.classList.contains('menu-open') ||
+    document.documentElement.classList.contains('search-open')
+  ) {
+    return;
+  }
   if (e.key === 'Escape' && banner && !banner.classList.contains('hidden')) {
     declineConsent('consent_escape');
   }
 });
-// No outside-click dismissal: an accidental tap anywhere recorded a
-// "decline" and yanked focus elsewhere. The bar is non-modal, so
-// it can simply stay until the visitor picks a button (or Esc).
 
 document.getElementById('consent-manage')?.addEventListener('click', () => {
   try {
@@ -762,8 +849,8 @@ document.getElementById('consent-manage')?.addEventListener('click', () => {
   } catch {
     /* noop */
   }
+  applyConsent('denied');
   setBannerVisible(true);
-  // Keep the keyboard where the user is: the first control of the bar.
   document.getElementById('consent-accept')?.focus();
 });
 

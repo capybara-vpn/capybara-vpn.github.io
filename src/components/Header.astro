@@ -36,14 +36,19 @@ import { withBase } from '../lib/url';
         placeholder="Поиск по сайту: VPN на iPhone, белые списки, Happ…"
         class="min-h-[44px] min-w-0 flex-1 bg-transparent text-[14.5px] text-ink outline-none placeholder:text-ink-3"
         autocomplete="off"
+        role="combobox"
         aria-label="Запрос для поиска по сайту"
+        aria-autocomplete="list"
+        aria-expanded="false"
+        aria-controls="search-results"
       />
-      <button id="search-close" type="button" class="flex h-9 w-9 min-[640px]:h-10 min-[640px]:w-10 shrink-0 items-center justify-center rounded-full border border-line text-ink-2 transition-colors hover:border-brand hover:text-ink" aria-label="Закрыть поиск">
+      <button id="search-close" type="button" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-line text-ink-2 transition-colors hover:border-brand hover:text-ink" aria-label="Закрыть поиск">
         <Icon name="close" class="h-5 w-5" />
       </button>
       <div id="search-results-wrap" class="absolute inset-x-0 top-[calc(100%+10px)] hidden rounded-3xl border border-line-strong bg-surface/95 p-2 shadow-[var(--shadow-pop)] backdrop-blur-xl">
-        <ul id="search-results" class="grid max-h-[60vh] gap-1 overflow-y-auto pr-1"></ul>
+        <ul id="search-results" class="grid max-h-[60vh] gap-1 overflow-y-auto pr-1" role="listbox" aria-label="Результаты поиска"></ul>
         <p class="px-3 py-2 text-[12px] text-ink-3">Ищем по заголовкам, вопросам и тексту гайдов</p>
+        <p id="search-status" class="sr-only" role="status" aria-live="polite"></p>
       </div>
     </div>
 
@@ -64,15 +69,17 @@ import { withBase } from '../lib/url';
       <button
         id="search-open"
         type="button"
-        class="hidden h-10 w-10 shrink-0 items-center justify-center rounded-full border border-line-strong text-ink transition-colors hover:border-brand hover:text-ink min-[640px]:flex"
+        class="hidden h-11 w-11 shrink-0 items-center justify-center rounded-full border border-line-strong text-ink transition-colors hover:border-brand hover:text-ink lg:flex"
         aria-label="Поиск по сайту"
+        aria-expanded="false"
+        aria-controls="header-search"
       >
         <Icon name="search" class="h-5 w-5" />
       </button>
       <button
         id="theme-toggle"
         type="button"
-        class="theme-toggle-btn hidden h-10 w-10 shrink-0 items-center justify-center rounded-full border border-line-strong text-ink transition-colors hover:border-brand hover:text-ink min-[640px]:flex"
+        class="theme-toggle-btn hidden h-11 w-11 shrink-0 items-center justify-center rounded-full border border-line-strong text-ink transition-colors hover:border-brand hover:text-ink lg:flex"
         aria-label="Переключить светлую и тёмную тему"
       >
         {/* moon shows in light, sun in dark; toggled by html[data-theme] */}
@@ -83,9 +90,9 @@ import { withBase } from '../lib/url';
       <a
         id="header-trial"
         href={withBase('/probny-den/')}
-        class="btn btn-ghost hidden whitespace-nowrap px-4 py-2 text-[13.5px] 2xl:inline-flex"
+        class="btn btn-ghost hidden whitespace-nowrap px-4 py-2 text-[13.5px] xl:inline-flex"
       >
-        День бесплатно
+        10 ГБ бесплатно
       </a>
       <a
         id="header-cta"
@@ -98,18 +105,14 @@ import { withBase } from '../lib/url';
         data-destination="browser"
       >
         <Icon name="globe" class="h-5 w-5" />
-        {/* Two mutually exclusive labels: display:none removes a span from
-            the accessibility tree, so the accessible name never doubles into
-            «Подключиться Подключить» (audit 2026-11-28). */}
-        <span class="hidden min-[640px]:inline">Подключиться</span>
-        <span class="min-[640px]:hidden">Подключить</span>
+        Попробовать
         <span class="sr-only"> — Capybara VPN</span>
       </a>
 
       <button
         id="menu-btn"
         type="button"
-        class="flex h-9 w-9 min-[640px]:h-10 min-[640px]:w-10 shrink-0 items-center justify-center rounded-full border border-line-strong text-ink transition-colors hover:border-brand lg:hidden"
+        class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-line-strong text-ink transition-colors hover:border-brand lg:hidden"
         aria-label="Открыть меню"
         aria-expanded="false"
         aria-controls="mobile-menu"
@@ -128,10 +131,12 @@ import { withBase } from '../lib/url';
 <div
   id="mobile-menu"
   class="fixed inset-0 z-40 lg:hidden"
+  role="dialog"
+  aria-modal="true"
   aria-label="Меню"
 >
   <div class="menu-veil absolute inset-0"></div>
-  <div class="relative flex h-full flex-col px-6 pb-8 pt-24">
+  <div class="relative flex h-full flex-col overflow-y-auto overscroll-contain px-6 pb-8 pt-24">
     <nav class="flex flex-col" aria-label="Навигация по разделам">
       {
         nav.map((n, i) => (
@@ -159,7 +164,7 @@ import { withBase } from '../lib/url';
         data-destination="browser"
       >
         <Icon name="globe" class="h-5 w-5" />
-        Продолжить в браузере
+        Попробовать бесплатно
         <span class="sr-only"> — Capybara VPN</span>
       </a>
       <a
@@ -186,9 +191,12 @@ import { withBase } from '../lib/url';
           Тема
         </button>
       </div>
-      <p class="mt-2 text-center text-[12.5px] text-ink-3">
-        1 день бесплатно, без карты · от 249 ₽
-      </p>
+      <a
+        href={withBase('/probny-den/')}
+        class="mt-2 block text-center text-[13px] font-medium text-brand underline decoration-brand/40 underline-offset-4"
+      >
+        1 день бесплатно, 10 ГБ без карты
+      </a>
     </div>
   </div>
 </div>

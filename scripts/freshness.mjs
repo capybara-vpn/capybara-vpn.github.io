@@ -2,39 +2,96 @@
 /**
  * Отчёт свежести страниц для CI (GITHUB_STEP_SUMMARY).
  *
- * Показывает страницы, которые не правились дольше порога (по умолчанию
- * 30 дней, --days N меняет порог): динамические темы — белые списки,
- * сравнение сервисов, статус локаций — протухают незаметно, а этот отчёт
- * раз в деплой напоминает, что пора перепроверить факты, а не дату.
+ * Учитывает не только файл страницы, но и локальные импорты (данные, layout,
+ * компоненты), чтобы изменение цен или общих блоков отражалось в отчёте.
+ * Показывает страницы, которые не правились дольше порога (по умолчанию 30 дней).
  */
-import { execSync } from 'node:child_process';
-import { readdirSync, statSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PAGES_DIR = path.join(ROOT, 'src', 'pages');
+const SOURCE_EXT = new Set(['.astro', '.ts', '.tsx', '.js', '.mjs']);
 
 const args = process.argv.slice(2);
 const daysIdx = args.indexOf('--days');
 const THRESHOLD = daysIdx >= 0 ? Number(args[daysIdx + 1]) || 30 : 30;
 
-function lastEditISO(file) {
+const dateCache = new Map();
+
+function isDirty(file) {
   try {
-    const out = execSync(`git log -1 --format=%cI -- "${file}"`, {
+    return !!execFileSync('git', ['status', '--porcelain', '--', file], {
       cwd: ROOT,
       encoding: 'utf8',
       stdio: ['ignore', 'pipe', 'ignore'],
     }).trim();
-    if (out) return out;
   } catch {
-    /* shallow clone or no git — fall through to mtime */
+    return false;
   }
+}
+
+function fileDate(file) {
+  if (dateCache.has(file)) return dateCache.get(file);
+  let value = '';
+  if (isDirty(file)) {
+    try {
+      value = statSync(file).mtime.toISOString();
+    } catch {
+      value = '';
+    }
+  }
+  if (!value) {
+    try {
+      value = execFileSync('git', ['log', '-1', '--format=%cI', '--', file], {
+        cwd: ROOT,
+        encoding: 'utf8',
+        stdio: ['ignore', 'pipe', 'ignore'],
+      }).trim();
+    } catch {
+      value = '';
+    }
+  }
+  if (!value) {
+    try {
+      value = statSync(file).mtime.toISOString();
+    } catch {
+      value = new Date(0).toISOString();
+    }
+  }
+  dateCache.set(file, value);
+  return value;
+}
+
+function collectDeps(file, seen = new Set()) {
+  if (seen.has(file) || !existsSync(file)) return seen;
+  seen.add(file);
+  let source = '';
   try {
-    return statSync(file).mtime.toISOString();
+    source = readFileSync(file, 'utf8');
   } catch {
-    return new Date(0).toISOString();
+    return seen;
   }
+  if (file.endsWith('.astro')) {
+    const m = source.match(/^---[\s\S]*?---/);
+    source = m ? m[0] : '';
+  }
+  const dir = path.dirname(file);
+  const re = /\bimport\s+(?:type\s+)?(?:[\s\S]*?\s+from\s+)?['"](\.[^'"]+)['"]/g;
+  for (const m of source.matchAll(re)) {
+    const base = path.resolve(dir, m[1]);
+    const candidates = [base, `${base}.astro`, `${base}.ts`, `${base}.tsx`, `${base}.js`, `${base}.mjs`, path.join(base, 'index.ts'), path.join(base, 'index.js')];
+    const found = candidates.find((c) => existsSync(c) && statSync(c).isFile());
+    if (found && SOURCE_EXT.has(path.extname(found))) collectDeps(found, seen);
+  }
+  return seen;
+}
+
+function lastEditISO(file) {
+  const deps = [...collectDeps(file)];
+  return deps.map(fileDate).sort().at(-1) || fileDate(file);
 }
 
 const files = readdirSync(PAGES_DIR)

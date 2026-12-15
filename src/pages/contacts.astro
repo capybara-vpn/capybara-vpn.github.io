@@ -1,12 +1,20 @@
 ---
 import GuideLayout from '../layouts/GuideLayout.astro';
-import { site } from '../data/site';
+import {
+  site,
+  OPERATOR,
+  SUPPORT_URL,
+  SUPPORT_EMAIL,
+  SUPPORT_PHONE,
+  TELEGRAM_URL,
+  BROWSER_URL,
+} from '../data/site';
 import { b } from '../lib/url';
 import { lastModifiedDate } from '../lib/dates';
 
 const title = 'Контакты Capybara VPN: поддержка и сервис';
 const description =
-  'Как связаться с Capybara VPN: поддержка в Telegram — живые люди, ежедневно. Браузерная версия и личный кабинет. Оператор сервиса — MISUTECHLIMITED LTD.';
+  'Как связаться с Capybara VPN: поддержка в Telegram, e-mail и телефон, вход в сервис в браузере или Telegram. Оператор — MISUTECHLIMITED LTD.';
 const ogImage = '/og/og-image.jpg';
 
 const canonicalPath = '/contacts/';
@@ -30,7 +38,7 @@ const breadcrumbLd = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
   itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Главная', item: site.siteUrl },
+    { '@type': 'ListItem', position: 1, name: 'Главная', item: `${site.siteUrl}/` },
     { '@type': 'ListItem', position: 2, name: 'Контакты', item: `${site.siteUrl}/contacts/` },
   ],
 };
@@ -43,7 +51,7 @@ const breadcrumbLd = {
   crumbName="Контакты"
   eyebrow="Документы"
   heading="Контакты"
-  lead="Один канал связи — поддержка в Telegram: живые люди, ежедневно, отвечают по конкретной ситуации. Всё остальное — там же или в сервисе."
+  lead="Основной вход в сервис — браузерная версия; Telegram-бот доступен, если мессенджер уже открывается. Поддержка отвечает в Telegram, также есть e-mail и телефон."
   guidePath={canonicalPath}
   articleLd={articleLd}
   breadcrumbLd={breadcrumbLd}
@@ -52,23 +60,65 @@ const breadcrumbLd = {
   dateModified={modified}
   ogImage={ogImage}
   ogType="website"
-  summary="Поддержка Capybara VPN — в Telegram, ежедневно, отвечают живые люди. Подключение и оплата — в Telegram-боте или браузерной версии сервиса. Оператор сервиса — MISUTECHLIMITED LTD."
+  summary="Подключение и оплата — в браузерной версии или Telegram-боте Capybara VPN. Поддержка — в Telegram, по e-mail и телефону. Оператор сервиса — MISUTECHLIMITED LTD."
 >
+  <h2>Начать пользоваться</h2>
+  <div class="not-prose grid gap-3 sm:grid-cols-2">
+    <a
+      href={BROWSER_URL}
+      target="_blank"
+      rel="noopener noreferrer sponsored nofollow"
+      class="card card-hover flex flex-col gap-1.5 p-5"
+      data-cta
+      data-placement="contacts"
+      data-destination="browser"
+    >
+      <span class="text-[15px] font-semibold text-ink">Браузерная версия</span>
+      <span class="text-[13px] leading-relaxed text-ink-2">Основной вход: подключение, оплата, локации и слоты — как обычный сайт.</span>
+    </a>
+    <a
+      href={TELEGRAM_URL}
+      target="_blank"
+      rel="noopener noreferrer sponsored nofollow"
+      class="card card-hover flex flex-col gap-1.5 p-5"
+      data-cta
+      data-placement="contacts"
+      data-destination="telegram"
+    >
+      <span class="text-[15px] font-semibold text-ink">Telegram-бот</span>
+      <span class="text-[13px] leading-relaxed text-ink-2">Если Telegram уже открывается: тот же сервис, подписка и локации.</span>
+    </a>
+  </div>
+
   <h2>Поддержка</h2>
-  <p>
-    <a href={site.telegramUrl} target="_blank" rel="noopener noreferrer sponsored nofollow">Telegram-бот Capybara VPN</a>
-    — основной канал: подключение, оплата, вопросы, возвраты. Отвечают живые
-    люди, ежедневно. Чтобы разобрались быстрее, приложите: номер платежа (если
-    вопрос про оплату), устройство и систему (если про подключение), выбранную
-    локацию.
-  </p>
+  <ul>
+    <li>
+      <strong>Telegram-поддержка:</strong>
+      <a href={SUPPORT_URL} target="_blank" rel="noopener noreferrer">t.me/capybara_support</a>
+      — живые люди, ежедневно. Чтобы разобрались быстрее, приложите номер
+      платежа (если вопрос про оплату), устройство и систему (если про
+      подключение), выбранную локацию.
+    </li>
+    <li>
+      <strong>E-mail:</strong>
+      <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>
+    </li>
+    <li>
+      <strong>Телефон:</strong>
+      <a href={`tel:${SUPPORT_PHONE.replace(/[^+\d]/g, '')}`}>{SUPPORT_PHONE}</a>
+    </li>
+    <li>
+      <strong>Telegram-бот сервиса:</strong>
+      <a href={site.telegramProfile} target="_blank" rel="noopener noreferrer">t.me/capybaravpnbot</a>
+      (чистая ссылка без партнёрского параметра).
+    </li>
+  </ul>
 
   <h2>Сервис и оплата</h2>
   <ul>
     <li>
-      <strong>Подключение и управление</strong> — в Telegram-боте или в
-      <a href={site.browserUrl} target="_blank" rel="noopener noreferrer sponsored nofollow">браузерной версии</a>
-      (личный кабинет): подписка, тарифы, локации, устройства.
+      <strong>Подключение и управление</strong> — в браузерной версии или в
+      Telegram-боте: подписка, тарифы, локации, устройства.
     </li>
     <li>
       <strong>Оплата</strong> — карты, СБП и другие подключённые провайдеры,
@@ -80,7 +130,9 @@ const breadcrumbLd = {
   <h2>Оператор сервиса</h2>
   <p>
     VPN-сервис «Capybara VPN» управляется компанией
-    <strong>MISUTECHLIMITED LTD</strong>. Полный текст условий пользования — на странице
+    <strong>{OPERATOR.name}</strong>, регистрационный номер {OPERATOR.regNumber}
+    (дата регистрации {OPERATOR.regDate}), юридический адрес: {OPERATOR.address}.
+    Полный текст условий пользования — на странице
     <a href={`${b}/oferta/`}>«Условия оказания услуг»</a>.
   </p>
 

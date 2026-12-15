@@ -189,11 +189,6 @@ const guideCta = CTA_BY_PATH[guidePath] ?? (platformCtas[guidePath]
             var shareLabel = document.getElementById('share-label');
             if (shareBtn) {
               shareBtn.addEventListener('click', function () {
-                try { if (window.gtag) window.gtag('event', 'share_click', {}); } catch (e) {}
-                try {
-                  var ymId = document.documentElement.dataset.ymId;
-                  if (window.ym && ymId) window.ym(ymId, 'event', 'share_click', {});
-                } catch (e) {}
                 var data = { title: document.title, url: location.href };
                 function copied() {
                   if (!shareLabel) return;
@@ -216,9 +211,12 @@ const guideCta = CTA_BY_PATH[guidePath] ?? (platformCtas[guidePath]
             var seen = {};
             heads.forEach(function (h) {
               var text = h.textContent.trim();
-              var slug = text.toLowerCase().split('').map(function (c) { return map[c] !== undefined ? map[c] : c; }).join('').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || 'section';
-              if (seen[slug]) slug = slug + '-' + seen[slug];
-              seen[slug] = (seen[slug] || 0) + 1;
+              var baseSlug = text.toLowerCase().split('').map(function (c) { return map[c] !== undefined ? map[c] : c; }).join('').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || 'section';
+              var slug = baseSlug;
+              var n = 1;
+              while (seen[slug]) slug = baseSlug + '-' + ++n;
+              seen[slug] = true;
+              seen[baseSlug] = true;
               if (!h.id) h.id = slug;
               var anchor = document.createElement('a');
               anchor.href = '#' + h.id;

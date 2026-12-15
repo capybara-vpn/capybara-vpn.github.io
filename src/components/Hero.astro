@@ -2,18 +2,15 @@
 import { site, facts } from '../data/site';
 import Icon from './Icon.astro';
 import Flag from './Flag.astro';
-
-import { b } from '../lib/url';
+import { b, withBase } from '../lib/url';
 ---
 
 <!--
-  Centred hero (dealt: "centred headline over one window"). The window below
-  is a hand-built illustration of the service experience — real locations,
-  the protocol, the trial terms; it is decorative (aria-hidden) and makes no
-  claims beyond the site's confirmed facts.
+  Centred hero. The window below is the restored hand-built connection demo:
+  real locations, the protocol and the trial terms; interactive rows only
+  switch the selected location (no network probes).
 -->
 <section id="hero" class="relative overflow-hidden pt-32 pb-16 sm:pt-36 lg:pb-24">
-  <!-- ambient ground: one effect, dealt to the hero -->
   <div class="pointer-events-none absolute inset-x-0 top-0" aria-hidden="true">
     <div class="ambient left-1/2 top-[-340px] h-[540px] w-[min(960px,100vw)] -translate-x-1/2" style="background: var(--glow)"></div>
     <div class="ambient aurora-slow left-[max(-160px,6%)] top-[140px] h-[360px] w-[360px]" style="background: var(--glow-warm)"></div>
@@ -34,8 +31,8 @@ import { b } from '../lib/url';
     </h1>
 
     <p data-hero-in class="lead mx-auto mt-6 max-w-xl text-[16.5px] sm:text-lg" style="--hero-i:2">
-      Capybara VPN — спокойный сервис для быстрого интернета. Выбираете тариф,
-      открываете Telegram или браузер — и просто пользуетесь. Без сложных настроек.
+      Capybara VPN — спокойный сервис для быстрого интернета. Открываете Capybara в браузере
+      или Telegram — и просто пользуетесь. Без сложных настроек.
     </p>
 
     <div data-hero-in class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row" style="--hero-i:3">
@@ -49,11 +46,7 @@ import { b } from '../lib/url';
         data-destination="browser"
       >
         <Icon name="globe" class="h-5 w-5" />
-        {/* One label in the DOM: dual viewport-span pairs glue into
-            «Подключить Продолжить в браузере» in the text layer AI crawlers
-            read (audit follow-up, 2026-11-28). The button is full-width on
-            mobile, so the long form fits everywhere. */}
-        Продолжить в браузере
+        Попробовать бесплатно
         <span class="sr-only"> — Capybara VPN</span>
       </a>
       <a
@@ -73,9 +66,12 @@ import { b } from '../lib/url';
 
     <p data-hero-in class="mt-4 text-[13px] leading-relaxed text-ink-3" style="--hero-i:4">
       1 день бесплатно, без карты · Подключение за пару минут · Поддержка в Telegram
+      <span class="mt-1 block">
+        <a href={withBase('/probny-den/')} class="font-medium text-brand underline decoration-brand/35 underline-offset-4 transition-colors hover:decoration-brand">Как проходит бесплатный день</a>
+      </span>
     </p>
 
-    <dl data-hero-in class="mono mx-auto mt-9 grid max-w-2xl grid-cols-2 gap-2 text-left sm:grid-cols-4" style="--hero-i:4">
+    <dl data-hero-in class="mono mx-auto mt-9 grid max-w-2xl grid-cols-2 gap-2 text-left sm:grid-cols-4" style="--hero-i:5">
       <div class="hairline rounded-2xl bg-surface/60 px-4 py-3 backdrop-blur-sm">
         <dt class="text-[10px] uppercase tracking-[0.14em] text-ink-3">Протокол</dt>
         <dd class="mt-1 text-[15px] font-semibold text-ink">{facts.protocol}</dd>
@@ -97,7 +93,7 @@ import { b } from '../lib/url';
 
   <!-- the window: a lit frame holding the connection card, fading into the ground -->
   <div data-hero-in class="relative mx-auto mt-14 max-w-4xl px-4 sm:px-6" style="--hero-i:6">
-    <div id="hero-window" class="relative">
+    <div id="hero-window" class="relative" data-md-skip="true">
       <!-- lit frame with a soft fade at the foot -->
       <div
         class="absolute -inset-x-3 -top-3 bottom-[-72px] rounded-[40px] border border-line-strong sm:-inset-x-6"
@@ -134,7 +130,7 @@ import { b } from '../lib/url';
 
         <!-- Location rows: a selectable client demo (no live ping —
              hosts change too often to publish them; see /status/). -->
-        <div class="mt-6 grid gap-2" role="group" aria-label="Локации Capybara VPN: нажмите, чтобы замерить отклик из браузера">
+        <div class="mt-6 grid gap-2" role="group" aria-label="Локации Capybara VPN: нажмите, чтобы выбрать локацию в демо">
           <button type="button" class="hero-loc flex min-h-[52px] items-center justify-between rounded-2xl border border-line bg-surface-2/70 px-4 text-left transition-colors hover:border-brand/40 sm:px-5" aria-pressed="true" data-loc="Нидерланды">
             <span class="flex items-center gap-3">
               <Flag code="nl" class="h-[18px] w-6 shrink-0 rounded-[4px] ring-1 ring-line-strong" />
