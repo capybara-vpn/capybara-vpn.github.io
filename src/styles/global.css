@@ -3,12 +3,11 @@
 /* ============================================================
    Capybara VPN — design system "Спокойная вода"
    ------------------------------------------------------------
-   One token set, two themes. Light (warm paper, deep green) is
-   the new default; dark keeps the site's original night identity.
-   Themes are plain custom properties on <html data-theme>, so a
-   whole subtree can flip with a single scope class (.theme-dark).
-   Tailwind utilities are mapped onto the tokens via `@theme inline`
-   — bg-brand, text-ink, border-line, etc. follow the theme.
+   One token set, two themes. Dark is the brand default (owner,
+   2026-11-13); light is opt-in via the header toggle and is stored
+   in localStorage. Themes are plain custom properties on
+   <html data-theme>, and Tailwind utilities map onto the tokens
+   via `@theme inline`.
    ============================================================ */
 
 /* ---------- theme tokens ----------
@@ -83,39 +82,6 @@ html[data-theme="light"] {
 
 /* No JS: no toggle is reachable, so the dark default simply stays. Light
    requires an explicit choice (html[data-theme="light"] from the toggle). */
-
-/* A subtree that must stay dark regardless of the page theme
-   (footer, closing band): re-declare the dark tokens locally. */
-.theme-dark {
-  color-scheme: dark;
-  --bg: oklch(15% 0.014 210);
-  --bg-2: oklch(17.5% 0.014 210);
-  --surface: oklch(20% 0.017 210);
-  --surface-2: oklch(23.5% 0.019 210);
-  --ink: oklch(92% 0.012 115);
-  --ink-2: oklch(70% 0.02 165);
-  /* Same AA fix as :root above (61% clears 4.5:1 on the darker surface). */
-  --ink-3: oklch(61% 0.02 170);
-  --brand: oklch(72% 0.1 170);
-  --brand-strong: oklch(78% 0.1 170);
-  --brand-ink: oklch(19% 0.03 185);
-  --brand-soft: oklch(29% 0.045 175);
-  --brand-ring: oklch(72% 0.1 170);
-  --amber: oklch(80% 0.12 78);
-  --amber-ink: oklch(82% 0.115 78);
-  --amber-soft: oklch(29% 0.05 80);
-  --line: oklch(90% 0.02 150 / 10%);
-  --line-strong: oklch(90% 0.02 150 / 18%);
-  --glass-bg: oklch(19% 0.017 210 / 72%);
-  --glass-line: oklch(90% 0.02 150 / 9%);
-  --shadow-card: 0 1px 2px oklch(0% 0 0 / 24%), 0 18px 44px -16px oklch(0% 0 0 / 46%);
-  --shadow-pop: 0 2px 4px oklch(0% 0 0 / 30%), 0 28px 72px -20px oklch(0% 0 0 / 60%);
-  --glow: oklch(70% 0.1 170 / 16%);
-  --glow-warm: oklch(80% 0.1 80 / 9%);
-  --spot: oklch(75% 0.1 170 / 8%);
-  --noise-opacity: 0.05;
-  --sel: oklch(72% 0.1 170 / 40%);
-}
 
 /* ---------- tailwind theme mapping ---------- */
 @theme inline {
@@ -203,6 +169,7 @@ html[data-theme="light"] {
 
 /* ---------- materials ---------- */
 .glass {
+  position: relative;
   /* Liquid-glass recipe: translucent base + diagonal sheen + saturated blur.
      True iOS refraction (per-pixel bending) is not available in CSS text
      rendering, so the specular gradient + lit top edge carries the effect. */
@@ -698,16 +665,19 @@ html.menu-open, html.menu-open body {
 #search-results { scrollbar-width: none; }
 #search-results::-webkit-scrollbar { display: none; }
 /* !important: Tailwind's utilities layer (lg:flex etc.) outranks the
-   components layer these rules live in. */
+   components layer these rules live in. Header search/theme buttons are
+   hidden below lg so the mobile menu sheet has the only copies; at lg+ the
+   inline search hides nav/trial, and below lg it takes the whole pill. */
 html.search-open #search-open { display: none !important; }
 @media (min-width: 1024px) {
   html.search-open #header-nav,
   html.search-open #header-trial { display: none !important; }
 }
-@media (max-width: 639px) {
+@media (max-width: 1023px) {
   html.search-open #header-logo,
   html.search-open #header-cta,
-  html.search-open #theme-toggle { display: none !important; }
+  html.search-open #theme-toggle,
+  html.search-open #menu-btn { display: none !important; }
 }
 
 /* ---------- footer columns ---------- */
@@ -749,9 +719,14 @@ details.footer-col[open] .footer-body {
 @media (min-width: 768px) {
   details.footer-col summary {
     cursor: default;
+    pointer-events: none;
   }
   details.footer-col summary .footer-chev {
     display: none;
+  }
+  /* Keep every column expanded on desktop even without JS. */
+  details.footer-col .footer-body {
+    grid-template-rows: 1fr;
   }
 }
 
@@ -830,7 +805,7 @@ details.footer-col[open] .footer-body {
      perspective() function in the transform itself suffices. */
 }
 
-/* Guide table of contents (built by the inline script in GuideLayout) */
+/* ---------- guide table of contents (built by the inline script in GuideLayout) ---------- */
 #toc-list { list-style: decimal; padding-left: 1.25em; }
 #toc-list li::marker { color: var(--brand); font-weight: 600; }
 .toc-link {
@@ -862,11 +837,18 @@ details.footer-col[open] .footer-body {
   color: var(--ink-2);
   box-shadow: var(--shadow-card);
   opacity: 0;
+  visibility: hidden;
   transform: translateY(10px);
   pointer-events: none;
-  transition: opacity 0.3s ease, transform 0.3s ease, color 0.2s ease;
+  transition: opacity 0.3s ease, transform 0.3s ease, color 0.2s ease, visibility 0s linear 0.3s;
 }
-#to-top.is-visible { opacity: 1; transform: none; pointer-events: auto; }
+#to-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  pointer-events: auto;
+  transition-delay: 0s;
+}
 #to-top:hover { color: var(--brand); }
 @media (min-width: 768px) {
   /* Clear of the bottom edge and the mobile dock. */

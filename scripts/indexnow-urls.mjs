@@ -19,7 +19,8 @@ import { execSync } from 'node:child_process';
 const ORIGIN = (process.env.SITE_URL || 'https://capybaravpn.top').replace(/\/+$/, '');
 
 /** Файлы, которые меняют все страницы сразу. */
-const SITE_WIDE = /^(src\/(layouts|components|styles|lib|data)\/|astro\.config\.mjs$|package(-lock)?\.json$)/;
+const SITE_WIDE =
+  /^(src\/(layouts|components|styles|lib|data|scripts|fonts)\/|src\/pages\/[^/]+\.ts$|astro\.config\.mjs$|package(-lock)?\.json$)/;
 
 function git(...args) {
   try {
@@ -29,12 +30,29 @@ function git(...args) {
   }
 }
 
-// Первый коммит сравнивать не с чем — тогда уведомляем весь сайт.
+async function allSitemapUrls() {
+  const res = await fetch(`${ORIGIN}/sitemap-index.xml`);
+  if (!res.ok) throw new Error(`sitemap-index.xml: HTTP ${res.status}`);
+  const index = await res.text();
+  const children = [...index.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  const urls = [];
+  for (const child of children) {
+    const childRes = await fetch(child);
+    if (!childRes.ok) throw new Error(`${child}: HTTP ${childRes.status}`);
+    const xml = await childRes.text();
+    urls.push(...[...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]));
+  }
+  return urls;
+}
+
+// Первый коммит / shallow clone / ошибка git: сравнивать не с чем — уведомляем весь сайт.
 const changed = git('diff', '--name-only', 'HEAD~1', 'HEAD');
 const files = changed ? changed.split('\n').filter(Boolean) : [];
 
 if (!files.length) {
-  console.error('Изменений нет — IndexNow не отправляем.');
+  console.error('Diff пуст — отправляем весь сайт из sitemap.');
+  const urls = await allSitemapUrls();
+  for (const url of urls) console.log(url);
   process.exit(0);
 }
 
@@ -43,14 +61,7 @@ const pageFiles = files.filter((f) => f.startsWith('src/pages/') && f.endsWith('
 
 if (siteWide) {
   // Общее изменение: sitemap с прода уже содержит все актуальные URL.
-  const res = await fetch(`${ORIGIN}/sitemap-index.xml`);
-  const index = await res.text();
-  const children = [...index.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-  let urls = [];
-  for (const child of children) {
-    const xml = await (await fetch(child)).text();
-    urls.push(...[...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]));
-  }
+  const urls = await allSitemapUrls();
   for (const url of urls) console.log(url);
   process.exit(0);
 }

@@ -6,7 +6,7 @@ import { site } from '../data/site';
 import { b } from '../lib/url';
 import { lastModifiedDate } from '../lib/dates';
 
-const title = 'Capybara VPN на macOS: настройка на MacBook и iMac за 5 минут';
+const title = 'Capybara VPN на macOS: настройка на Mac за 5 минут';
 const description =
   'Как подключить Capybara VPN на macOS: 4 шага, 5 минут, первый день бесплатно. Что делать, если не подключается, и как проверить скорость.';
 const host = new URL(site.siteUrl).hostname;
@@ -32,17 +32,18 @@ const articleLd = {
   totalTime: 'PT5M',
   estimatedCost: { '@type': 'MonetaryAmount', currency: 'RUB', value: '249' },
   step: [
-    { '@type': 'HowToStep', name: 'Откройте сайт', text: `Откройте ${host} в Safari.` },
-    { '@type': 'HowToStep', name: 'Выберите вход', text: 'Нажмите «Открыть в Telegram» или «Продолжить в браузере».' },
-    { '@type': 'HowToStep', name: 'Заберите пробный период', text: 'Выберите macOS: 1 день бесплатно, карта не нужна.' },
-    { '@type': 'HowToStep', name: 'Подключитесь', text: 'Следуйте инструкции, выберите локацию и включите соединение.' },
+    { '@type': 'HowToStep', name: 'Сначала установите VPN-клиент', text: 'Установите клиент, который умеет добавлять подписку по ссылке, например Happ или Streisand.' },
+    { '@type': 'HowToStep', name: 'Шаг 1. Откройте сайт сервиса', text: `Откройте ${host} в Safari.` },
+    { '@type': 'HowToStep', name: 'Шаг 2. Выберите, где начать', text: 'Нажмите «Попробовать бесплатно» в браузере или «Открыть в Telegram», если он уже доступен.' },
+    { '@type': 'HowToStep', name: 'Шаг 3. Заберите пробный период', text: 'Выберите macOS: 1 день бесплатно, карта не нужна.' },
+    { '@type': 'HowToStep', name: 'Шаг 4. Включите и проверьте', text: 'Следуйте инструкции, выберите локацию и включите соединение.' },
   ],
 };
 const breadcrumbLd = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
   itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Главная', item: site.siteUrl },
+    { '@type': 'ListItem', position: 1, name: 'Главная', item: `${site.siteUrl}/` },
     { '@type': 'ListItem', position: 2, name: 'macOS', item: `${site.siteUrl}/macos/` },
   ],
 };
@@ -58,7 +59,7 @@ const faqs = [
   },
   {
     q: 'Можно ли оставить VPN включённым постоянно?',
-    a: 'Можно. Ссылка остаётся в VPN-клиенте, и соединение поднимается автоматически, когда вы его включаете. Если Mac долго спит или вы переключаете сети, соединение может потребоваться переподключить — это обычное поведение любого VPN.',
+    a: 'Можно. Ссылка остаётся в VPN-клиенте, и соединение поднимается, когда вы его включаете. Если Mac долго спит или вы переключаете сети, соединение может потребоваться переподключить — это обычное поведение любого VPN.',
   },
   {
     q: 'Как использовать VPN на Mac и iPhone одновременно?',
@@ -111,10 +112,10 @@ const faqs = [
 
   <h2>Шаг 2. Выберите, где начать</h2>
   <p>
-    Две кнопки: <strong>«Открыть в Telegram»</strong>, если удобнее в мессенджере,
-    и <strong>«Продолжить в браузере»</strong> — если проще без него. Подписка,
-    тарифы и локации общие, поэтому начать можно с телефона в Telegram, а
-    настроить Mac — в браузере.
+    Две кнопки: <strong>«Попробовать бесплатно»</strong> — если проще сразу
+    в браузере, и <strong>«Открыть в Telegram»</strong> — если мессенджер уже
+    открывается. Подписка, тарифы и локации общие, поэтому начать можно в
+    браузере, а продолжить в Telegram.
   </p>
 
   <h2>Шаг 3. Заберите пробный период</h2>

@@ -34,8 +34,8 @@ const groupKeys = Object.keys(GROUPS) as Group[];
           <span class="text-[15px] font-semibold tracking-tight text-ink">Capybara VPN</span>
         </a>
         <p class="mt-4 text-[13.5px] leading-relaxed text-ink-2">
-          Спокойный и быстрый VPN. Подключение через Telegram
-          <span class="sr-only"> — Capybara VPN</span> или браузер.
+          Спокойный и быстрый VPN. Подключение в браузере
+          <span class="sr-only"> — Capybara VPN</span> или через Telegram.
           Тарифы от 249 ₽ — до 10 устройств на тариф
           (базово 1, слоты докупаются).
         </p>
@@ -84,10 +84,12 @@ const groupKeys = Object.keys(GROUPS) as Group[];
         groupKeys.map((group) => (
           /* <details> on mobile: the four guide columns are 30+ taps of small
              text at the very end of the page; two are open by default, the
-             rest collapse. From md up CSS (details.footer-col) keeps every
-             column permanently expanded, so the desktop grid is unchanged. */
+             rest collapse via JS. All are rendered with the open attribute so
+             desktop/no-JS users see every column (md+ CSS also keeps them
+             expanded even if the attribute is toggled). */
           <details
             class="footer-col"
+            open
             data-footer-default={group === 'установка' || group === 'сервис' ? 'open' : undefined}
           >
             <summary>
@@ -137,12 +139,12 @@ const groupKeys = Object.keys(GROUPS) as Group[];
           collects analytics consent, so policy/terms/contacts must be
           reachable from every page. */}
       <div class="flex flex-wrap items-center gap-x-5 gap-y-1">
-        <a href={withBase('/privacy/')} class="underline decoration-line-strong underline-offset-4 transition-colors hover:text-ink">Политика</a>
-        <a href={withBase('/oferta/')} class="underline decoration-line-strong underline-offset-4 transition-colors hover:text-ink">Условия</a>
-        <a href={withBase('/refund/')} class="underline decoration-line-strong underline-offset-4 transition-colors hover:text-ink">Возврат</a>
-        <a href={withBase('/contacts/')} class="underline decoration-line-strong underline-offset-4 transition-colors hover:text-ink">Контакты</a>
-        <a href={withBase('/status/')} class="underline decoration-line-strong underline-offset-4 transition-colors hover:text-ink">Локации</a>
-        <button id="consent-manage" type="button" class="hidden cursor-pointer text-[12.5px] underline decoration-line-strong underline-offset-4 transition-colors hover:text-ink" aria-label="Изменить настройки аналитики">Настройки cookie</button>
+        <a href={withBase('/privacy/')} class="inline-flex min-h-[44px] items-center underline decoration-line-strong underline-offset-4 transition-colors hover:text-ink">Политика</a>
+        <a href={withBase('/oferta/')} class="inline-flex min-h-[44px] items-center underline decoration-line-strong underline-offset-4 transition-colors hover:text-ink">Условия</a>
+        <a href={withBase('/refund/')} class="inline-flex min-h-[44px] items-center underline decoration-line-strong underline-offset-4 transition-colors hover:text-ink">Возврат</a>
+        <a href={withBase('/contacts/')} class="inline-flex min-h-[44px] items-center underline decoration-line-strong underline-offset-4 transition-colors hover:text-ink">Контакты</a>
+        <a href={withBase('/status/')} class="inline-flex min-h-[44px] items-center underline decoration-line-strong underline-offset-4 transition-colors hover:text-ink">Локации</a>
+        <button id="consent-manage" type="button" class="hidden min-h-[44px] cursor-pointer items-center text-[12.5px] underline decoration-line-strong underline-offset-4 transition-colors hover:text-ink" aria-label="Изменить настройки аналитики">Настройки аналитики</button>
         {/* /pricing.md intentionally not linked (owner, 2026-11-28): 40+
             internal links made it the likeliest text file to land in the
             search index. The file stays up for AI agents via llms.txt. */}

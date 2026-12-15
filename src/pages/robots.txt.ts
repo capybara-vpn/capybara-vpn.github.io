@@ -5,29 +5,23 @@ import { site } from '../data/site';
  * including project-subpath deploys (actions/configure-pages sets it).
  *
  * Nothing is blocked for anyone: search engines, AI assistants and any
- * other client may crawl the whole site. The per-bot Disallow groups the
- * file used to carry (/*.md, /llms.txt, /llms-full.txt for classic search
- * bots) tripped "blocked by robots.txt" warnings in Bing Webmaster Tools,
- * so they are gone. The .md mirrors and the llms files are free to crawl;
- * the search index keeps them out by cleaner means than robots.txt:
- * they are not in the sitemap (see the sitemap filter in astro.config.mjs).
- *
- * The two most "page-like" text files, /pricing.md and /llms.txt, also get
- * `X-Robots-Tag: noindex` via a Cloudflare Transform Rule — GitHub Pages
- * cannot set custom headers (owner decision, 2026-11-28). It is a header,
- * not a robots.txt Disallow: GPTBot and PerplexityBot honor Disallow and
- * would stop reading the GEO layer. For the same reason the footer no
- * longer links to /pricing.md (40+ internal links made it the likeliest
- * text file to be indexed); the file itself stays up for AI agents.
+ * other client may crawl the whole site. The .md mirrors and llms files are
+ * not in the sitemap (see the sitemap filter in astro.config.mjs) and HTML
+ * pages no longer advertise .md via rel=alternate; agents find the mirrors
+ * through llms.txt. /pricing.md and /llms.txt are intended to get
+ * `X-Robots-Tag: noindex` at the hosting/CDN layer (GitHub Pages cannot set
+ * custom headers); until that is configured they remain crawlable, so never
+ * add a robots.txt Disallow: GPTBot and PerplexityBot honor Disallow and
+ * would stop reading the GEO layer.
  */
 export async function GET() {
   const lines = [
     '# Everything on this site may be crawled. No exceptions.',
     '# Text mirrors of the pages: /llms.txt (summary), /llms-full.txt (full).',
-    '# /pricing.md and /llms.txt carry X-Robots-Tag: noindex via a Cloudflare',
-    '# transform rule (owner, 2026-11-28) — they stay crawlable for AI agents',
-    '# but are kept out of the search index. No robots.txt Disallow: GPTBot',
-    '# and PerplexityBot honor it and would stop reading the mirrors.',
+    '# /pricing.md and /llms.txt are kept out of search indexes by an',
+    '# X-Robots-Tag: noindex header at the hosting/CDN layer, not by Disallow —',
+    '# GPTBot and PerplexityBot honor robots.txt Disallow and would stop reading',
+    '# the GEO layer. No robots.txt Disallow here.',
     '',
     'User-agent: *',
     'Allow: /',

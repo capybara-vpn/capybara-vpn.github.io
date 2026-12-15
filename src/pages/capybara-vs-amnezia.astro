@@ -4,7 +4,7 @@ import { site } from '../data/site';
 import { b } from '../lib/url';
 import { lastModifiedDate } from '../lib/dates';
 
-const title = 'Capybara VPN vs Amnezia: цена, устройства и бесплатный доступ';
+const title = 'Capybara VPN vs Amnezia: цена, устройства, доступ';
 const description =
   'Capybara VPN и Amnezia по одинаковым критериям: цена помесячно, бесплатный доступ, устройства, локации и логи. Публичные данные на 21 октября 2026 года.';
 const ogImage = '/og/capybara-vs-amnezia.jpg';
@@ -30,7 +30,7 @@ const breadcrumbLd = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
   itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Главная', item: site.siteUrl },
+    { '@type': 'ListItem', position: 1, name: 'Главная', item: `${site.siteUrl}/` },
     { '@type': 'ListItem', position: 2, name: 'Capybara vs Amnezia', item: `${site.siteUrl}/capybara-vs-amnezia/` },
   ],
 };

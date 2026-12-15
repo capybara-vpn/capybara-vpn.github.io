@@ -1,5 +1,5 @@
-import { execSync } from 'node:child_process';
-import { existsSync, statSync } from 'node:fs';
+import { execFileSync, execSync } from 'node:child_process';
+import { existsSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -17,25 +17,80 @@ export function pageSource(canonicalPath: string): string | undefined {
   return existsSync(file) ? file : undefined;
 }
 
-const cache = new Map<string, string>();
+const SOURCE_EXT = new Set(['.astro', '.ts', '.tsx', '.js', '.mjs']);
+
+/** Local source files imported by an .astro or .ts file (transitively). */
+function collectDependencies(file: string, seen = new Set<string>()): Set<string> {
+  if (seen.has(file) || !existsSync(file)) return seen;
+  seen.add(file);
+  let source = '';
+  try {
+    source = readFileSync(file, 'utf8');
+  } catch {
+    return seen;
+  }
+  // For .astro only the frontmatter can import modules at build time.
+  if (file.endsWith('.astro')) {
+    const match = source.match(/^---[\s\S]*?---/);
+    source = match ? match[0] : '';
+  }
+  const dir = path.dirname(file);
+  const re = /\bimport\s+(?:type\s+)?(?:[\s\S]*?\s+from\s+)?['"](\.[^'"]+)['"]/g;
+  for (const m of source.matchAll(re)) {
+    const spec = m[1];
+    const base = path.resolve(dir, spec);
+    const candidates = [
+      base,
+      `${base}.astro`,
+      `${base}.ts`,
+      `${base}.tsx`,
+      `${base}.js`,
+      `${base}.mjs`,
+      path.join(base, 'index.ts'),
+      path.join(base, 'index.js'),
+    ];
+    const found = candidates.find((c) => existsSync(c) && statSync(c).isFile());
+    if (!found) continue;
+    if (!SOURCE_EXT.has(path.extname(found))) continue;
+    collectDependencies(found, seen);
+  }
+  return seen;
+}
+
+const dateCache = new Map<string, string>();
 
 /**
- * ISO timestamp of the last commit that touched `file`.
- * Falls back to the file's mtime and then to the build time, so a shallow
- * clone or an uncommitted file still yields a usable date.
+ * ISO timestamp of the last real change for a source file.
+ * Uncommitted files use their mtime so local preview (and a fresh commit)
+ * shows the real update date; committed files use the last git commit date.
+ * Falls back to the file's mtime and then to the build time.
  */
 export function lastCommitISO(file: string): string {
-  const cached = cache.get(file);
+  const cached = dateCache.get(file);
   if (cached) return cached;
   let value = '';
   try {
-    value = execSync(`git log -1 --format=%cI -- "${file}"`, {
+    const dirty = execFileSync('git', ['status', '--porcelain', '--', file], {
       cwd: ROOT,
       encoding: 'utf8',
       stdio: ['ignore', 'pipe', 'ignore'],
     }).trim();
+    if (dirty) {
+      value = statSync(file).mtime.toISOString();
+    }
   } catch {
-    value = '';
+    /* not a git repo or git unavailable — fall through */
+  }
+  if (!value) {
+    try {
+      value = execSync(`git log -1 --format=%cI -- "${file}"`, {
+        cwd: ROOT,
+        encoding: 'utf8',
+        stdio: ['ignore', 'pipe', 'ignore'],
+      }).trim();
+    } catch {
+      value = '';
+    }
   }
   if (!value) {
     try {
@@ -44,8 +99,24 @@ export function lastCommitISO(file: string): string {
       value = new Date().toISOString();
     }
   }
-  cache.set(file, value);
+  dateCache.set(file, value);
   return value;
+}
+
+/**
+ * Full ISO timestamp of the last change that affects a page: its own source
+ * plus every local layout/component/data module it imports (so a price change
+ * in site.ts or a shared component updates dateModified and sitemap lastmod).
+ */
+export function lastModifiedISO(canonicalPath: string): string {
+  const file = pageSource(canonicalPath);
+  if (!file) return new Date().toISOString();
+  const deps = [...collectDependencies(file)];
+  const dates = deps
+    .map((f) => lastCommitISO(f))
+    .filter(Boolean)
+    .sort();
+  return dates[dates.length - 1] || lastCommitISO(file);
 }
 
 /**
@@ -54,9 +125,7 @@ export function lastCommitISO(file: string): string {
  * on the page always matches the last real edit instead of a manual stamp.
  */
 export function lastModifiedDate(canonicalPath: string): string {
-  const file = pageSource(canonicalPath);
-  if (!file) return new Date().toISOString().slice(0, 10);
-  return lastCommitISO(file).slice(0, 10);
+  return lastModifiedISO(canonicalPath).slice(0, 10);
 }
 
 /** Same date, written for people: "21 октября 2026". */

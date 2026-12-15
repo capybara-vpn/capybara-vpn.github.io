@@ -1,6 +1,15 @@
 ---
 import '../styles/global.css';
-import { site, faqs, plans, facts } from '../data/site';
+import {
+  site,
+  faqs,
+  plans,
+  facts,
+  SUPPORT_URL,
+  SUPPORT_EMAIL,
+  SUPPORT_PHONE,
+  OPERATOR,
+} from '../data/site';
 
 interface Props {
   title?: string;
@@ -42,8 +51,6 @@ const abs = (p: string) => `${origin}${withBase(p)}`;
 
 const pageUrl = `${origin}${withBase(canonicalPath)}`;
 const ogImageUrl = abs(ogImage);
-// Markdown version of the current page: /ios/ -> /ios.md, / -> /index.md
-const mdPath = canonicalPath === '/' ? 'index.md' : `${canonicalPath.replace(/\/$/, '')}.md`;
 const gaId = site.gaId;
 const orgId = `${site.siteUrl}/#organization`;
 
@@ -73,8 +80,27 @@ const jsonLdAll = [
     '@type': 'Organization',
     '@id': orgId,
     name: 'Capybara VPN',
-    url: site.siteUrl,
+    legalName: OPERATOR.name,
+    url: `${site.siteUrl}/`,
     logo: `${origin}${withBase(site.logo.src)}`,
+    email: SUPPORT_EMAIL,
+    telephone: SUPPORT_PHONE,
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: 'SUITE C, LEVEL 7, WORLD TRUST TOWER, 50 STANLEY STREET',
+      addressLocality: 'CENTRAL',
+      addressCountry: 'HK',
+    },
+    contactPoint: [
+      {
+        '@type': 'ContactPoint',
+        contactType: 'customer support',
+        url: SUPPORT_URL,
+        email: SUPPORT_EMAIL,
+        telephone: SUPPORT_PHONE,
+        availableLanguage: ['ru'],
+      },
+    ],
     // Clean profile URLs only: sameAs represents the entity, so the bot goes
     // in without the partner start parameter and tracked deep links stay out.
     sameAs: [site.telegramProfile],
@@ -83,7 +109,7 @@ const jsonLdAll = [
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     name: 'Capybara VPN',
-    url: site.siteUrl,
+    url: `${site.siteUrl}/`,
     inLanguage: 'ru',
   },
   // Service/Product markup only on pages that actually describe the service
@@ -138,7 +164,7 @@ const jsonLdAll = [
         '@type': 'Product',
         '@id': `${site.siteUrl}/tarify/#${p.id}`,
         name: `Capybara VPN — ${p.days} дней`,
-        description: `Подписка Capybara VPN на ${p.days} дней: безлимитный трафик, ${facts.locations} локаций, ${facts.protocol}.`,
+        description: `Подписка Capybara VPN на ${p.days} дней: безлимитный трафик, ${facts.locations} локаций, ${facts.protocol}, базово 1 устройство (доп. слоты до 10).`,
         category: 'VPN service',
         inLanguage: 'ru',
         // Without an image Google treats the product markup as incomplete: the
@@ -191,9 +217,9 @@ const themeBoot = `(function(){try{var t=localStorage.getItem('capybara-theme');
     <meta name="theme-color" id="meta-theme-color" content={themeColorDark} />
 
     {/* Theme must exist before the first paint: dark is the brand default,
-        light only when the visitor's system asks for it. ?theme=light|dark
-        overrides for one view (screenshots, debugging) without touching the
-        stored choice. Without JS the CSS falls back to the same rule. */}
+        light only when the visitor explicitly chose it in the header toggle.
+        ?theme=light|dark overrides for one view (screenshots, debugging)
+        without touching the stored choice. Without JS CSS keeps dark. */}
     <script is:inline set:html={themeBoot} />
 
     {/* Yandex Metrika: inline, first thing after the base metas so it starts
@@ -247,7 +273,10 @@ const themeBoot = `(function(){try{var t=localStorage.getItem('capybara-theme');
         sent conflicting signals. Canonical only for indexable pages. */}
     {!noindex && <link rel="canonical" href={pageUrl} />}
     <link rel="sitemap" type="application/xml" href={withBase('sitemap-index.xml')} />
-    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow'} />
+    <meta
+      name="robots"
+      content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1'}
+    />
     {/* Browser chrome color follows the active theme (see boot script + theme toggle). */}
     <meta name="color-scheme" content="dark light" />
 
@@ -268,14 +297,8 @@ const themeBoot = `(function(){try{var t=localStorage.getItem('capybara-theme');
     <meta property="og:image:secure_url" content={ogImageUrl} />
     <link rel="alternate" type="text/plain" title="Capybara VPN — кратко для ИИ" href={withBase('llms.txt')} />
     <link rel="alternate" type="text/plain" title="Capybara VPN — полный текст для ИИ" href={withBase('llms-full.txt')} />
-    {
-      !noindex && (
-        <>
-          {/* Markdown version of this page for agents (llms.txt spec). */}
-          <link rel="alternate" type="text/markdown" href={withBase(mdPath)} />
-        </>
-      )
-    }
+    {/* Markdown mirrors stay available via llms.txt; no rel=alternate here so
+        search crawlers do not treat every .md mirror as a page to index. */}
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
@@ -287,8 +310,8 @@ const themeBoot = `(function(){try{var t=localStorage.getItem('capybara-theme');
     <!-- 192px is a multiple of 48px: the size Google recommends for the SERP favicon. -->
     <link rel="icon" type="image/png" sizes="192x192" href={withBase('icon-192.png')} />
     <link rel="icon" href={withBase('favicon.ico')} sizes="any" />
-    <!-- The primary CTA opens Telegram: warm the connection up front. -->
-    <link rel="preconnect" href="https://t.me" crossorigin />
+    <!-- Primary CTA leads to the browser version; warm that connection. -->
+    <link rel="preconnect" href="https://capybara.black" />
     <link rel="apple-touch-icon" href={withBase('apple-touch-icon.png')} />
     <link rel="manifest" href={withBase('manifest.webmanifest')} />
 

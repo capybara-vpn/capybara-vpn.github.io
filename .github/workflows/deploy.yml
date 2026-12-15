@@ -7,8 +7,6 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: pages
@@ -17,6 +15,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     outputs:
       # The public URL of the site, reused by the IndexNow step below.
       site_url: ${{ steps.site.outputs.url }}
@@ -45,7 +44,15 @@ jobs:
       - id: site
         env:
           SITE_URL: ${{ vars.SITE_URL || format('{0}{1}', steps.pages.outputs.origin, steps.pages.outputs.base_path) }}
-        run: echo "url=${SITE_URL%/}" >> "$GITHUB_OUTPUT"
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
+        run: |
+          echo "url=${SITE_URL%/}" >> "$GITHUB_OUTPUT"
+          BASE="${BASE_PATH:-/}"
+          case "$BASE" in
+            */) ;;
+            *) BASE="${BASE}/" ;;
+          esac
+          echo "base=${BASE}" >> "$GITHUB_OUTPUT"
 
       # Type check before the build: a broken component must fail the run
       # here, not after the artifact is uploaded.
@@ -62,7 +69,7 @@ jobs:
         run: npm run build
         env:
           SITE_URL: ${{ steps.site.outputs.url }}
-          ASTRO_BASE: ${{ steps.pages.outputs.base_path }}/
+          ASTRO_BASE: ${{ steps.site.outputs.base }}
           # Optional repo variable; when empty the build uses the default
           # measurement id from src/data/site.ts.
           GA_ID: ${{ vars.GA_ID }}
@@ -79,6 +86,10 @@ jobs:
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -121,9 +132,15 @@ jobs:
         run: |
           set -euo pipefail
           ORIGIN="${SITE_URL%/}"
-          KEY="$(curl -fsS "$ORIGIN/indexnow-key.txt" || true)"
+          KEY=""
+          for attempt in 1 2 3 4 5; do
+            KEY="$(curl -fsS "$ORIGIN/indexnow-key.txt" 2>/dev/null || true)"
+            [ -n "$KEY" ] && break
+            echo "IndexNow: ключ пока недоступен (попытка $attempt), ждём..."
+            sleep 3
+          done
           if [ -z "$KEY" ]; then
-            echo "IndexNow: ключ недоступен, пропускаем"
+            echo "IndexNow: ключ недоступен после 5 попыток, пропускаем"
             exit 0
           fi
           URLS="$(node scripts/indexnow-urls.mjs || true)"

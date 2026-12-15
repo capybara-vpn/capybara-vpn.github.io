@@ -40,7 +40,7 @@ const breadcrumbLd = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
   itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Главная', item: site.siteUrl },
+    { '@type': 'ListItem', position: 1, name: 'Главная', item: `${site.siteUrl}/` },
     { '@type': 'ListItem', position: 2, name: 'VPN на Windows 11', item: `${site.siteUrl}/vpn-dlya-windows-11/` },
   ],
 };
@@ -91,7 +91,7 @@ const faqs = [
     все параметры уже зашиты в ссылку.
   </p>
   <p>
-    Форму «Добавить VPN» из настроек Windows для этого не нужна: она рассчитана
+    Форма «Добавить VPN» из настроек Windows для этого не нужна: она рассчитана
     на IKEv2 и L2TP, где всё вводится руками, и на наш протокол не
     распространяется.
   </p>

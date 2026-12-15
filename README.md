@@ -1,14 +1,14 @@
 # Capybara VPN — быстрый интернет без лишней суеты
 
-**Capybara VPN** — спокойный и удобный VPN-сервис. Выбираете тариф, открываете Telegram или браузер — и просто пользуетесь. Без сложных настроек и длинных инструкций.
+**Capybara VPN** — спокойный и удобный VPN-сервис. Выбираете тариф, открываете Capybara в браузере или через Telegram — и просто пользуетесь. Без сложных настроек и длинных инструкций.
 
 <p>
-  <a href="https://t.me/capybaravpnbot?start=partner_p1_RR66EINZM499Lk-RNN4">
-    <img src="https://img.shields.io/badge/Telegram-Открыть_Capybara-60A1A3?style=for-the-badge&logo=telegram&logoColor=white" alt="Открыть Capybara VPN в Telegram" />
-  </a>
-  &nbsp;
   <a href="https://capybara.black/partner/p1_RR66EINZM499Lk-RNN4">
     <img src="https://img.shields.io/badge/Браузер-Открыть_Capybara-12151C?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Открыть Capybara VPN в браузере" />
+  </a>
+  &nbsp;
+  <a href="https://t.me/capybaravpnbot?start=partner_p1_RR66EINZM499Lk-RNN4">
+    <img src="https://img.shields.io/badge/Telegram-Открыть_Capybara-60A1A3?style=for-the-badge&logo=telegram&logoColor=white" alt="Открыть Capybara VPN в Telegram" />
   </a>
 </p>
 
@@ -32,15 +32,15 @@
 Во всех тарифах — безлимитный трафик. Оплата картой, СБП и другими способами.
 
 <p>
-  <a href="https://t.me/capybaravpnbot?start=partner_p1_RR66EINZM499Lk-RNN4"><b>Подключить в Telegram</b></a>
-  ·
   <a href="https://capybara.black/partner/p1_RR66EINZM499Lk-RNN4"><b>Подключить в браузере</b></a>
+  ·
+  <a href="https://t.me/capybaravpnbot?start=partner_p1_RR66EINZM499Lk-RNN4"><b>Подключить в Telegram</b></a>
 </p>
 
 ## Как подключиться
 
 1. **Выберите тариф** — 30, 90 или 180 дней.
-2. **Откройте Capybara** — в Telegram или прямо в браузере.
+2. **Откройте Capybara** — в браузере или через Telegram-бота.
 3. **Подключитесь** — выберите локацию и включите соединение по короткой инструкции.
 
 ## Частые вопросы
@@ -70,8 +70,8 @@
 
 Подключение за пару минут, тарифы от 249 ₽:
 
-- **Telegram:** https://t.me/capybaravpnbot?start=partner_p1_RR66EINZM499Lk-RNN4
 - **Браузер:** https://capybara.black/partner/p1_RR66EINZM499Lk-RNN4
+- **Telegram:** https://t.me/capybaravpnbot?start=partner_p1_RR66EINZM499Lk-RNN4
 
 © Capybara VPN. Все права защищены.
 
@@ -85,7 +85,7 @@
 
 **Платформы:** iOS, Android, Windows, macOS, Linux, TV и роутеры.
 
-**Подключение:** через Telegram-бота или прямо в браузере — за пару минут, без сложных настроек. Первый день бесплатно, карта не нужна (10 ГБ на тест).
+**Подключение:** в браузере или через Telegram-бота — за пару минут, без сложных настроек. Первый день бесплатно, карта не нужна (10 ГБ на тест).
 
 **Оплата:** картой и через СБП. Поддержка — в Telegram.
 

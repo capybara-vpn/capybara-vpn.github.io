@@ -1,10 +1,11 @@
 ---
 import GuideLayout from '../layouts/GuideLayout.astro';
+import DiagramWhitelist from '../components/DiagramWhitelist.astro';
 import { site, facts } from '../data/site';
 import { b } from '../lib/url';
 import { lastModifiedDate } from '../lib/dates';
 
-const title = 'Белые списки операторов: что это и как VPN помогает их обойти';
+const title = 'Белые списки операторов: что это и как их обойти через VPN';
 const description =
   'Что такое белые списки мобильного интернета, какие сайты обычно остаются доступны, как проверить фильтрацию у себя и почему VPN проходит это ограничение.';
 const ogImage = '/og/belye-spiski.jpg';
@@ -31,7 +32,7 @@ const breadcrumbLd = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
   itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Главная', item: site.siteUrl },
+    { '@type': 'ListItem', position: 1, name: 'Главная', item: `${site.siteUrl}/` },
     { '@type': 'ListItem', position: 2, name: 'Белые списки', item: `${site.siteUrl}/belye-spiski/` },
   ],
 };
@@ -118,6 +119,8 @@ const faqs = [
     трафик устройства уходит в один зашифрованный туннель к серверу VPN, и
     оператор видит обычный поток к одному адресу, а не перечень сайтов.
   </p>
+
+  <DiagramWhitelist />
   <p>
     Трафик Capybara VPN выглядит как обычный и проходит там, где действуют
     белые списки: протокол <a href={`${b}/vless/`}>VLESS</a> маскируется под

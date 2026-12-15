@@ -1,6 +1,6 @@
 ---
 import { withBase } from '../lib/url';
-import { site, plans } from '../data/site';
+import { site, plans, facts } from '../data/site';
 import Icon from './Icon.astro';
 import DeviceSelector from './DeviceSelector.astro';
 
@@ -34,7 +34,7 @@ const fmt = (n: number) => `${n.toLocaleString('ru-RU')} ₽`;
           ]}
           style={`--reveal-delay:${i * 90}ms`}
           data-plan-card={p.id}
-          aria-label={`Тариф ${p.days} дней за ${p.price} рублей`}
+          aria-label={`Тариф ${p.days} дней за ${p.price} ₽`}
         >
           {p.featured && (
             <p class="absolute -top-3.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-amber px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.08em] text-[#3a2a05] shadow-sm">
@@ -75,7 +75,7 @@ const fmt = (n: number) => `${n.toLocaleString('ru-RU')} ₽`;
             </li>
             <li class="flex items-center gap-2.5">
               <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-soft text-brand"><Icon name="check" class="h-3 w-3" /></span>
-              VLESS · 38 локаций
+              VLESS · {facts.locations} локаций
             </li>
             <li class="flex items-center gap-2.5">
               <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-soft text-brand"><Icon name="check" class="h-3 w-3" /></span>
@@ -96,7 +96,7 @@ const fmt = (n: number) => `${n.toLocaleString('ru-RU')} ₽`;
             data-placement="pricing"
             data-destination="browser"
             data-tariff={p.id}
-            aria-label={`Подключить тариф ${p.days} дней за ${p.price} рублей в браузере`}
+            aria-label={`Подключить тариф ${p.days} дней за ${p.price} ₽ в браузере`}
           >
             Подключить
             <Icon name="arrow" class="btn-arrow h-4 w-4" />
@@ -110,7 +110,7 @@ const fmt = (n: number) => `${n.toLocaleString('ru-RU')} ₽`;
   </div>
 
   <div class="reveal relative mx-auto mt-10 max-w-2xl text-center">
-    <p class="text-[15px] text-ink-2">Продолжите в браузере — или откройте Capybara в Telegram.</p>
+    <p class="text-[15px] text-ink-2">Начните в браузере — или откройте Capybara в Telegram.</p>
     <div class="mt-5 flex flex-col justify-center gap-3 sm:flex-row">
       <a
         href={site.browserUrl}
@@ -122,7 +122,7 @@ const fmt = (n: number) => `${n.toLocaleString('ru-RU')} ₽`;
         data-destination="browser"
       >
         <Icon name="globe" class="h-5 w-5" />
-        Продолжить в браузере
+        Попробовать бесплатно
         <span class="sr-only"> — Capybara VPN</span>
       </a>
       <a

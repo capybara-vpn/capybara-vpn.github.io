@@ -32,7 +32,7 @@ const breadcrumbLd = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
   itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Главная', item: site.siteUrl },
+    { '@type': 'ListItem', position: 1, name: 'Главная', item: `${site.siteUrl}/` },
     { '@type': 'ListItem', position: 2, name: 'Локации и серверы', item: `${site.siteUrl}/status/` },
   ],
 };
@@ -90,6 +90,7 @@ const gameLocations: Loc[] = [
   </div>
 
   <h2>Основные локации</h2>
+  <p>Ниже — основные направления (15 из 38 локаций); полный актуальный список открывается в сервисе.</p>
   <div class="not-prose card mt-5 overflow-hidden !rounded-3xl">
     <div class="mono hidden grid-cols-[1.3fr_auto] gap-4 border-b border-line px-6 py-3.5 text-[10.5px] font-semibold uppercase tracking-[0.14em] text-ink-3 sm:grid">
       <span>Локация</span>
@@ -130,7 +131,7 @@ const gameLocations: Loc[] = [
   <div class="not-prose card spot mt-8 flex flex-col gap-3 p-5 sm:flex-row sm:items-center sm:gap-4">
     <Icon name="bolt" class="h-6 w-6 shrink-0 text-brand" />
     <p class="min-w-0 flex-1 text-[14.5px] leading-relaxed text-ink-2">
-      <strong class="font-semibold text-ink">Авто-обход</strong> — клиент сам переключается на рабочую
+      <strong class="font-semibold text-ink">Автообход</strong> — клиент сам переключается на рабочую
       точку, если выбранная перестала отвечать: подписка перейдёт на следующую автоматически.
     </p>
   </div>

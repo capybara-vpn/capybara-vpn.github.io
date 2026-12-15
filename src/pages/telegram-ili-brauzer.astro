@@ -6,7 +6,7 @@ import { lastModifiedDate } from '../lib/dates';
 
 const title = 'Telegram или браузер: где управлять Capybara VPN в России';
 const description =
-  'Telegram в России заблокирован — без VPN мессенджер не откроется. Браузерная версия Capybara VPN — прямой вход в тот же сервис: подписка, тарифы и локации общие.';
+  'Telegram в России заблокирован — без VPN не открывается. Браузерная версия Capybara VPN — основной вход: та же подписка, тарифы и локации.';
 const ogImage = '/og/telegram-ili-brauzer.jpg';
 
 const canonicalPath = '/telegram-ili-brauzer/';
@@ -31,7 +31,7 @@ const breadcrumbLd = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
   itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Главная', item: site.siteUrl },
+    { '@type': 'ListItem', position: 1, name: 'Главная', item: `${site.siteUrl}/` },
     { '@type': 'ListItem', position: 2, name: 'Telegram или браузер', item: `${site.siteUrl}/telegram-ili-brauzer/` },
   ],
 };
@@ -55,7 +55,7 @@ const faqs = [
   },
   {
     q: 'Нужно ли устанавливать приложение?',
-    a: 'Нет. Ни бота, ни отдельной программы ставить не нужно: бот работает внутри Telegram, а браузерная версия — в обычном браузере.',
+    a: 'Приложение самого сервиса ставить не нужно: бот работает внутри Telegram, а браузерная версия — в обычном браузере. Но для самого VPN на устройстве понадобится VPN-клиент, который принимает ссылку-подписку.',
   },
 ];
 ---
@@ -80,7 +80,7 @@ const faqs = [
 >
   <h2>Два входа в один сервис</h2>
   <p>
-    На главной две кнопки: <strong>«Продолжить в браузере»</strong> и
+    На главной две кнопки: <strong>«Попробовать бесплатно»</strong> (браузер) и
     <strong>«Открыть в Telegram»</strong>. Это не разные продукты и не разные
     подписки: тариф, локации, устройства и оплата у них общие. Разница — в
     доступности: в России Telegram заблокирован, поэтому основной путь —

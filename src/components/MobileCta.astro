@@ -8,32 +8,19 @@ import Icon from './Icon.astro';
   class="fixed inset-x-0 bottom-0 z-50 px-3 pb-[calc(10px+env(safe-area-inset-bottom))] pt-2.5 md:hidden"
   aria-label="Быстрые действия"
 >
-  <div class="glass grid grid-cols-2 gap-2 rounded-3xl border border-line p-2 shadow-[var(--shadow-pop)]">
+  <div class="glass rounded-3xl border border-line p-2 shadow-[var(--shadow-pop)]">
     <a
       href={site.browserUrl}
       target="_blank"
       rel="noopener noreferrer sponsored nofollow"
-      class="btn btn-primary px-3 py-3 text-[14px]"
+      class="btn btn-primary w-full px-4 py-3 text-[15px]"
       data-cta
       data-placement="sticky"
       data-destination="browser"
     >
       <Icon name="globe" class="h-4.5 w-4.5" />
-      Подключить
+      Попробовать бесплатно
       <span class="sr-only"> в браузере — Capybara VPN</span>
-    </a>
-    <a
-      href={site.telegramUrl}
-      target="_blank"
-      rel="noopener noreferrer sponsored nofollow"
-      class="btn btn-ghost bg-surface/70 px-3 py-3 text-[14px]"
-      data-cta
-      data-placement="sticky"
-      data-destination="telegram"
-    >
-      <Icon name="telegram" class="h-4.5 w-4.5" />
-      В Telegram
-      <span class="sr-only"> — Capybara VPN</span>
     </a>
   </div>
 </nav>

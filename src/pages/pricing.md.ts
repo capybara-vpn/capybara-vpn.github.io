@@ -1,4 +1,5 @@
 import { site, plans, facts } from '../data/site';
+import { lastModifiedDate } from '../lib/dates';
 
 /**
  * /pricing.md — the same tariffs in a form an agent can parse without
@@ -9,6 +10,7 @@ import { site, plans, facts } from '../data/site';
  * heading per tier, then explicit price, limits and features.
  */
 const url = site.siteUrl;
+const updated = lastModifiedDate('/tarify/');
 
 const fmt = (n: number) => `${n.toLocaleString('ru-RU')} ₽`;
 
@@ -33,13 +35,13 @@ export async function GET() {
   const lines = [
     '# Pricing — Capybara VPN',
     '',
-    'VPN-сервис с подпиской. Подключение через Telegram-бот или браузерную версию,',
+    'VPN-сервис с подпиской. Подключение в браузере или через Telegram-бот,',
     'настройка полностью автоматическая: вы выбираете устройство, получаете готовый',
     'профиль, выбираете локацию и включаете соединение.',
     '',
     '## Free',
     '- Price: 0 ₽ (первый день)',
-    '- Limits: 10 ГБ трафика на тест, 1 устройство (same device rules as paid plans)',
+    '- Limits: 10 ГБ трафика на тест, 1 устройство одновременно (те же правила по устройствам, что и в платных тарифах)',
     '- Features: те же локации, серверы и протокол, что и в платных тарифах',
     '- Card required: no',
     '',
@@ -50,7 +52,7 @@ export async function GET() {
     '- Methods: банковские карты, СБП и другие подключённые провайдеры',
     '- Currency: RUB',
     '- Recurring: нет — подписка оплачивается на выбранный срок и продлевается вручную',
-    '- Refunds: по правилам сервиса — до фактического использования услуги (до первого трафика); запрос — в поддержку с номером платежа',
+    '- Refunds: по правилам сервиса — до фактического использования услуги (до 1 МБ трафика); запрос — в поддержку с номером платежа',
     '',
     '## Support',
     '- Channel: Telegram, живые люди, отвечают по конкретной ситуации',
@@ -62,10 +64,10 @@ export async function GET() {
     `- Как оплатить: ${url}/oplata/`,
     `- Бесплатный день: ${url}/probny-den/`,
     `- Официальная страница сервиса: ${url}/official/`,
-    `- Подключение в Telegram: ${site.telegramUrl}`,
     `- Подключение в браузере: ${site.browserUrl}`,
+    `- Подключение в Telegram: ${site.telegramUrl}`,
     '',
-    `Last updated: ${new Date().toISOString().slice(0, 10)}`,
+    `Last updated: ${updated}`,
     '',
   ];
 

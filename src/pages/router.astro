@@ -5,7 +5,7 @@ import { site } from '../data/site';
 import { b } from '../lib/url';
 import { lastModifiedDate } from '../lib/dates';
 
-const title = 'Capybara VPN на роутере: как подключить домашние устройства сразу';
+const title = 'Capybara VPN на роутере: одна настройка на всю сеть';
 const description =
   'Как подключить Capybara VPN на роутере: 4 шага, один раз для всей домашней сети. Телефоны, ноутбуки и телевизор без отдельной настройки.';
 const host = new URL(site.siteUrl).hostname;
@@ -31,17 +31,17 @@ const articleLd = {
   totalTime: 'PT10M',
   estimatedCost: { '@type': 'MonetaryAmount', currency: 'RUB', value: '249' },
   step: [
-    { '@type': 'HowToStep', name: 'Откройте сайт', text: `Откройте ${host} в браузере на компьютере.` },
-    { '@type': 'HowToStep', name: 'Выберите роутер', text: 'В списке устройств укажите роутер: 1 день бесплатно, карта не нужна.' },
-    { '@type': 'HowToStep', name: 'Возьмите настройку', text: 'Сервис выдаёт параметры подключения для вашего роутера.' },
-    { '@type': 'HowToStep', name: 'Внесите их в роутер', text: 'Вставьте параметры в настройки роутера и включите соединение.' },
+    { '@type': 'HowToStep', name: 'Шаг 1. Откройте сайт сервиса', text: `Откройте ${host} в браузере на компьютере.` },
+    { '@type': 'HowToStep', name: 'Шаг 2. Выберите роутер', text: 'В списке устройств укажите роутер: 1 день бесплатно, карта не нужна.' },
+    { '@type': 'HowToStep', name: 'Шаг 3. Заберите параметры подключения', text: 'Сервис выдаёт параметры подключения для вашего роутера.' },
+    { '@type': 'HowToStep', name: 'Шаг 4. Внесите их в роутер и включите', text: 'Вставьте параметры в настройки роутера и включите соединение.' },
   ],
 };
 const breadcrumbLd = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
   itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Главная', item: site.siteUrl },
+    { '@type': 'ListItem', position: 1, name: 'Главная', item: `${site.siteUrl}/` },
     { '@type': 'ListItem', position: 2, name: 'Роутер', item: `${site.siteUrl}/router/` },
   ],
 };
@@ -105,9 +105,9 @@ const faqs = [
 
   <h2>Шаг 1. Откройте сайт сервиса</h2>
   <p>
-    Зайдите на <a href={`${b}/`}>сайт Capybara VPN</a> с компьютера, который
-    подключён к той же сети, что и роутер. Это важно: сеть должна быть одна и
-    та же, иначе вы настроите не тот интернет.
+    Зайдите на <a href={`${b}/`}>сайт Capybara VPN</a> с любого устройства.
+    Параметры подключения понадобится внести в панель управления вашего
+    роутера, поэтому держите её под рукой.
   </p>
 
   <h2>Шаг 2. Выберите роутер</h2>
