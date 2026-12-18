@@ -306,10 +306,10 @@ const themeBoot = `(function(){try{var t=localStorage.getItem('capybara-theme');
     <meta name="twitter:image" content={ogImageUrl} />
     <meta name="twitter:image:alt" content={`${title} — превью страницы Capybara VPN`} />
 
-    <link rel="icon" type="image/png" sizes="32x32" href={withBase('favicon-32.png')} />
+    <link rel="icon" type="image/png" sizes="32x32" href={`${withBase('favicon-32.png')}?v=2`} />
     <!-- 192px is a multiple of 48px: the size Google recommends for the SERP favicon. -->
     <link rel="icon" type="image/png" sizes="192x192" href={withBase('icon-192.png')} />
-    <link rel="icon" href={withBase('favicon.ico')} sizes="any" />
+    <link rel="icon" href={`${withBase('favicon.ico')}?v=2`} sizes="any" />
     <link rel="apple-touch-icon" href={withBase('apple-touch-icon.png')} />
     <link rel="manifest" href={withBase('manifest.webmanifest')} />
 
