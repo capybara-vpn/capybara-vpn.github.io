@@ -100,7 +100,7 @@ jobs:
       # версионируются по хешу в имени; purge нужен ради нехэшированных
       # файлов из public/ (og-картинки, favicon, llms.txt, .md-зеркала) —
       # их имена между деплоями не меняются. Без секрета шаг пропускается
-      # молча и деплой не валит. Ресурс 1990676 = capybaravpn.top (+ www).
+      # молча и деплой не валит. Ресурс 2003142 = capybaravpn.xyz (+ www).
       - name: Purge Gcore CDN cache
         continue-on-error: true
         env:
@@ -110,11 +110,11 @@ jobs:
             echo "Gcore purge пропущен: секрет GCORE_API_KEY не задан"
             exit 0
           fi
-          curl -fsS -X POST "https://api.gcore.com/cdn/resources/1990676/purge" \
+          curl -fsS -X POST "https://api.gcore.com/cdn/resources/2003142/purge" \
             -H "Authorization: APIKey $GCORE_API_KEY" \
             -H "Content-Type: application/json" \
             -d '{"paths": []}'
-          echo "Gcore purge запрошен (ресурс 1990676, purge all)"
+          echo "Gcore purge запрошен (ресурс 2003142, purge all)"
       # Google Search Console: сообщаем, что карта сайта изменилась, —
       # Google переобходит страницы с новым lastmod. Кнопки «Запросить
       # индексацию» в веб-интерфейсе нет в виде API, а отправка карты —

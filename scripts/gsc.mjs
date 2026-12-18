@@ -9,7 +9,7 @@
  *   node scripts/gsc.mjs submit   — сказать Google «карта сайта изменилась»
  *
  * Переменные окружения:
- *   GSC_SITE                    домен (по умолчанию SITE_URL или https://capybaravpn.top)
+ *   GSC_SITE                    домен (по умолчанию SITE_URL или https://capybaravpn.xyz)
  *   GSC_SITEMAP                файл карты (по умолчанию sitemap-index.xml)
  *   GSC_SERVICE_ACCOUNT_KEY    JSON ключа сервис-аккаунта одной строкой
  *   GSC_KEY_FILE               путь к файлу ключа (альтернатива)
@@ -25,7 +25,7 @@
 import { createSign } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 
-const SITE = (process.env.GSC_SITE || process.env.SITE_URL || 'https://capybaravpn.top').replace(/\/+$/, '');
+const SITE = (process.env.GSC_SITE || process.env.SITE_URL || 'https://capybaravpn.xyz').replace(/\/+$/, '');
 const SITEMAP = process.env.GSC_SITEMAP || 'sitemap-index.xml';
 const SCOPE = 'https://www.googleapis.com/auth/webmasters';
 const TOKEN_URL = 'https://oauth2.googleapis.com/token';

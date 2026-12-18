@@ -6,10 +6,10 @@ import { facts, plans } from './src/data/site.ts';
 import { extractSearchEntry, htmlToMarkdown } from './src/lib/html-content.ts';
 
 // Deployment: single source is SITE_URL (origin + optional base path).
-// Production is the custom domain: SITE_URL=https://capybaravpn.top
+// Production is the custom domain: SITE_URL=https://capybaravpn.xyz
 // (+ ASTRO_BASE=/, workflow sets both automatically via actions/configure-pages).
 // Local default below matches the production root URL.
-const FULL = (process.env.SITE_URL ?? 'https://capybaravpn.top').replace(
+const FULL = (process.env.SITE_URL ?? 'https://capybaravpn.xyz').replace(
   /\/$/,
   ''
 );
@@ -105,7 +105,7 @@ function llmsFullPlugin() {
           `> Capybara VPN — VPN-сервис: ${facts.protocol}, ${facts.locations} локаций, ${facts.servers} серверов, каналы до ${facts.speed}.`,
           `> Тарифы: ${priceLine}. Первый день бесплатно (10 ГБ).`,
           '',
-          `Официальный сайт: [capybaravpn.top](${FULL}/)`,
+          `Официальный сайт: [capybaravpn.xyz](${FULL}/)`,
           `Краткая сводка: [llms.txt](${FULL}/llms.txt)`,
           `Тарифы: [30, 90 и 180 дней](${FULL}/tarify.md)`,
           `Подключение: [браузер](${FULL}/telegram-ili-brauzer.md), [iOS](${FULL}/ios.md), [Android](${FULL}/android.md), [Windows](${FULL}/windows.md), [macOS](${FULL}/macos.md), [Linux](${FULL}/linux.md), [TV](${FULL}/tv.md), [роутер](${FULL}/router.md)`,

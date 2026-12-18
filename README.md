@@ -89,5 +89,5 @@
 
 **Оплата:** картой и через СБП. Поддержка — в Telegram.
 
-Начать: https://capybaravpn.top/
+Начать: https://capybaravpn.xyz/
 
