@@ -16,7 +16,7 @@
  */
 import { execSync } from 'node:child_process';
 
-const ORIGIN = (process.env.SITE_URL || 'https://capybaravpn.top').replace(/\/+$/, '');
+const ORIGIN = (process.env.SITE_URL || 'https://capybaravpn.xyz').replace(/\/+$/, '');
 
 /** Файлы, которые меняют все страницы сразу. */
 const SITE_WIDE =

@@ -24,14 +24,14 @@ export const OPERATOR = {
 // Public site origin + base. Production is the custom domain root.
 // Change once before deploy.
 // Local dev: http://localhost:4321
-// Custom domain: https://capybaravpn.top (base '/')
+// Custom domain: https://capybaravpn.xyz (base '/')
 // Overridable at build time via SITE_URL env (see .github/workflows/deploy.yml).
 // biome-ignore lint: env access is intentional here
 const ENV_SITE_URL =
   (typeof import.meta !== 'undefined' &&
     (import.meta as unknown as { env?: Record<string, string | undefined> }).env?.SITE_URL) ||
   (typeof process !== 'undefined' ? process.env?.SITE_URL : undefined);
-export const SITE_URL = (ENV_SITE_URL || 'https://capybaravpn.top').replace(
+export const SITE_URL = (ENV_SITE_URL || 'https://capybaravpn.xyz').replace(
   /\/$/,
   ''
 );
