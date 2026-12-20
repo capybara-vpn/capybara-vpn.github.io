@@ -1,0 +1,17 @@
+# GitLab Pages deployment (mirror of the GitHub Pages site).
+# Full git history is required: astro.config.mjs derives sitemap <lastmod>
+# and visible "Обновлено" dates from per-file git history (see src/lib/dates.ts).
+pages:
+  stage: deploy
+  image: node:22-bookworm
+  variables:
+    GIT_DEPTH: "0"
+    SITE_URL: "https://capybaravpn.xyz"
+    ASTRO_BASE: "/"
+  script:
+    - npm ci
+    - npm run build
+  pages:
+    publish: dist
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
