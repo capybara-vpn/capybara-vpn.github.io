@@ -2,6 +2,11 @@
 /**
  * Honest SVG scheme of operator whitelist filtering and how a VPN tunnel
  * passes it. Decorative artwork is skipped in Markdown/search mirrors.
+ *
+ * Layout: two horizontal lanes. Top lane (y=150): phone -> operator filter
+ * -> blocked site. Bottom lane (y=240), routed below the filter box:
+ * phone -> VPN tunnel -> Capybara server -> site opens. Keep the lanes
+ * clear of each other: the tunnel band must never cross the filter box.
  */
 interface Props {
   class?: string;
@@ -13,7 +18,7 @@ const { class: cls = '' } = Astro.props;
   <div class="card overflow-hidden p-4 sm:p-6">
     <svg
       xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 760 300"
+      viewBox="0 0 760 340"
       class="h-auto w-full"
       role="img"
       aria-labelledby="wl-diagram-title wl-diagram-desc"
@@ -28,51 +33,51 @@ const { class: cls = '' } = Astro.props;
         </linearGradient>
       </defs>
 
-      <rect x="12" y="20" width="736" height="250" rx="24" fill="var(--surface-2)" opacity="0.55" />
+      <rect x="12" y="20" width="736" height="300" rx="24" fill="var(--surface-2)" opacity="0.55" />
 
       <!-- phone -->
-      <rect x="34" y="80" width="92" height="146" rx="18" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.5" />
-      <rect x="58" y="92" width="44" height="6" rx="3" fill="var(--surface-2)" />
-      <circle cx="80" cy="142" r="22" fill="var(--brand-soft)" />
-      <path d="M73 144v-4a7 7 0 0 1 14 0v4" fill="none" stroke="var(--brand)" stroke-width="2" stroke-linecap="round" />
-      <rect x="71" y="144" width="18" height="13" rx="3" fill="var(--brand)" />
-      <circle cx="80" cy="150" r="1.8" fill="var(--surface)" />
-      <text x="80" y="206" text-anchor="middle" fill="var(--ink)" font-family="Inter, sans-serif" font-size="12" font-weight="600">телефон</text>
+      <rect x="34" y="105" width="92" height="150" rx="18" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.5" />
+      <rect x="58" y="117" width="44" height="6" rx="3" fill="var(--surface-2)" />
+      <circle cx="80" cy="172" r="22" fill="var(--brand-soft)" />
+      <path d="M73 174v-4a7 7 0 0 1 14 0v4" fill="none" stroke="var(--brand)" stroke-width="2" stroke-linecap="round" />
+      <rect x="71" y="174" width="18" height="13" rx="3" fill="var(--brand)" />
+      <circle cx="80" cy="180" r="1.8" fill="var(--surface)" />
+      <text x="80" y="238" text-anchor="middle" fill="var(--ink)" font-family="Inter, sans-serif" font-size="12" font-weight="600">телефон</text>
 
-      <!-- whitelist filter -->
-      <path d="M148 152h108" stroke="var(--ink-3)" stroke-width="2" stroke-dasharray="5 7" />
-      <rect x="272" y="78" width="150" height="148" rx="18" fill="var(--surface)" stroke="var(--ink-3)" stroke-opacity="0.45" stroke-width="1.5" />
-      <text x="347" y="106" text-anchor="middle" fill="var(--ink)" font-family="Inter, sans-serif" font-size="14" font-weight="600">Фильтр оператора</text>
-      <text x="347" y="127" text-anchor="middle" fill="var(--ink-2)" font-family="Inter, sans-serif" font-size="11.5">белый список адресов</text>
-      <rect x="288" y="142" width="118" height="26" rx="13" fill="var(--brand-soft)" />
-      <text x="347" y="159" text-anchor="middle" fill="var(--brand)" font-family="Inter, sans-serif" font-size="11" font-weight="600">госуслуги · банки · поиск</text>
-      <rect x="288" y="176" width="118" height="26" rx="13" fill="var(--surface-2)" stroke="var(--line-strong)" />
-      <text x="347" y="193" text-anchor="middle" fill="var(--ink-2)" font-family="Inter, sans-serif" font-size="11">остальное — медленно / нет</text>
+      <!-- top lane: through the whitelist filter -->
+      <path d="M126 150h120" stroke="var(--ink-3)" stroke-width="2" stroke-dasharray="5 7" />
+      <rect x="246" y="84" width="188" height="132" rx="18" fill="var(--surface)" stroke="var(--ink-3)" stroke-opacity="0.45" stroke-width="1.5" />
+      <text x="340" y="112" text-anchor="middle" fill="var(--ink)" font-family="Inter, sans-serif" font-size="14" font-weight="600">Фильтр оператора</text>
+      <text x="340" y="133" text-anchor="middle" fill="var(--ink-2)" font-family="Inter, sans-serif" font-size="11.5">белый список адресов</text>
+      <rect x="262" y="146" width="156" height="28" rx="14" fill="var(--brand-soft)" />
+      <text x="340" y="164" text-anchor="middle" fill="var(--brand)" font-family="Inter, sans-serif" font-size="11" font-weight="600">госуслуги · банки · поиск</text>
+      <rect x="262" y="182" width="156" height="28" rx="14" fill="var(--surface-2)" stroke="var(--line-strong)" />
+      <text x="340" y="200" text-anchor="middle" fill="var(--ink-2)" font-family="Inter, sans-serif" font-size="11">остальное — нет доступа</text>
 
       <!-- blocked route -->
-      <path d="M426 130h84" stroke="var(--ink-3)" stroke-width="2" stroke-dasharray="5 7" />
-      <circle cx="536" cy="130" r="15" fill="var(--surface)" stroke="var(--ink-3)" stroke-width="1.5" />
-      <path d="m530 124 12 12M542 124l-12 12" stroke="var(--ink-2)" stroke-width="2" stroke-linecap="round" />
-      <text x="612" y="126" text-anchor="middle" fill="var(--ink-2)" font-family="Inter, sans-serif" font-size="12">обычный сайт</text>
-      <text x="612" y="144" text-anchor="middle" fill="var(--ink-3)" font-family="Inter, sans-serif" font-size="11">без VPN недоступен</text>
+      <path d="M434 150h75" stroke="var(--ink-3)" stroke-width="2" stroke-dasharray="5 7" />
+      <circle cx="524" cy="150" r="15" fill="var(--surface)" stroke="var(--ink-3)" stroke-width="1.5" />
+      <path d="m518 144 12 12M530 144l-12 12" stroke="var(--ink-2)" stroke-width="2" stroke-linecap="round" />
+      <text x="612" y="146" text-anchor="middle" fill="var(--ink-2)" font-family="Inter, sans-serif" font-size="12">обычный сайт</text>
+      <text x="612" y="164" text-anchor="middle" fill="var(--ink-3)" font-family="Inter, sans-serif" font-size="11">без VPN недоступен</text>
 
-      <!-- vpn route -->
-      <path d="M148 214h282" stroke="url(#wl-tunnel)" stroke-width="24" stroke-linecap="round" opacity="0.9" />
-      <path d="M148 214h282" stroke="var(--brand)" stroke-width="2" stroke-dasharray="7 9" class="spark-flow" />
-      <rect x="182" y="194" width="104" height="40" rx="20" fill="var(--surface)" stroke="var(--brand)" stroke-opacity="0.45" />
-      <text x="234" y="219" text-anchor="middle" fill="var(--brand)" font-family="Inter, sans-serif" font-size="12" font-weight="600">VPN-туннель</text>
+      <!-- bottom lane: VPN tunnel routed below the filter box -->
+      <path d="M126 240h304" stroke="url(#wl-tunnel)" stroke-width="24" stroke-linecap="round" opacity="0.9" />
+      <path d="M126 240h304" stroke="var(--brand)" stroke-width="2" stroke-dasharray="7 9" class="spark-flow" />
+      <rect x="182" y="220" width="104" height="40" rx="20" fill="var(--surface)" stroke="var(--brand)" stroke-opacity="0.45" />
+      <text x="234" y="245" text-anchor="middle" fill="var(--brand)" font-family="Inter, sans-serif" font-size="12" font-weight="600">VPN-туннель</text>
 
       <!-- vpn server -->
-      <rect x="430" y="182" width="196" height="74" rx="16" fill="var(--surface)" stroke="var(--brand)" stroke-opacity="0.45" stroke-width="1.5" />
-      <rect x="446" y="201" width="26" height="11" rx="3" fill="var(--surface-2)" stroke="var(--brand)" stroke-opacity="0.6" />
-      <rect x="446" y="216" width="26" height="11" rx="3" fill="var(--surface-2)" stroke="var(--brand)" stroke-opacity="0.6" />
-      <circle cx="452" cy="206.5" r="1.7" fill="var(--brand)" />
-      <circle cx="452" cy="221.5" r="1.7" fill="var(--brand)" />
-      <text x="486" y="210" fill="var(--ink)" font-family="Inter, sans-serif" font-size="12.5" font-weight="600">сервер Capybara</text>
-      <text x="486" y="228" fill="var(--ink-2)" font-family="Inter, sans-serif" font-size="11">один адрес для сети</text>
-      <path d="M640 214h52" stroke="var(--brand)" stroke-width="2" stroke-dasharray="5 7" />
-      <path d="m680 207 10 7-10 7" fill="none" stroke="var(--brand)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-      <text x="690" y="250" text-anchor="middle" fill="var(--brand)" font-family="Inter, sans-serif" font-size="11.5" font-weight="600">сайт открывается</text>
+      <rect x="430" y="202" width="196" height="74" rx="16" fill="var(--surface)" stroke="var(--brand)" stroke-opacity="0.45" stroke-width="1.5" />
+      <rect x="446" y="228" width="26" height="11" rx="3" fill="var(--surface-2)" stroke="var(--brand)" stroke-opacity="0.6" />
+      <rect x="446" y="243" width="26" height="11" rx="3" fill="var(--surface-2)" stroke="var(--brand)" stroke-opacity="0.6" />
+      <circle cx="452" cy="233.5" r="1.7" fill="var(--brand)" />
+      <circle cx="452" cy="248.5" r="1.7" fill="var(--brand)" />
+      <text x="486" y="236" fill="var(--ink)" font-family="Inter, sans-serif" font-size="12.5" font-weight="600">сервер Capybara</text>
+      <text x="486" y="254" fill="var(--ink-2)" font-family="Inter, sans-serif" font-size="11">один адрес для сети</text>
+      <path d="M640 240h52" stroke="var(--brand)" stroke-width="2" stroke-dasharray="5 7" />
+      <path d="m680 233 10 7-10 7" fill="none" stroke="var(--brand)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      <text x="690" y="282" text-anchor="middle" fill="var(--brand)" font-family="Inter, sans-serif" font-size="11.5" font-weight="600">сайт открывается</text>
     </svg>
   </div>
   <figcaption class="mt-3 text-center text-[12px] leading-relaxed text-ink-3">
