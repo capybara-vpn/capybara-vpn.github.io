@@ -81,16 +81,16 @@ const faqs = [
 >
   <DeviceSelector />
 
-  <div class="not-prose mt-8 grid gap-3 sm:grid-cols-2">
+  <div class="not-prose mt-8 grid gap-4 sm:grid-cols-2">
     {
       plans.map((p) => (
         <article
           class:list={['card relative flex flex-col p-5', p.featured ? 'border-conic shadow-[var(--shadow-pop)]' : 'spot']}
           data-plan-card={p.id}
-          aria-label={`Тариф ${p.days} дней за ${p.price} ₽`}
+          aria-label={`Тариф ${p.days} дней за ${p.price.toLocaleString('ru-RU')} ₽`}
         >
           {p.featured && (
-            <p class="absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-amber px-3 py-1 text-[10px] font-bold uppercase tracking-[0.08em] text-[#3a2a05]">
+            <p class="absolute -top-2.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-amber px-3 py-1 text-[10px] font-bold uppercase tracking-[0.08em] text-[#3a2a05]">
               Максимальная экономия
             </p>
           )}
@@ -107,7 +107,7 @@ const faqs = [
             data-placement="pricing"
             data-destination="browser"
             data-tariff={p.id}
-            aria-label={`Подключить тариф ${p.days} дней за ${p.price} ₽ в браузере`}
+            aria-label={`Подключить тариф ${p.days} дней за ${p.price.toLocaleString('ru-RU')} ₽ в браузере`}
           >
             Подключить
             <Icon name="arrow" class="btn-arrow h-4 w-4" />
@@ -118,13 +118,15 @@ const faqs = [
   </div>
 
   <h2>Сравнение в одну таблицу</h2>
+  <div class="table-scroll" role="region" aria-label="Сравнение тарифов: срок, цена за 1 устройство, скидка и цена за 30 дней" tabindex="0">
   <table>
+    <caption class="sr-only">Цены за 1 устройство: срок, цена, скидка и цена в пересчёте на 30 дней.</caption>
     <thead>
       <tr>
-        <th>Срок</th>
-        <th>Цена</th>
-        <th>Скидка</th>
-        <th>За 30 дней</th>
+        <th scope="col">Срок</th>
+        <th scope="col">Цена</th>
+        <th scope="col">Скидка</th>
+        <th scope="col">За 30 дней</th>
       </tr>
     </thead>
     <tbody>
@@ -134,8 +136,9 @@ const faqs = [
       <tr><td><strong>360 дней</strong></td><td>2092 ₽</td><td>30%</td><td>около 174 ₽</td></tr>
     </tbody>
   </table>
+  </div>
   <p>
-    Экономия: 75 ₽ на 90 днях, 299 ₽ на 180 днях и 896 ₽ на 360 днях. Считать
+    Для цены за 1 устройство (селектор выше пересчитывает только карточки) экономия: 75 ₽ на 90 днях, 299 ₽ на 180 днях и 896 ₽ на 360 днях. Считать
     нужно не по цене за период, а по цене за месяц: чем длиннее подписка, тем
     дешевле месяц.
   </p>

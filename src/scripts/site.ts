@@ -198,6 +198,7 @@ function trackYm(name: string, params: Record<string, string> = {}) {
       return;
     }
     let data: SearchEntry[];
+    setStatus('Загрузка поиска…');
     try {
       data = await loadIndex();
     } catch {
@@ -205,6 +206,7 @@ function trackYm(name: string, params: Record<string, string> = {}) {
       input.setAttribute('aria-expanded', 'true');
       const li = document.createElement('li');
       li.className = 'px-3 py-2 text-[13.5px] text-ink-3';
+      li.setAttribute('role', 'presentation');
       li.textContent = 'Не удалось загрузить поиск. Попробуйте обновить страницу.';
       results.appendChild(li);
       setStatus('Ошибка загрузки поиска');
@@ -236,6 +238,7 @@ function trackYm(name: string, params: Record<string, string> = {}) {
     if (!scored.length) {
       const li = document.createElement('li');
       li.className = 'px-3 py-2 text-[13.5px] text-ink-3';
+      li.setAttribute('role', 'presentation');
       li.textContent = 'Ничего не нашлось. Попробуйте другие слова — например, название устройства или «белые списки».';
       results.appendChild(li);
       setStatus('Ничего не найдено');
@@ -271,6 +274,7 @@ function trackYm(name: string, params: Record<string, string> = {}) {
     document.documentElement.classList.toggle('search-open', v);
     openBtn?.setAttribute('aria-expanded', String(v));
     if (v) {
+      void loadIndex().catch(() => {});
       if (!trackedOpen) {
         trackedOpen = true;
         track('search_open', {});
@@ -395,6 +399,9 @@ if (reduced || !('IntersectionObserver' in window)) {
           const t0 = performance.now();
           const dur = 900;
           const step = (t: number) => {
+            // DeviceSelector may have retargeted the price mid-count-up:
+            // never overwrite a newer value with this stale tween.
+            if (Number(el.dataset.count || '0') !== target) return;
             const k = Math.min(1, (t - t0) / dur);
             const eased = 1 - Math.pow(1 - k, 3);
             el.textContent = `${Math.round(target * eased).toLocaleString('ru-RU')}`;
@@ -482,14 +489,6 @@ const onScrollDepth = () => {
   }
   const bar = document.getElementById('read-progress');
   if (bar && max > 0) bar.style.transform = `scaleX(${Math.min(1, window.scrollY / max)})`;
-  const steps = document.getElementById('steps-line');
-  const stepsSection = document.getElementById('how');
-  if (steps && stepsSection) {
-    const r = stepsSection.getBoundingClientRect();
-    const total = r.height - window.innerHeight * 0.4;
-    const done = Math.min(1, Math.max(0, -r.top / (total > 0 ? total : 1)));
-    steps.style.setProperty('--p', done.toFixed(4));
-  }
 };
 let depthRaf = 0;
 window.addEventListener(
@@ -665,6 +664,13 @@ if (glow && !reduced && window.matchMedia('(pointer: fine)').matches) {
   const syncFooterCols = () => {
     cols.forEach((d) => {
       d.open = mq.matches || d.dataset.footerDefault === 'open';
+      const summary = d.querySelector('summary');
+      if (summary) {
+        // On desktop the summaries are inert (clicks cancelled, columns
+        // forced open), so they must not stay keyboard-focusable.
+        if (mq.matches) summary.setAttribute('tabindex', '-1');
+        else summary.removeAttribute('tabindex');
+      }
     });
   };
   cols.forEach((d) => {

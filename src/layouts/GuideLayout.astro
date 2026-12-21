@@ -105,7 +105,7 @@ const guideCta = CTA_BY_PATH[guidePath] ?? (platformCtas[guidePath]
         <nav class="reveal text-[13px]" aria-label="Хлебные крошки">
           <ol class="flex flex-wrap items-center gap-2">
             <li class="flex items-center gap-2">
-              <a href={`${b}/`} class="rounded-md py-1 text-ink-3 transition-colors hover:text-brand">Главная</a>
+              <a href={`${b}/`} class="inline-flex min-h-[44px] items-center rounded-md py-1 text-ink-3 transition-colors hover:text-brand">Главная</a>
               <span class="text-ink-3" aria-hidden="true">/</span>
             </li>
             <li><span class="text-ink-2" aria-current="page">{crumbName}</span></li>
@@ -128,6 +128,7 @@ const guideCta = CTA_BY_PATH[guidePath] ?? (platformCtas[guidePath]
             <Icon name="share" class="h-4 w-4" />
             <span id="share-label">Поделиться</span>
           </button>
+          <span id="share-status" class="sr-only" role="status" aria-live="polite"></span>
         </div>
 
         {
@@ -150,7 +151,7 @@ const guideCta = CTA_BY_PATH[guidePath] ?? (platformCtas[guidePath]
           </div>
 
           <div class="min-w-0 max-w-3xl lg:order-1">
-        <div class="guide-body reveal mt-9 lg:mt-0">
+        <div class="guide-body mt-9 lg:mt-0">
           <slot />
         </div>
 
@@ -190,11 +191,16 @@ const guideCta = CTA_BY_PATH[guidePath] ?? (platformCtas[guidePath]
             if (shareBtn) {
               shareBtn.addEventListener('click', function () {
                 var data = { title: document.title, url: location.href };
+                var shareStatus = document.getElementById('share-status');
                 function copied() {
                   if (!shareLabel) return;
                   var prev = shareLabel.textContent;
-                  shareLabel.textContent = 'Ссылка скопирована';
-                  setTimeout(function () { shareLabel.textContent = prev; }, 1800);
+                  shareLabel.textContent = 'Скопировано';
+                  if (shareStatus) shareStatus.textContent = 'Ссылка скопирована';
+                  setTimeout(function () {
+                    shareLabel.textContent = prev;
+                    if (shareStatus) shareStatus.textContent = '';
+                  }, 1800);
                 }
                 if (navigator.share) {
                   navigator.share(data).catch(function () {});

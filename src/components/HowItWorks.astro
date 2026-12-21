@@ -66,7 +66,6 @@ const steps = [
     </div>
 
     <div class="relative">
-      <div id="steps-line" class="absolute bottom-6 left-[27px] top-6 w-px bg-line-strong" aria-hidden="true"></div>
       <ol class="relative grid gap-4">
         {
           steps.map((s) => (
@@ -85,17 +84,3 @@ const steps = [
     </div>
   </div>
 </section>
-
-<style>
-  /* Progress paint: the client script sets --p (0..1) while the section is
-     in view; the gradient fill scales down the spine. */
-  #steps-line::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, var(--brand), color-mix(in oklab, var(--brand) 55%, var(--amber)));
-    transform: scaleY(var(--p, 0));
-    transform-origin: top;
-    transition: transform 0.18s linear;
-  }
-</style>

@@ -48,6 +48,7 @@
     const BASE_PER30_LABEL: Record<string, string> = Object.fromEntries(plans.map((p) => [p.id, p.per30Label]));
     const fmt = (v: number) => `${v.toLocaleString('ru-RU')} ₽`;
     const slotWord = (n: number) => (n === 1 ? 'слот' : n >= 2 && n <= 4 ? 'слота' : 'слотов');
+    const deviceWord = (n: number) => (n === 1 ? 'устройство' : n >= 2 && n <= 4 ? 'устройства' : 'устройств');
     const consentGranted = () => {
       try {
         const raw = localStorage.getItem('capybara-consent-v1');
@@ -116,7 +117,7 @@
       rec.innerHTML =
         n === 1
           ? '<strong class="text-ink">1 устройство:</strong> базовая цена любого тарифа уже включает ваше устройство — выбирайте срок по выгодности.'
-          : `<strong class="text-ink">${n} устройств:</strong> базовый тариф + ${n - 1} ${slotWord(n - 1)} — итого за срок смотрите в карточках ниже, всего до 10 устройств на тариф.`;
+          : `<strong class="text-ink">${n} ${deviceWord(n)}:</strong> базовый тариф + ${n - 1} ${slotWord(n - 1)} — итого за срок смотрите в карточках ниже, всего до 10 устройств на тариф.`;
       for (const id of Object.keys(SLOT_PRICE)) {
         const total = BASE_PRICE[id] + (n - 1) * SLOT_PRICE[id];
         const months = PLAN_DAYS[id] / 30;
@@ -126,7 +127,10 @@
         const animated = priceEl ? animatePrice(priceEl, total) : false;
         const per30El = document.querySelector<HTMLElement>(`[data-per30-for="${id}"]`);
         if (per30El) {
-          per30El.textContent = n === 1 ? BASE_PER30_LABEL[id] : `${fmt(per30)} / 30 дней`;
+          per30El.textContent =
+            n === 1
+              ? BASE_PER30_LABEL[id]
+              : `${Number.isInteger(total / months) ? fmt(per30) : `около ${fmt(per30)}`} / 30 дней`;
           if (animated) {
             per30El.parentElement?.animate([{ opacity: 0.35 }, { opacity: 1 }], {
               duration: 220,
@@ -138,7 +142,7 @@
         if (savingsEl) savingsEl.textContent = ` · экономия ${fmt(Math.round(refTotal - total))}`;
         const card = document.querySelector<HTMLElement>(`[data-plan-card="${id}"]`);
         if (card) {
-          card.setAttribute('aria-label', `Тариф ${PLAN_DAYS[id]} дней за ${total} ₽`);
+          card.setAttribute('aria-label', `Тариф ${PLAN_DAYS[id]} дней за ${total.toLocaleString('ru-RU')} ₽`);
           const cta = card.querySelector<HTMLAnchorElement>('a[data-cta]');
           if (cta) {
             cta.setAttribute(
