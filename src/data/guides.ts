@@ -146,7 +146,7 @@ export const guides: Guide[] = [
   {
     href: '/tarify/',
     title: 'Тарифы подробно',
-    note: '30, 90 и 180 дней',
+    note: '30, 90, 180 и 360 дней',
     group: 'сервис',
     related: ['/oplata/', '/neskolko-ustroystv/', '/kak-vybrat-vpn/', '/ne-rabotaet/'],
   },

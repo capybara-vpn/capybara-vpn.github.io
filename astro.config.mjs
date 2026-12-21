@@ -107,7 +107,7 @@ function llmsFullPlugin() {
           '',
           `Официальный сайт: [capybaravpn.xyz](${FULL}/)`,
           `Краткая сводка: [llms.txt](${FULL}/llms.txt)`,
-          `Тарифы: [30, 90 и 180 дней](${FULL}/tarify.md)`,
+          `Тарифы: [30, 90, 180 и 360 дней](${FULL}/tarify.md)`,
           `Подключение: [браузер](${FULL}/telegram-ili-brauzer.md), [iOS](${FULL}/ios.md), [Android](${FULL}/android.md), [Windows](${FULL}/windows.md), [macOS](${FULL}/macos.md), [Linux](${FULL}/linux.md), [TV](${FULL}/tv.md), [роутер](${FULL}/router.md)`,
           '',
         ];

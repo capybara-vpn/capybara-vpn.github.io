@@ -24,7 +24,7 @@ interface Props {
   ogImage?: string;
   /** Emit the Service block (home, /tarify/, /official/). */
   serviceLd?: boolean;
-  /** Emit the three Product/Offer blocks (pages that show the plans). */
+  /** Emit the Product/Offer blocks, one per plan (pages that show the plans). */
   productLd?: boolean;
 }
 
@@ -155,7 +155,7 @@ const jsonLdAll = [
     })),
   },
   // One Product per tariff: a single price each is what price-rich results
-  // need, and it keeps the markup honest about the three separate plans.
+  // need, and it keeps the markup honest about the separate plans.
   // No SoftwareApplication: the service has no app of its own (clients are
   // third-party), and markup must not claim one.
   ...(productLd

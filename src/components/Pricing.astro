@@ -16,13 +16,13 @@ const fmt = (n: number) => `${n.toLocaleString('ru-RU')} ₽`;
       Выберите свой ритм
     </h2>
     <p class="lead mt-4 text-[16px]">
-      Три честных тарифа. Везде — безлимитный трафик.
+      Четыре честных тарифа. Везде — безлимитный трафик.
       Чем дольше срок, тем ниже цена за месяц.
     </p>
   </div>
 
   <DeviceSelector />
-  <div class="relative mt-10 grid gap-4 lg:grid-cols-3 lg:items-stretch">
+  <div class="relative mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:items-stretch">
     {
       plans.map((p, i) => (
         <article

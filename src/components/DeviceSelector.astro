@@ -4,8 +4,8 @@
  * Updates every [data-price-for] / [data-per30-for] / [data-savings-for]
  * price on the page. Slot prices are confirmed by the owner (2026-12-15) and
  * live in src/data/site.ts next to plans:
- * totals at 10 devices: 1140 / 3075 / 5470 ₽ →
- * (1140-249)/9 = 99, (3075-672)/9 = 267, (5470-1195)/9 = 475.
+ * totals at 10 devices: 1140 / 3075 / 5470 / 9580 ₽ →
+ * (1140-249)/9 = 99, (3075-672)/9 = 267, (5470-1195)/9 = 475, (9580-2092)/9 = 832.
  */
 ---
 
@@ -45,6 +45,7 @@
     );
     const PLAN_DAYS: Record<string, number> = Object.fromEntries(plans.map((p) => [p.id, p.days]));
     const BASE_PRICE: Record<string, number> = Object.fromEntries(plans.map((p) => [p.id, p.price]));
+    const BASE_PER30_LABEL: Record<string, string> = Object.fromEntries(plans.map((p) => [p.id, p.per30Label]));
     const fmt = (v: number) => `${v.toLocaleString('ru-RU')} ₽`;
     const slotWord = (n: number) => (n === 1 ? 'слот' : n >= 2 && n <= 4 ? 'слота' : 'слотов');
     const consentGranted = () => {
@@ -95,7 +96,7 @@
           priceEl.dataset.count = String(total);
         }
         const per30El = document.querySelector<HTMLElement>(`[data-per30-for="${id}"]`);
-        if (per30El) per30El.textContent = id === '180d' && n === 1 ? 'около 199 ₽ / 30 дней' : `${fmt(per30)} / 30 дней`;
+        if (per30El) per30El.textContent = n === 1 ? BASE_PER30_LABEL[id] : `${fmt(per30)} / 30 дней`;
         const savingsEl = document.querySelector<HTMLElement>(`[data-savings-for="${id}"]`);
         if (savingsEl) savingsEl.textContent = ` · экономия ${fmt(Math.round(refTotal - total))}`;
         const card = document.querySelector<HTMLElement>(`[data-plan-card="${id}"]`);
