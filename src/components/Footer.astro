@@ -29,7 +29,7 @@ const groupKeys = Object.keys(GROUPS) as Group[];
     -->
     <div class="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
       <div class="max-w-sm sm:col-span-2 lg:col-span-2">
-        <a href="#top" class="flex items-center gap-2.5" aria-label="Capybara VPN — наверх">
+        <a href="#top" class="flex min-h-[44px] items-center gap-2.5" aria-label="Capybara VPN — наверх">
           <Logo class="h-8 w-8 rounded-full object-cover ring-1 ring-line-strong" />
           <span class="text-[15px] font-semibold tracking-tight text-ink">Capybara VPN</span>
         </a>
@@ -72,12 +72,12 @@ const groupKeys = Object.keys(GROUPS) as Group[];
         class="flex flex-wrap gap-x-6 gap-y-2 self-start text-[14px] sm:col-span-2 lg:col-span-2"
         aria-label="Разделы сайта"
       >
-        <a href={withBase('/#benefits')} class="py-2 text-ink-2 transition-colors hover:text-ink">Возможности</a>
-        <a href={withBase('/#how')} class="py-2 text-ink-2 transition-colors hover:text-ink">Как это работает</a>
-        <a href={withBase('/#platforms')} class="py-2 text-ink-2 transition-colors hover:text-ink">Устройства</a>
-        <a href={withBase('/#pricing')} class="py-2 text-ink-2 transition-colors hover:text-ink">Тарифы</a>
-        <a href={withBase('/#faq')} class="py-2 text-ink-2 transition-colors hover:text-ink">FAQ</a>
-        <a href={withBase('/status/')} class="py-2 text-ink-2 transition-colors hover:text-ink">Локации и серверы</a>
+        <a href={withBase('/#benefits')} class="inline-flex min-h-[44px] items-center py-2 text-ink-2 transition-colors hover:text-ink">Возможности</a>
+        <a href={withBase('/#how')} class="inline-flex min-h-[44px] items-center py-2 text-ink-2 transition-colors hover:text-ink">Как это работает</a>
+        <a href={withBase('/#platforms')} class="inline-flex min-h-[44px] items-center py-2 text-ink-2 transition-colors hover:text-ink">Устройства</a>
+        <a href={withBase('/#pricing')} class="inline-flex min-h-[44px] items-center py-2 text-ink-2 transition-colors hover:text-ink">Тарифы</a>
+        <a href={withBase('/#faq')} class="inline-flex min-h-[44px] items-center py-2 text-ink-2 transition-colors hover:text-ink">FAQ</a>
+        <a href={withBase('/status/')} class="inline-flex min-h-[44px] items-center py-2 text-ink-2 transition-colors hover:text-ink">Локации и серверы</a>
       </nav>
 
       {
@@ -152,5 +152,5 @@ const groupKeys = Object.keys(GROUPS) as Group[];
     </div>
   </div>
   <!-- spacer so mobile sticky bar never covers footer content -->
-  <div class="h-[calc(76px+env(safe-area-inset-bottom))] md:hidden" aria-hidden="true"></div>
+  <div class="footer-spacer h-[calc(76px+env(safe-area-inset-bottom))] md:hidden" aria-hidden="true"></div>
 </footer>

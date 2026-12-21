@@ -58,7 +58,7 @@ html[data-theme="light"] {
   --surface-2: oklch(96.4% 0.008 100);     /* inset chips */
   --ink: oklch(24.5% 0.02 175);            /* deep green-black */
   --ink-2: oklch(45% 0.018 170);           /* secondary text */
-  --ink-3: oklch(54% 0.016 170);           /* tertiary text */
+  --ink-3: oklch(52.5% 0.016 170);         /* tertiary text (AA on --bg-2) */
   --brand: oklch(49% 0.097 170);           /* deep water green */
   --brand-strong: oklch(42% 0.095 172);
   --brand-ink: oklch(98% 0.012 130);       /* text on brand */
@@ -115,7 +115,7 @@ html[data-theme="light"] {
   html {
     scroll-behavior: smooth;
     /* Fixed floating header (~64px + gap). */
-    scroll-padding-top: 92px;
+    scroll-padding-top: calc(92px + env(safe-area-inset-top));
     overflow-x: clip;
     interpolate-size: allow-keywords; /* progressive: smooth height:auto in time */
   }
@@ -362,7 +362,7 @@ html[data-theme="light"] {
   box-shadow: var(--shadow-pop);
 }
 
-.btn:focus-visible, a:focus-visible, summary:focus-visible, button:focus-visible, div[tabindex]:focus-visible {
+.btn:focus-visible, a:focus-visible, summary:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, div[tabindex]:focus-visible {
   outline: 2px solid var(--brand-ring);
   outline-offset: 3px;
   border-radius: 6px;
@@ -618,7 +618,8 @@ details.faq[open]:not(.is-closing) .faq-body {
 /* The open sheet owns the screen: the sticky dock and the consent card
    float at higher z-indexes and would punch through it. */
 html.menu-open #mobile-cta,
-html.menu-open #consent {
+html.menu-open #consent,
+html.menu-open #to-top {
   visibility: hidden;
 }
 
@@ -669,6 +670,7 @@ html.menu-open, html.menu-open body {
    hidden below lg so the mobile menu sheet has the only copies; at lg+ the
    inline search hides nav/trial, and below lg it takes the whole pill. */
 html.search-open #search-open { display: none !important; }
+html.search-open #consent { visibility: hidden; }
 @media (min-width: 1024px) {
   html.search-open #header-nav,
   html.search-open #header-trial { display: none !important; }
@@ -728,6 +730,9 @@ details.footer-col[open] .footer-body {
   details.footer-col .footer-body {
     grid-template-rows: 1fr;
   }
+}
+@media (max-width: 767px) {
+  details.footer-col summary { min-height: 44px; }
 }
 
 /* ---------- footer watermark ----------
@@ -811,7 +816,7 @@ details.footer-col[open] .footer-body {
 .toc-link {
   display: inline-flex;
   align-items: center;
-  min-height: 28px;
+  min-height: 36px;
   color: var(--ink-2);
   transition: color 0.2s ease;
 }
@@ -1019,7 +1024,7 @@ details.footer-col[open] .footer-body {
 .guide-body a.btn { text-decoration: none; font-weight: 590; }
 .guide-body a.btn-primary { color: var(--brand-ink); }
 .guide-body a.btn-ghost { color: var(--ink); }
-.guide-body ul, .guide-body ol {
+.guide-body ul:not(.not-prose), .guide-body ol:not(.not-prose) {
   padding-left: 1.3em;
   display: grid;
   gap: 0.45em;
@@ -1027,13 +1032,13 @@ details.footer-col[open] .footer-body {
 .guide-body ul {
   list-style: disc;
 }
-.guide-body ul li::marker {
+.guide-body ul:not(.not-prose) li::marker {
   color: var(--brand);
 }
-.guide-body ol {
+.guide-body ol:not(.not-prose) {
   list-style: decimal;
 }
-.guide-body ol li::marker {
+.guide-body ol:not(.not-prose) li::marker {
   color: var(--brand);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
@@ -1139,6 +1144,11 @@ details.footer-col[open] .footer-body {
    pending, so the mobile sticky CTA steps aside. */
 html.has-consent #mobile-cta {
   display: none;
+}
+/* Consent card overlays the footer bottom on phones: grow the spacer so
+   legal links and the last accordion rows stay reachable above it. */
+html.has-consent .footer-spacer {
+  height: calc(236px + env(safe-area-inset-bottom));
 }
 
 /* forced-colors: gradient text would vanish — fall back to CanvasText */

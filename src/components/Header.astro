@@ -12,7 +12,7 @@ import { withBase } from '../lib/url';
   announcement strip folded into the hero's pill — the offer line is the
   first thing the eye meets anyway.
 -->
-<header id="site-header" class="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-4">
+<header id="site-header" class="fixed inset-x-0 top-0 z-50 px-3 pt-[calc(0.75rem+env(safe-area-inset-top))] sm:px-4">
   <div
     class="header-pill glass relative mx-auto flex h-16 max-w-6xl items-center gap-2 rounded-2xl px-2.5 sm:px-3.5"
   >
@@ -57,7 +57,7 @@ import { withBase } from '../lib/url';
         nav.map((n) => (
           <a
             href={withBase(n.href)}
-            class="whitespace-nowrap rounded-full px-2 py-2 text-[12.5px] font-medium text-ink-2 transition-colors hover:bg-brand-soft hover:text-ink xl:px-3.5 xl:text-[13.5px]"
+            class="inline-flex min-h-[44px] items-center whitespace-nowrap rounded-full px-2 py-2 text-[12.5px] font-medium text-ink-2 transition-colors hover:bg-brand-soft hover:text-ink xl:px-3.5 xl:text-[13.5px]"
           >
             {n.label}
           </a>
@@ -90,7 +90,7 @@ import { withBase } from '../lib/url';
       <a
         id="header-trial"
         href={withBase('/probny-den/')}
-        class="btn btn-ghost hidden whitespace-nowrap px-4 py-2 text-[13.5px] xl:inline-flex"
+        class="btn btn-ghost hidden min-h-[44px] items-center whitespace-nowrap px-4 py-2 text-[13.5px] xl:inline-flex"
       >
         10 ГБ бесплатно
       </a>
@@ -99,7 +99,7 @@ import { withBase } from '../lib/url';
         href={site.browserUrl}
         target="_blank"
         rel="noopener noreferrer sponsored nofollow"
-        class="btn btn-primary px-3 py-2 text-[13px] min-[640px]:px-3.5 min-[640px]:text-[13.5px] xl:px-5"
+        class="btn btn-primary inline-flex min-h-[44px] items-center justify-center px-3 py-2 text-[13px] min-[640px]:px-3.5 min-[640px]:text-[13.5px] xl:px-5"
         data-cta
         data-placement="header"
         data-destination="browser"
@@ -136,7 +136,7 @@ import { withBase } from '../lib/url';
   aria-label="Меню"
 >
   <div class="menu-veil absolute inset-0"></div>
-  <div class="relative flex h-full flex-col overflow-y-auto overscroll-contain px-6 pb-8 pt-24">
+  <div class="relative flex h-full flex-col overflow-y-auto overscroll-contain px-6 pb-8 pt-[calc(6rem+env(safe-area-inset-top))]">
     <nav class="flex flex-col" aria-label="Навигация по разделам">
       {
         nav.map((n, i) => (

@@ -250,7 +250,7 @@ const themeBoot = `(function(){try{var t=localStorage.getItem('capybara-theme');
                 }
               }
             },
-            { threshold: 0.12, rootMargin: '0px 0px -8% 0px' }
+            { threshold: 0, rootMargin: '0px 0px -8% 0px' }
           );
           for (var j = 0; j < els.length; j++) io.observe(els[j]);
         }
@@ -320,7 +320,7 @@ const themeBoot = `(function(){try{var t=localStorage.getItem('capybara-theme');
 
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\u003c')} />
     <slot name="head" />
-    <noscript><style>.reveal{opacity:1!important;transform:none!important}#consent-manage{display:none!important}</style></noscript>
+    <noscript><style>.reveal{opacity:1!important;transform:none!important}#consent-manage{display:none!important}#menu-btn,#search-open,#search-open-mobile,.theme-toggle-btn,#share-btn{display:none!important}</style></noscript>
   </head>
   <body class="noise min-h-screen min-h-dvh antialiased">
     <a href="#main" class="skip-link">Перейти к содержимому</a>

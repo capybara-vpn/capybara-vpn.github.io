@@ -34,7 +34,7 @@ const fmt = (n: number) => `${n.toLocaleString('ru-RU')} ₽`;
           ]}
           style={`--reveal-delay:${i * 90}ms`}
           data-plan-card={p.id}
-          aria-label={`Тариф ${p.days} дней за ${p.price} ₽`}
+          aria-label={`Тариф ${p.days} дней за ${p.price.toLocaleString('ru-RU')} ₽`}
         >
           {p.featured && (
             <p class="absolute -top-3.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-amber px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.08em] text-[#3a2a05] shadow-sm">
@@ -96,7 +96,7 @@ const fmt = (n: number) => `${n.toLocaleString('ru-RU')} ₽`;
             data-placement="pricing"
             data-destination="browser"
             data-tariff={p.id}
-            aria-label={`Подключить тариф ${p.days} дней за ${p.price} ₽ в браузере`}
+            aria-label={`Подключить тариф ${p.days} дней за ${p.price.toLocaleString('ru-RU')} ₽ в браузере`}
           >
             Подключить
             <Icon name="arrow" class="btn-arrow h-4 w-4" />
