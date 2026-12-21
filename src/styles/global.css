@@ -37,6 +37,8 @@
   --amber-soft: oklch(30% 0.05 80);
   --line: oklch(90% 0.02 150 / 10%);
   --line-strong: oklch(90% 0.02 150 / 18%);
+  /* Boundary colour for interactive controls (chips, selects): >= 3:1. */
+  --line-control: oklch(62% 0.02 170);
   --glass-bg: oklch(20% 0.017 210 / 72%);
   --glass-line: oklch(90% 0.02 150 / 9%);
   --shadow-card: 0 1px 2px oklch(0% 0 0 / 24%), 0 18px 44px -16px oklch(0% 0 0 / 46%);
@@ -69,6 +71,7 @@ html[data-theme="light"] {
   --amber-soft: oklch(94% 0.045 85);
   --line: oklch(25% 0.02 175 / 11%);
   --line-strong: oklch(25% 0.02 175 / 20%);
+  --line-control: oklch(58% 0.02 170);     /* interactive control boundary */
   --glass-bg: oklch(100% 0 0 / 62%);
   --glass-line: oklch(25% 0.02 175 / 10%);
   --shadow-card: 0 1px 2px oklch(25% 0.02 175 / 5%), 0 16px 40px -16px oklch(25% 0.02 175 / 16%);
@@ -108,6 +111,7 @@ html[data-theme="light"] {
   --color-amber-soft: var(--amber-soft);
   --color-line: var(--line);
   --color-line-strong: var(--line-strong);
+  --color-line-control: var(--line-control);
 }
 
 /* ---------- base element styles ---------- */

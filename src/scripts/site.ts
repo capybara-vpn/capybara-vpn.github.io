@@ -37,9 +37,15 @@ let analyticsAllowed = false;
 {
   const menu = document.getElementById('mobile-menu');
   const btn = document.getElementById('menu-btn');
+  const inertTargets = ['header-logo', 'header-cta']
+    .map((id) => document.getElementById(id))
+    .filter((el): el is HTMLElement => !!el);
   const open = (v: boolean, returnFocus = false) => {
     menu?.classList.toggle('open', v);
     document.documentElement.classList.toggle('menu-open', v);
+    inertTargets.forEach((el) => {
+      el.inert = v;
+    });
     btn?.setAttribute('aria-expanded', String(v));
     btn?.setAttribute('aria-label', v ? 'Закрыть меню' : 'Открыть меню');
     if (v) {
@@ -59,9 +65,10 @@ let analyticsAllowed = false;
     }
     // Focus trap while the sheet is open: Tab cycles inside the menu.
     if (e.key === 'Tab' && menu?.classList.contains('open')) {
-      const items = [...menu.querySelectorAll<HTMLElement>('a[href], button')].filter(
-        (el) => el.offsetParent !== null
-      );
+      const items = [
+        ...menu.querySelectorAll<HTMLElement>('a[href], button'),
+        ...(btn ? [btn] : []),
+      ].filter((el) => el.offsetParent !== null);
       if (!items.length) return;
       const first = items[0];
       const last = items[items.length - 1];
@@ -354,6 +361,14 @@ function trackYm(name: string, params: Record<string, string> = {}) {
     if ((e.key === '/' && !typing) || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k')) {
       e.preventDefault();
       setOpen(true);
+    }
+  });
+  document.addEventListener('pointerdown', (e) => {
+    const isOpen = !!searchWrap && !searchWrap.classList.contains('hidden');
+    if (!isOpen) return;
+    const target = e.target as Node | null;
+    if (target && searchWrap && !searchWrap.contains(target) && !openBtn?.contains(target)) {
+      setOpen(false);
     }
   });
 }

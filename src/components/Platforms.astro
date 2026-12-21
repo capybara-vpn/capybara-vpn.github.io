@@ -1,7 +1,6 @@
 ---
 import Icon from './Icon.astro';
 import type { IconName } from '../lib/icon';
-import { guides } from '../data/guides';
 import { withBase } from '../lib/url';
 
 const platforms: { name: string; icon: IconName; note: string; href: string }[] = [
@@ -52,23 +51,5 @@ const platforms: { name: string; icon: IconName; note: string; href: string }[] 
       </p>
     </div>
 
-    <nav
-      class="reveal mx-auto mt-6 flex max-w-2xl flex-wrap items-center justify-center gap-x-2 gap-y-2 text-[13px]"
-      aria-label="Инструкции по настройке"
-    >
-      <span class="text-ink-3">Инструкции:</span>
-      {
-        guides
-          .filter((g) => g.short)
-          .map((g) => (
-            <a
-              href={withBase(g.href)}
-              class="chip min-h-[44px] px-3.5 py-1.5 transition-colors hover:border-brand/50 hover:text-ink"
-            >
-              {g.short}
-            </a>
-          ))
-      }
-    </nav>
   </div>
 </section>
