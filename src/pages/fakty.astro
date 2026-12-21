@@ -1,6 +1,6 @@
 ---
 import GuideLayout from '../layouts/GuideLayout.astro';
-import { site, facts } from '../data/site';
+import { site, facts, SUPPORT_URL } from '../data/site';
 import { b } from '../lib/url';
 import { lastModifiedDate } from '../lib/dates';
 
@@ -39,7 +39,7 @@ const breadcrumbLd = {
 const faqs = [
   {
     q: 'Когда проверялись эти цифры?',
-    a: 'Дата проверки стоит рядом с таблицей и совпадает с датой последней правки страницы. Если цифра на другой странице отличается от этой таблицы, ориентируйтесь на свежую дату и уточняйте актуальные условия в сервисе или поддержке.',
+    a: 'Дата проверки стоит рядом с таблицей и совпадает с датой последней правки страницы. Все ключевые цифры на сайте берутся из одного источника данных и обновляются вместе; актуальные условия тарифа и оплаты всегда можно сверить в самом сервисе.',
   },
   {
     q: 'Что значит «до 10 Гбит/с»?',
@@ -102,27 +102,27 @@ const faqs = [
         <tr>
           <td>Локации</td>
           <td>{facts.locations}</td>
-          <td>Список локаций в сервисе</td>
+          <td><a href={`${b}/status/`}>Основные точки — страница «Локации и серверы»</a></td>
         </tr>
         <tr>
           <td>Серверы</td>
           <td>{facts.servers}</td>
-          <td>Список локаций в сервисе</td>
+          <td><a href={`${b}/status/`}>Основные точки — страница «Локации и серверы»</a></td>
         </tr>
         <tr>
           <td>Каналы связи</td>
           <td>до {facts.speed}</td>
-          <td>Замер на своём устройстве</td>
+          <td><a href={`${b}/proverka-skorosti/`}>Замер на своём устройстве</a></td>
         </tr>
         <tr>
           <td>Протокол</td>
           <td>{facts.protocol}, настроен автоматически</td>
-          <td>Гайд про протокол</td>
+          <td><a href={`${b}/vless/`}>Гайд про протокол</a></td>
         </tr>
         <tr>
           <td>Трафик</td>
           <td>Безлимит во всех тарифах</td>
-          <td>Тарифы в сервисе</td>
+          <td><a href={`${b}/tarify/`}>Страница «Тарифы подробно»</a></td>
         </tr>
         <tr>
           <td>Устройства</td>
@@ -132,32 +132,32 @@ const faqs = [
         <tr>
           <td>Пробный период</td>
           <td>первый день бесплатно, 10 ГБ, карта не нужна</td>
-          <td>При оформлении подписки</td>
+          <td><a href={`${b}/probny-den/`}>Гайд про бесплатный день</a></td>
         </tr>
         <tr>
           <td>Логи</td>
           <td>не хранятся: серверы в режиме RAM-only</td>
-          <td>Условия сервиса</td>
+          <td><a href={`${b}/oferta/`}>Условия сервиса</a></td>
         </tr>
         <tr>
           <td>Платформы</td>
           <td>{[...facts.platforms].join(', ')}</td>
-          <td>Раздел «Устройства»</td>
+          <td><a href={`${b}/#platforms`}>Раздел «Устройства» на главной</a></td>
         </tr>
         <tr>
           <td>Поддержка</td>
           <td>{facts.support}</td>
-          <td>Чат в Telegram</td>
+          <td><a href={SUPPORT_URL} target="_blank" rel="noopener noreferrer">Чат в Telegram</a></td>
         </tr>
         <tr>
           <td>Оплата</td>
           <td>карты, СБП и другие подключённые провайдеры</td>
-          <td>Страница оплаты</td>
+          <td><a href={`${b}/oplata/`}>Страница оплаты</a></td>
         </tr>
         <tr>
           <td>Возврат</td>
           <td>по правилам сервиса, через поддержку с номером платежа</td>
-          <td>Поддержка в Telegram</td>
+          <td><a href={SUPPORT_URL} target="_blank" rel="noopener noreferrer">Поддержка в Telegram</a></td>
         </tr>
       </tbody>
     </table>
