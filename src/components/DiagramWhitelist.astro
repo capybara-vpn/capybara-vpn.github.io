@@ -34,7 +34,9 @@ const { class: cls = '' } = Astro.props;
       <rect x="34" y="80" width="92" height="146" rx="18" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.5" />
       <rect x="58" y="92" width="44" height="6" rx="3" fill="var(--surface-2)" />
       <circle cx="80" cy="142" r="22" fill="var(--brand-soft)" />
-      <path d="M80 130v24M68 142h24" stroke="var(--brand)" stroke-width="2" stroke-linecap="round" />
+      <path d="M73 144v-4a7 7 0 0 1 14 0v4" fill="none" stroke="var(--brand)" stroke-width="2" stroke-linecap="round" />
+      <rect x="71" y="144" width="18" height="13" rx="3" fill="var(--brand)" />
+      <circle cx="80" cy="150" r="1.8" fill="var(--surface)" />
       <text x="80" y="206" text-anchor="middle" fill="var(--ink)" font-family="Inter, sans-serif" font-size="12" font-weight="600">телефон</text>
 
       <!-- whitelist filter -->
@@ -55,19 +57,21 @@ const { class: cls = '' } = Astro.props;
       <text x="612" y="144" text-anchor="middle" fill="var(--ink-3)" font-family="Inter, sans-serif" font-size="11">без VPN недоступен</text>
 
       <!-- vpn route -->
-      <path d="M148 214h250" stroke="url(#wl-tunnel)" stroke-width="24" stroke-linecap="round" opacity="0.9" />
-      <path d="M148 214h250" stroke="var(--brand)" stroke-width="2" stroke-dasharray="7 9" class="spark-flow" />
+      <path d="M148 214h282" stroke="url(#wl-tunnel)" stroke-width="24" stroke-linecap="round" opacity="0.9" />
+      <path d="M148 214h282" stroke="var(--brand)" stroke-width="2" stroke-dasharray="7 9" class="spark-flow" />
       <rect x="182" y="194" width="104" height="40" rx="20" fill="var(--surface)" stroke="var(--brand)" stroke-opacity="0.45" />
       <text x="234" y="219" text-anchor="middle" fill="var(--brand)" font-family="Inter, sans-serif" font-size="12" font-weight="600">VPN-туннель</text>
 
       <!-- vpn server -->
-      <rect x="442" y="182" width="146" height="74" rx="16" fill="var(--surface)" stroke="var(--brand)" stroke-opacity="0.45" stroke-width="1.5" />
-      <circle cx="480" cy="214" r="14" fill="var(--brand-soft)" />
-      <path d="M480 204v20M470 214h20" stroke="var(--brand)" stroke-width="1.8" stroke-linecap="round" />
-      <text x="540" y="210" text-anchor="middle" fill="var(--ink)" font-family="Inter, sans-serif" font-size="12.5" font-weight="600">сервер Capybara</text>
-      <text x="540" y="228" text-anchor="middle" fill="var(--ink-2)" font-family="Inter, sans-serif" font-size="11">один адрес для сети</text>
-      <path d="M602 214h86" stroke="var(--brand)" stroke-width="2" stroke-dasharray="5 7" />
-      <path d="m676 207 10 7-10 7" fill="none" stroke="var(--brand)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      <rect x="430" y="182" width="196" height="74" rx="16" fill="var(--surface)" stroke="var(--brand)" stroke-opacity="0.45" stroke-width="1.5" />
+      <rect x="446" y="201" width="26" height="11" rx="3" fill="var(--surface-2)" stroke="var(--brand)" stroke-opacity="0.6" />
+      <rect x="446" y="216" width="26" height="11" rx="3" fill="var(--surface-2)" stroke="var(--brand)" stroke-opacity="0.6" />
+      <circle cx="452" cy="206.5" r="1.7" fill="var(--brand)" />
+      <circle cx="452" cy="221.5" r="1.7" fill="var(--brand)" />
+      <text x="486" y="210" fill="var(--ink)" font-family="Inter, sans-serif" font-size="12.5" font-weight="600">сервер Capybara</text>
+      <text x="486" y="228" fill="var(--ink-2)" font-family="Inter, sans-serif" font-size="11">один адрес для сети</text>
+      <path d="M640 214h52" stroke="var(--brand)" stroke-width="2" stroke-dasharray="5 7" />
+      <path d="m680 207 10 7-10 7" fill="none" stroke="var(--brand)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
       <text x="690" y="250" text-anchor="middle" fill="var(--brand)" font-family="Inter, sans-serif" font-size="11.5" font-weight="600">сайт открывается</text>
     </svg>
   </div>
