@@ -79,6 +79,38 @@
         /* noop */
       }
     };
+    // Animated price transition: tween the number from its displayed value,
+    // with a subtle scale/opacity settle on the price line. Instant when the
+    // value does not change (initial SSR state) or under reduced motion.
+    const priceRafs = new WeakMap<HTMLElement, number>();
+    const animatePrice = (el: HTMLElement, to: number): boolean => {
+      const from = Number((el.textContent || '').replace(/\D/g, '')) || 0;
+      el.dataset.count = String(to);
+      if (from === to || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        el.textContent = to.toLocaleString('ru-RU');
+        return false;
+      }
+      const prev = priceRafs.get(el);
+      if (prev !== undefined) cancelAnimationFrame(prev);
+      const t0 = performance.now();
+      const dur = 550;
+      const step = (t: number) => {
+        const k = Math.min(1, (t - t0) / dur);
+        const eased = 1 - Math.pow(1 - k, 3);
+        el.textContent = Math.round(from + (to - from) * eased).toLocaleString('ru-RU');
+        if (k < 1) priceRafs.set(el, requestAnimationFrame(step));
+        else priceRafs.delete(el);
+      };
+      priceRafs.set(el, requestAnimationFrame(step));
+      el.parentElement?.animate(
+        [
+          { opacity: 0.55, transform: 'scale(1.05)', transformOrigin: 'left center' },
+          { opacity: 1, transform: 'scale(1)', transformOrigin: 'left center' },
+        ],
+        { duration: 300, easing: 'ease-out' }
+      );
+      return true;
+    };
     const applyDevices = (n: number) => {
       chips.forEach((c) => c.setAttribute('aria-pressed', String(Number(c.dataset.devices || '1') === n)));
       rec.innerHTML =
@@ -91,12 +123,17 @@
         const per30 = Math.round(total / months);
         const refTotal = (BASE_PRICE['30d'] + (n - 1) * SLOT_PRICE['30d']) * months;
         const priceEl = document.querySelector<HTMLElement>(`[data-price-for="${id}"]`);
-        if (priceEl) {
-          priceEl.textContent = total.toLocaleString('ru-RU');
-          priceEl.dataset.count = String(total);
-        }
+        const animated = priceEl ? animatePrice(priceEl, total) : false;
         const per30El = document.querySelector<HTMLElement>(`[data-per30-for="${id}"]`);
-        if (per30El) per30El.textContent = n === 1 ? BASE_PER30_LABEL[id] : `${fmt(per30)} / 30 дней`;
+        if (per30El) {
+          per30El.textContent = n === 1 ? BASE_PER30_LABEL[id] : `${fmt(per30)} / 30 дней`;
+          if (animated) {
+            per30El.parentElement?.animate([{ opacity: 0.35 }, { opacity: 1 }], {
+              duration: 220,
+              easing: 'ease-out',
+            });
+          }
+        }
         const savingsEl = document.querySelector<HTMLElement>(`[data-savings-for="${id}"]`);
         if (savingsEl) savingsEl.textContent = ` · экономия ${fmt(Math.round(refTotal - total))}`;
         const card = document.querySelector<HTMLElement>(`[data-plan-card="${id}"]`);
