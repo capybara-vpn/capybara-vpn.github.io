@@ -77,10 +77,10 @@ export const site = {
 } as const;
 
 export interface Plan {
-  id: '30d' | '90d' | '180d';
-  days: 30 | 90 | 180;
+  id: '30d' | '90d' | '180d' | '360d';
+  days: 30 | 90 | 180 | 360;
   price: number;
-  discount: 0 | 10 | 20;
+  discount: 0 | 10 | 20 | 30;
   devices: 1;
   traffic: string;
   per30: number;
@@ -122,15 +122,29 @@ export const plans: Plan[] = [
     per30: 199,
     per30Label: 'около 199 ₽ / 30 дней',
     savings: 299,
+  },
+  {
+    id: '360d',
+    days: 360,
+    price: 2092,
+    discount: 30,
+    devices: 1,
+    traffic: 'Безлим',
+    per30: 174,
+    per30Label: 'около 174 ₽ / 30 дней',
+    savings: 896,
     featured: true,
   },
 ];
 
-/** Extra device slot prices, confirmed by the owner (2026-12-15). */
+/** Extra device slot prices, confirmed by the owner (2026-12-15); 360d added
+ * 2026-12-21 by the same formula: slot = 99 * months * (1 - discount),
+ * total10 = base + 9 * slot (360d: 99*12*0.7 = 832; 2092 + 9*832 = 9580). */
 export const deviceSlotPricing: Record<Plan['id'], { slot: number; total10: number }> = {
   '30d': { slot: 99, total10: 1140 },
   '90d': { slot: 267, total10: 3075 },
   '180d': { slot: 475, total10: 5470 },
+  '360d': { slot: 832, total10: 9580 },
 };
 
 /** Only numbers that are treated as confirmed product facts. */
@@ -161,7 +175,7 @@ export const faqs = [
   },
   {
     q: 'Сколько стоит подписка?',
-    a: '30 дней — 249 ₽, 90 дней — 672 ₽ со скидкой 10% (экономия 75 ₽), 180 дней — 1195 ₽ со скидкой 20% (экономия 299 ₽). В пересчёте: 249 ₽, 224 ₽ и около 199 ₽ за 30 дней соответственно.',
+    a: '30 дней — 249 ₽, 90 дней — 672 ₽ со скидкой 10% (экономия 75 ₽), 180 дней — 1195 ₽ со скидкой 20% (экономия 299 ₽), 360 дней — 2092 ₽ со скидкой 30% (экономия 896 ₽). В пересчёте: 249 ₽, 224 ₽, около 199 ₽ и около 174 ₽ за 30 дней соответственно.',
   },
   {
     q: 'Есть ли пробный период?',
@@ -189,7 +203,7 @@ export const faqs = [
   },
   {
     q: 'Есть ли ограничения по трафику?',
-    a: 'Нет. Во всех тарифах (30, 90 и 180 дней) трафик безлимитный.',
+    a: 'Нет. Во всех тарифах (30, 90, 180 и 360 дней) трафик безлимитный.',
   },
   {
     q: 'Как подключиться?',
