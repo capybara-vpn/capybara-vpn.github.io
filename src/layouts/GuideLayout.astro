@@ -32,7 +32,7 @@ interface Props {
   faqs?: { q: string; a: string }[];
   /** Pass-through to BaseLayout: emit the Service JSON-LD block. */
   serviceLd?: boolean;
-  /** Pass-through to BaseLayout: emit the three Product/Offer blocks. */
+  /** Pass-through to BaseLayout: emit Product/Offer blocks, one per plan. */
   productLd?: boolean;
   /** Social preview type; guides default to article, commerce pages may set website. */
   ogType?: 'website' | 'article';

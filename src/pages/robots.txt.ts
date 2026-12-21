@@ -8,20 +8,20 @@ import { site } from '../data/site';
  * other client may crawl the whole site. The .md mirrors and llms files are
  * not in the sitemap (see the sitemap filter in astro.config.mjs) and HTML
  * pages no longer advertise .md via rel=alternate; agents find the mirrors
- * through llms.txt. /pricing.md and /llms.txt are intended to get
- * `X-Robots-Tag: noindex` at the hosting/CDN layer (GitHub Pages cannot set
- * custom headers); until that is configured they remain crawlable, so never
- * add a robots.txt Disallow: GPTBot and PerplexityBot honor Disallow and
- * would stop reading the GEO layer.
+ * through llms.txt. On GitLab Pages there is no way to set custom headers,
+ * so /pricing.md, /llms.txt and the .md mirrors remain crawlable (known
+ * regression vs. the old Gcore setup, owner decision 2026-12-21: monitor
+ * GSC instead). Never add a robots.txt Disallow for them: GPTBot and
+ * PerplexityBot honor Disallow and would stop reading the GEO layer.
  */
 export async function GET() {
   const lines = [
     '# Everything on this site may be crawled. No exceptions.',
     '# Text mirrors of the pages: /llms.txt (summary), /llms-full.txt (full).',
-    '# /pricing.md and /llms.txt are kept out of search indexes by an',
-    '# X-Robots-Tag: noindex header at the hosting/CDN layer, not by Disallow —',
-    '# GPTBot and PerplexityBot honor robots.txt Disallow and would stop reading',
-    '# the GEO layer. No robots.txt Disallow here.',
+    '# /pricing.md, /llms.txt and the .md mirrors stay crawlable on purpose',
+    '# (GitLab Pages cannot set X-Robots-Tag headers): GPTBot and PerplexityBot',
+    '# honor robots.txt Disallow and would stop reading the GEO layer,',
+    '# so nothing is disallowed here. Monitor search indexes instead.',
     '',
     'User-agent: *',
     'Allow: /',
