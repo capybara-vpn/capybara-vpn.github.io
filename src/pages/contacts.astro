@@ -27,7 +27,7 @@ const articleLd = {
   description: description,
   inLanguage: 'ru',
   publisher: { '@type': 'Organization', name: 'Capybara VPN', url: site.siteUrl,
-    logo: `${site.siteUrl}/logo-320.png` },
+    logo: { '@type': 'ImageObject', url: `${site.siteUrl}/logo-320.png` } },
   image: `${site.siteUrl}${ogImage}`,
   mainEntityOfPage: `${site.siteUrl}/contacts/`,
   author: { '@type': 'Organization', name: 'Capybara VPN', url: site.siteUrl },
@@ -95,7 +95,7 @@ const breadcrumbLd = {
     <li>
       <strong>Telegram-поддержка:</strong>
       <a href={SUPPORT_URL} target="_blank" rel="noopener noreferrer">t.me/capybara_support</a>
-      — живые люди, ежедневно. Чтобы разобрались быстрее, приложите номер
+      — живые люди. Чтобы разобрались быстрее, приложите номер
       платежа (если вопрос про оплату), устройство и систему (если про
       подключение), выбранную локацию.
     </li>

@@ -20,7 +20,7 @@ const articleLd = {
   description: description,
   inLanguage: 'ru',
   publisher: { '@type': 'Organization', name: 'Capybara VPN', url: site.siteUrl,
-    logo: `${site.siteUrl}/logo-320.png` },
+    logo: { '@type': 'ImageObject', url: `${site.siteUrl}/logo-320.png` } },
   author: { '@type': 'Organization', name: 'Capybara VPN', url: site.siteUrl },
   image: `${site.siteUrl}${ogImage}`,
   mainEntityOfPage: `${site.siteUrl}/vpn-dlya-youtube/`,
@@ -78,7 +78,7 @@ const faqs = [
   datePublished="2026-10-21"
   dateModified={modified}
   ogImage={ogImage}
-  summary="Плавность видео на YouTube зависит от локации, стабильности соединения и лишних расширений, а не от самого факта VPN. Разбираем по шагам."
+  summary="VPN может сделать YouTube плавнее, если тормозит маршрут до серверов Google: выберите локацию с меньшей задержкой и проверьте видео. Сам по себе VPN скорость не гарантирует."
   faqs={faqs}
 >
   <h2>Что на самом деле тормозит видео</h2>

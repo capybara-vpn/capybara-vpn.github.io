@@ -19,7 +19,7 @@ const articleLd = {
   description: description,
   inLanguage: 'ru',
   publisher: { '@type': 'Organization', name: 'Capybara VPN', url: site.siteUrl,
-    logo: `${site.siteUrl}/logo-320.png` },
+    logo: { '@type': 'ImageObject', url: `${site.siteUrl}/logo-320.png` } },
   author: { '@type': 'Organization', name: 'Capybara VPN', url: site.siteUrl },
   image: `${site.siteUrl}${ogImage}`,
   mainEntityOfPage: `${site.siteUrl}/capybara-vs-amnezia/`,
@@ -38,7 +38,7 @@ const breadcrumbLd = {
 const faqs = [
   {
     q: 'Какой сервис дешевле при помесячной оплате?',
-    a: 'Capybara: 249 ₽ за 30 дней без оплаты за год вперёд. У Amnezia самая низкая цена — 290 ₽ в месяц, но только при оплате сразу за два года (6 960 ₽); помесячно и за год дороже.',
+    a: 'Capybara: 249 ₽ за 30 дней без оплаты за год вперёд. По снимку цен на 21 октября 2026 года у Amnezia самая низкая цена месяца — 290 ₽ при оплате сразу за два года (6 960 ₽); помесячно и за год дороже. Перед покупкой перепроверьте актуальные цены на сайте Amnezia.',
   },
   {
     q: 'У какого сервиса бесплатный доступ больше?',

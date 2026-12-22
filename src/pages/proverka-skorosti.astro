@@ -20,7 +20,7 @@ const articleLd = {
   description: description,
   inLanguage: 'ru',
   publisher: { '@type': 'Organization', name: 'Capybara VPN', url: site.siteUrl,
-    logo: `${site.siteUrl}/logo-320.png` },
+    logo: { '@type': 'ImageObject', url: `${site.siteUrl}/logo-320.png` } },
   image: `${site.siteUrl}${ogImage}`,
   mainEntityOfPage: `${site.siteUrl}/proverka-skorosti/`,
   author: { '@type': 'Organization', name: 'Capybara VPN', url: site.siteUrl },
@@ -39,7 +39,7 @@ const breadcrumbLd = {
 const faqs = [
   {
     q: 'Какая скорость считается нормальной?',
-    a: 'Смотрите не на абсолютную цифру, а на разницу: на сайтах, которые сеть тормозит, с VPN может быть заметно быстрее, чем без него. Если разницы нет, значит упирается в ваш канал или выбрана загруженная локация.',
+    a: 'Смотрите не на абсолютную цифру, а на разницу: на сайтах, которые сеть тормозит, с VPN может быть заметно быстрее, чем без него. Если разницы нет, значит упирается в ваш канал или выбрана загруженная локация. Ровные 30 Мбит/с для видео и звонков полезнее скачков от 5 до 100 Мбит/с.',
   },
   {
     q: 'Замедляет ли VPN?',

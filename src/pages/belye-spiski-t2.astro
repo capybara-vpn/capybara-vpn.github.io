@@ -19,7 +19,7 @@ const articleLd = {
   description: description,
   inLanguage: 'ru',
   publisher: { '@type': 'Organization', name: 'Capybara VPN', url: site.siteUrl,
-    logo: `${site.siteUrl}/logo-320.png` },
+    logo: { '@type': 'ImageObject', url: `${site.siteUrl}/logo-320.png` } },
   image: `${site.siteUrl}${ogImage}`,
   mainEntityOfPage: `${site.siteUrl}/belye-spiski-t2/`,
   author: { '@type': 'Organization', name: 'Capybara VPN', url: site.siteUrl },
@@ -45,7 +45,7 @@ const faqs = [
     a: 'Нет. VPN добавляется в VPN-клиент на устройстве готовой ссылкой из сервиса: SIM, тариф и настройки мобильной сети не меняются.',
   },
   {
-    q: 'Что делать, если с VPN всё равно не открывается?',
+    q: 'Что делать, если сайт не открывается через VPN в сети Т2?',
     a: 'Переключите локацию — их 38, и доступность из разных сетей отличается. Если конкретная точка упорно не работает, напишите в поддержку и укажите ваш регион и устройство.',
   },
 ];

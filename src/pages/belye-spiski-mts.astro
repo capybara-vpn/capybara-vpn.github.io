@@ -19,7 +19,7 @@ const articleLd = {
   description: description,
   inLanguage: 'ru',
   publisher: { '@type': 'Organization', name: 'Capybara VPN', url: site.siteUrl,
-    logo: `${site.siteUrl}/logo-320.png` },
+    logo: { '@type': 'ImageObject', url: `${site.siteUrl}/logo-320.png` } },
   image: `${site.siteUrl}${ogImage}`,
   mainEntityOfPage: `${site.siteUrl}/belye-spiski-mts/`,
   author: { '@type': 'Organization', name: 'Capybara VPN', url: site.siteUrl },
@@ -45,7 +45,7 @@ const faqs = [
     a: 'Нет. Ограничение работает на уровне сети, а VPN ставится на устройство поверх любой SIM и любого тарифа МТС. Сим-карта и тариф остаются прежними.',
   },
   {
-    q: 'Что делать, если с VPN всё равно не открывается?',
+    q: 'Что делать, если сайт не открывается через VPN в сети МТС?',
     a: 'Сначала смените локацию: их 38, и доступность из разных сетей отличается. Если не помогло — напишите в поддержку и опишите регион, устройство и выбранную локацию.',
   },
 ];
@@ -88,7 +88,7 @@ const faqs = [
     МТС держит страницу «Белый список сервисов»:
     <a href="https://kuban.mts.ru/personal/belyj-spisok-servisov" target="_blank" rel="noopener noreferrer">kuban.mts.ru/personal/belyj-spisok-servisov</a>
     (это пример краснодарской версии — выберите свой город на странице).
-    Ссылка проверена <strong>11 ноября 2026</strong>.
+    Ссылка повторно проверена <strong>23 декабря 2026</strong>.
   </p>
   <ol>
     <li>Откройте официальную страницу МТС по ссылке выше.</li>

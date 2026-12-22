@@ -14,14 +14,16 @@
   <p class="mx-auto mt-1.5 max-w-md text-[12.5px] leading-relaxed text-ink-3">
     Выберите количество — цена в карточках обновится.
   </p>
-  <div class="mt-4 grid grid-cols-5 justify-items-center gap-1.5 sm:flex sm:flex-wrap sm:justify-center sm:gap-2" role="group" aria-label="Количество устройств">
+  <div class="mt-4 grid grid-cols-5 justify-items-center gap-1.5 sm:flex sm:flex-wrap sm:justify-center sm:gap-2" role="radiogroup" aria-label="Количество устройств">
     {
       Array.from({ length: 10 }, (_, i) => i + 1).map((n) => (
         <button
           type="button"
           class="dev-chip flex h-11 w-11 items-center justify-center rounded-full border border-line-control bg-surface text-[14px] font-semibold text-ink-2 shadow-sm transition-all duration-300 hover:border-brand hover:text-ink"
           data-devices={n}
-          aria-pressed={n === 1 ? 'true' : 'false'}
+          role="radio"
+          aria-checked={n === 1 ? 'true' : 'false'}
+          tabindex={n === 1 ? 0 : -1}
           aria-label={`${n} ${n === 1 ? 'устройство' : n < 5 ? 'устройства' : 'устройств'}`}
         >
           {n}
@@ -113,7 +115,11 @@
       return true;
     };
     const applyDevices = (n: number) => {
-      chips.forEach((c) => c.setAttribute('aria-pressed', String(Number(c.dataset.devices || '1') === n)));
+      chips.forEach((c) => {
+        const active = Number(c.dataset.devices || '1') === n;
+        c.setAttribute('aria-checked', String(active));
+        c.tabIndex = active ? 0 : -1;
+      });
       rec.innerHTML =
         n === 1
           ? '<strong class="text-ink">1 устройство:</strong> базовая цена любого тарифа уже включает ваше устройство — выбирайте срок по выгодности.'
@@ -158,6 +164,17 @@
         const n = Number(chip.dataset.devices || '1');
         trackBoth('devices_select', { count: String(n) });
         applyDevices(n);
+      });
+      chip.addEventListener('keydown', (e) => {
+        const idx = [...chips].indexOf(chip);
+        let nextIdx: number | null = null;
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') nextIdx = (idx + 1) % chips.length;
+        else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') nextIdx = (idx - 1 + chips.length) % chips.length;
+        if (nextIdx !== null) {
+          e.preventDefault();
+          chips[nextIdx].focus();
+          chips[nextIdx].click();
+        }
       });
     });
     // Default state is always 1 device (matches the SSR markup and resets
