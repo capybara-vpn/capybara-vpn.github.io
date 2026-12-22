@@ -1,6 +1,6 @@
 ---
 import GuideLayout from '../layouts/GuideLayout.astro';
-import { site } from '../data/site';
+import { site, entryPlanPrice } from '../data/site';
 import { b } from '../lib/url';
 import { lastModifiedDate } from '../lib/dates';
 
@@ -20,14 +20,14 @@ const articleLd = {
   description: description,
   inLanguage: 'ru',
   publisher: { '@type': 'Organization', name: 'Capybara VPN', url: site.siteUrl,
-    logo: `${site.siteUrl}/logo-320.png` },
+    logo: { '@type': 'ImageObject', url: `${site.siteUrl}/logo-320.png` } },
   author: { '@type': 'Organization', name: 'Capybara VPN', url: site.siteUrl },
   image: `${site.siteUrl}${ogImage}`,
   mainEntityOfPage: `${site.siteUrl}/vpn-dlya-windows-11/`,
   datePublished: '2026-10-21',
   dateModified: modified,
   totalTime: 'PT3M',
-  estimatedCost: { '@type': 'MonetaryAmount', currency: 'RUB', value: '249' },
+  estimatedCost: { '@type': 'MonetaryAmount', currency: 'RUB', value: String(entryPlanPrice) },
   step: [
     { '@type': 'HowToStep', name: 'Откройте сервис в браузере', text: 'Зайдите на сайт Capybara VPN на компьютере — или через Telegram-бот, если так удобнее.' },
     { '@type': 'HowToStep', name: 'Получите ссылку-подписку', text: 'Первый день бесплатно: 10 ГБ трафика, карта не нужна.' },
@@ -60,7 +60,7 @@ const faqs = [
   },
   {
     q: 'Конфликтует ли VPN с корпоративным?',
-    a: 'Часто да: два VPN-клиента одновременно работать не могут, и второй вытесняет первый. Если на компьютере уже настроен корпоративный клиент, его нужно выключить — иначе не подключится ни один из двух.',
+    a: 'Два VPN-клиента иногда конфликтуют, но поведение зависит от настроек. На рабочем компьютере не отключайте корпоративный клиент и не меняйте сетевые параметры без разрешения IT-отдела.',
   },
 ];
 ---
@@ -122,7 +122,7 @@ const faqs = [
     <li><strong>Ссылка добавилась не полностью.</strong> Скопируйте её заново целиком и вставьте ещё раз.</li>
     <li><strong>Соединение включено, но сайты не открываются.</strong> Смените локацию: одни серверы перегружены, а в разных сетях фильтрация разная.</li>
     <li><strong>Антивирус или файрвол режет клиент.</strong> Корпоративные антивирусы иногда блокируют незнакомые сетевые драйверы. Поэтому стоит начать с бесплатного дня и проверить VPN на рабочем компьютере до оплаты.</li>
-    <li><strong>Один клиент вытесняет другой.</strong> Выключите корпоративный VPN и все расширения-прокси в браузере.</li>
+    <li><strong>Клиенты могут конфликтовать.</strong> Не отключайте корпоративный VPN и не меняйте настройки рабочего компьютера без согласования с IT.</li>
   </ul>
   <p>
     Полный разбор — в гайде <a href={`${b}/ne-rabotaet/`}>«Если не работает»</a>.

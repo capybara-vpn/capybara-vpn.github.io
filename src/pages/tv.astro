@@ -1,7 +1,7 @@
 ---
 import GuideLayout from '../layouts/GuideLayout.astro';
 import DeviceFrame from '../components/DeviceFrame.astro';
-import { site } from '../data/site';
+import { site, entryPlanPrice } from '../data/site';
 import { b } from '../lib/url';
 import { lastModifiedDate } from '../lib/dates';
 
@@ -21,14 +21,14 @@ const articleLd = {
   description: description,
   inLanguage: 'ru',
   publisher: { '@type': 'Organization', name: 'Capybara VPN', url: site.siteUrl,
-    logo: `${site.siteUrl}/logo-320.png` },
+    logo: { '@type': 'ImageObject', url: `${site.siteUrl}/logo-320.png` } },
   author: { '@type': 'Organization', name: 'Capybara VPN', url: site.siteUrl },
   image: `${site.siteUrl}${ogImage}`,
   mainEntityOfPage: `${site.siteUrl}/tv/`,
   datePublished: '2026-10-20',
   dateModified: modified,
   totalTime: 'PT10M',
-  estimatedCost: { '@type': 'MonetaryAmount', currency: 'RUB', value: '249' },
+  estimatedCost: { '@type': 'MonetaryAmount', currency: 'RUB', value: String(entryPlanPrice) },
   step: [
     { '@type': 'HowToStep', name: 'Способ 1. Настроить на самом телевизоре', text: 'Откройте сайт Capybara VPN с телевизора или компьютера, получите готовую ссылку-подписку и следуйте инструкции: её останется добавить в клиент или настройки сети телевизора.' },
     { '@type': 'HowToStep', name: 'Способ 2. Настроить на роутере', text: 'Если на телевизоре нет подходящего клиента, соединение поднимается на роутере, а телевизор просто работает в той же сети.' },
@@ -85,10 +85,11 @@ const faqs = [
 
   <h2>Способ 1. Настроить на самом телевизоре</h2>
   <p>
-    Подходит для Android TV и для телевизоров, где есть VPN-клиент или
-    ручная настройка подключения. Откройте <a href={`${b}/`}>сайт Capybara VPN</a>
-    с телевизора или компьютера, получите готовую ссылку-подписку и следуйте
-    инструкции: её останется добавить в клиент или настройки сети телевизора.
+    Подходит для Android TV и других телевизоров, где можно установить клиент,
+    импортирующий подписку по ссылке. Откройте <a href={`${b}/`}>сайт Capybara VPN</a>
+    с телевизора или компьютера, получите единую ссылку-подписку и следуйте инструкции:
+    её останется добавить в клиент. На LG webOS и Samsung Tizen отдельного клиента
+    может не быть — для них надёжнее вариант ниже через роутер.
   </p>
   <p>
     Если на телевизоре нет ни браузера, ни подходящего клиента, этот способ не
@@ -135,7 +136,7 @@ const faqs = [
   <h2>Если не работает</h2>
   <ul>
     <li>Проверьте, что соединение включено, а не просто настроено.</li>
-    <li>Переключите локацию — это самая частая причина «тормозит, а должно летать».</li>
+    <li>Попробуйте другую локацию и сравните: на скорость могут влиять маршрут и загрузка сервера.</li>
     <li>На роутере проверьте, что соединение поднято и не отвалилось по таймауту.</li>
     <li>
       Напишите в поддержку через Telegram: укажите модель телевизора, систему

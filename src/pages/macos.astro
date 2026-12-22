@@ -2,7 +2,7 @@
 import GuideLayout from '../layouts/GuideLayout.astro';
 import ClientSteps from '../components/ClientSteps.astro';
 import DeviceFrame from '../components/DeviceFrame.astro';
-import { site } from '../data/site';
+import { site, entryPlanPrice } from '../data/site';
 import { b } from '../lib/url';
 import { lastModifiedDate } from '../lib/dates';
 
@@ -23,14 +23,14 @@ const articleLd = {
   description: description,
   inLanguage: 'ru',
   publisher: { '@type': 'Organization', name: 'Capybara VPN', url: site.siteUrl,
-    logo: `${site.siteUrl}/logo-320.png` },
+    logo: { '@type': 'ImageObject', url: `${site.siteUrl}/logo-320.png` } },
   author: { '@type': 'Organization', name: 'Capybara VPN', url: site.siteUrl },
   image: `${site.siteUrl}${ogImage}`,
   mainEntityOfPage: `${site.siteUrl}/macos/`,
   datePublished: '2026-10-20',
   dateModified: modified,
   totalTime: 'PT5M',
-  estimatedCost: { '@type': 'MonetaryAmount', currency: 'RUB', value: '249' },
+  estimatedCost: { '@type': 'MonetaryAmount', currency: 'RUB', value: String(entryPlanPrice) },
   step: [
     { '@type': 'HowToStep', name: 'Сначала установите VPN-клиент', text: 'Установите клиент, который умеет добавлять подписку по ссылке, например Happ или Streisand.' },
     { '@type': 'HowToStep', name: 'Шаг 1. Откройте сайт сервиса', text: `Откройте ${host} в Safari.` },
@@ -102,7 +102,7 @@ const faqs = [
   <p>
     Зайдите на <a href={`${b}/`}>сайт Capybara VPN</a> в Safari или Chrome на
     Mac. Конфиги скачивать и настройки вбивать не нужно: сервис выдаёт
-    готовую ссылку для VPN-клиента сразу после выбора устройства — никаких
+    единую готовую ссылку-подписку для VPN-клиента — никаких
     конфигов с неизвестных сайтов и никаких инструкций на пять страниц.
   </p>
   <p>

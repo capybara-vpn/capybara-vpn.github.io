@@ -286,7 +286,7 @@ export const guides: Guide[] = [
   {
     href: '/vpn-bez-registracii/',
     title: 'VPN без регистрации',
-    note: 'без почты, телефона и карты',
+    note: 'аккаунт нужен, первый день без карты',
     group: 'сервис',
     related: ['/telegram-ili-brauzer/', '/probny-den/', '/besplatny-vpn/', '/bezopasnost-vpn/'],
   },

@@ -21,7 +21,7 @@ const articleLd = {
   description: description,
   inLanguage: 'ru',
   publisher: { '@type': 'Organization', name: 'Capybara VPN', url: site.siteUrl,
-    logo: `${site.siteUrl}/logo-320.png` },
+    logo: { '@type': 'ImageObject', url: `${site.siteUrl}/logo-320.png` } },
   image: `${site.siteUrl}${ogImage}`,
   mainEntityOfPage: `${site.siteUrl}/belye-spiski/`,
   author: { '@type': 'Organization', name: 'Capybara VPN', url: site.siteUrl },
@@ -163,16 +163,16 @@ const faqs = [
   <h2>Официальные перечни операторов</h2>
   <p>
     Операторы публикуют свои перечни открыто — сверяйтесь с ними, а не с
-    пересказами. Ссылки проверены <strong>11 ноября 2026</strong>; у большинства
+    пересказами. Ссылки на МТС и Yota повторно проверены <strong>23 декабря 2026</strong>; у большинства
     операторов перечни региональные, поэтому страница может попросить выбрать
     ваш город.
   </p>
   <ul>
-    <li><a href="https://kuban.mts.ru/personal/belyj-spisok-servisov" target="_blank" rel="noopener noreferrer">МТС — «Белый список сервисов»</a> (страница Краснодарского края — у МТС перечни региональные; <a href={`${b}/belye-spiski-mts/`}>наш разбор</a>)</li>
-    <li><a href="https://moscow.megafon.ru/offline_services/" target="_blank" rel="noopener noreferrer">МегаФон — сервисы без ограничений</a> (<a href={`${b}/belye-spiski-megafon/`}>наш разбор</a>)</li>
-    <li><a href="https://moskva.beeline.ru/whitelist-unlock/" target="_blank" rel="noopener noreferrer">Билайн — «Белый список»</a> (<a href={`${b}/belye-spiski-bilajn/`}>наш разбор</a>)</li>
-    <li><a href="https://www.yota.ru/whitelist" target="_blank" rel="noopener noreferrer">Yota — перечень сервисов</a> (<a href={`${b}/belye-spiski-yota/`}>наш разбор</a>)</li>
-    <li><a href="https://msk.t2.ru/promo/whitelist" target="_blank" rel="noopener noreferrer">Т2 — «Белый список»</a> (<a href={`${b}/belye-spiski-t2/`}>наш разбор</a>)</li>
+    <li><a href="https://kuban.mts.ru/personal/belyj-spisok-servisov" target="_blank" rel="noopener noreferrer">МТС — «Белый список сервисов»</a> (страница Краснодарского края — у МТС перечни региональные; <a href={`${b}/belye-spiski-mts/`}>белые списки МТС</a>)</li>
+    <li><a href="https://moscow.megafon.ru/offline_services/" target="_blank" rel="noopener noreferrer">МегаФон — сервисы без ограничений</a> (<a href={`${b}/belye-spiski-megafon/`}>белые списки МегаФона</a>)</li>
+    <li><a href="https://moskva.beeline.ru/whitelist-unlock/" target="_blank" rel="noopener noreferrer">Билайн — «Белый список»</a> (<a href={`${b}/belye-spiski-bilajn/`}>белые списки Билайна</a>)</li>
+    <li><a href="https://www.yota.ru/whitelist" target="_blank" rel="noopener noreferrer">Yota — перечень сервисов</a> (<a href={`${b}/belye-spiski-yota/`}>белые списки Yota</a>)</li>
+    <li><a href="https://msk.t2.ru/promo/whitelist" target="_blank" rel="noopener noreferrer">Т2 — «Белый список»</a> (<a href={`${b}/belye-spiski-t2/`}>белые списки Т2</a>)</li>
     <li><a href="https://digital.gov.ru/news" target="_blank" rel="noopener noreferrer">Минцифры — новости об обновлениях общероссийского перечня</a></li>
   </ul>
 
@@ -185,7 +185,7 @@ const faqs = [
     <div class="mt-4 flex flex-col gap-3 sm:flex-row sm:items-end">
       <label class="grid flex-1 gap-1.5 text-[12px] font-medium text-ink-3">
         Оператор
-        <select id="wl-operator" class="min-h-[44px] rounded-xl border border-line-control bg-surface px-3 py-2.5 text-[14.5px] text-ink">
+        <select id="wl-operator" class="min-h-[44px] rounded-xl border border-line-control bg-surface px-3 py-2.5 text-[16px] text-ink">
           <option value="mts">МТС</option>
           <option value="megafon">МегаФон</option>
           <option value="bilajn">Билайн</option>

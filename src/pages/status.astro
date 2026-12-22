@@ -21,7 +21,7 @@ const articleLd = {
   description: description,
   inLanguage: 'ru',
   publisher: { '@type': 'Organization', name: 'Capybara VPN', url: site.siteUrl,
-    logo: `${site.siteUrl}/logo-320.png` },
+    logo: { '@type': 'ImageObject', url: `${site.siteUrl}/logo-320.png` } },
   image: `${site.siteUrl}${ogImage}`,
   mainEntityOfPage: `${site.siteUrl}/status/`,
   author: { '@type': 'Organization', name: 'Capybara VPN', url: site.siteUrl },
@@ -68,7 +68,7 @@ const gameLocations: Loc[] = [
   crumbName="Локации и серверы"
   eyebrow="Сервис"
   heading="Локации и серверы"
-  lead="Основные точки подключения Capybara VPN и протоколы, на которых они работают. Полный список — все 38 локаций — открывается в клиенте после выбора устройства."
+  lead="Основные точки подключения Capybara VPN и протоколы, на которых они работают. Полный список — все 38 локаций — открывается в VPN-клиенте после импорта ссылки-подписки."
   guidePath={canonicalPath}
   articleLd={articleLd}
   breadcrumbLd={breadcrumbLd}
@@ -90,7 +90,7 @@ const gameLocations: Loc[] = [
   </div>
 
   <h2>Основные локации</h2>
-  <p>Ниже — основные точки (15 из 38 локаций); полный актуальный список открывается в сервисе.</p>
+  <p>Ниже — 15 основных точек из 38 локаций: 14 стран на VLESS Reality и запасная Франция на VLESS TLS. Игровые точки Германии и Нидерландов на Hysteria2 показаны ниже; полный актуальный список открывается в сервисе.</p>
   <div class="not-prose card mt-5 overflow-hidden !rounded-3xl">
     <div class="mono hidden grid-cols-[1.3fr_auto] gap-4 border-b border-line px-6 py-3.5 text-[10.5px] font-semibold uppercase tracking-[0.14em] text-ink-3 sm:grid">
       <span>Локация</span>
@@ -131,8 +131,8 @@ const gameLocations: Loc[] = [
   <div class="not-prose card spot mt-8 flex flex-col gap-3 p-5 sm:flex-row sm:items-center sm:gap-4">
     <Icon name="bolt" class="h-6 w-6 shrink-0 text-brand" />
     <p class="min-w-0 flex-1 text-[14.5px] leading-relaxed text-ink-2">
-      <strong class="font-semibold text-ink">Автообход</strong> — клиент сам переключается на рабочую
-      точку, если выбранная перестала отвечать: подписка перейдёт на следующую автоматически.
+      <strong class="font-semibold text-ink">Если точка перестала отвечать</strong> — переключитесь
+      в клиенте на другую локацию вручную: доступность зависит от вашей сети, а не от одной выбранной точки.
     </p>
   </div>
 

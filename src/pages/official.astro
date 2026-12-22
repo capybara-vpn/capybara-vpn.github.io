@@ -20,7 +20,7 @@ const articleLd = {
   description: description,
   inLanguage: 'ru',
   publisher: { '@type': 'Organization', name: 'Capybara VPN', url: site.siteUrl,
-    logo: `${site.siteUrl}/logo-320.png` },
+    logo: { '@type': 'ImageObject', url: `${site.siteUrl}/logo-320.png` } },
   image: `${site.siteUrl}${ogImage}`,
   mainEntityOfPage: `${site.siteUrl}/official/`,
   author: { '@type': 'Organization', name: 'Capybara VPN', url: site.siteUrl },
@@ -82,7 +82,7 @@ const faqs = [
       <tr><th>Параметр</th><th>Значение</th></tr>
     </thead>
     <tbody>
-      <tr><td>Протокол</td><td>VLESS, уже настроен</td></tr>
+      <tr><td>Протокол</td><td>VLESS Reality основной; VLESS TLS запасной; Hysteria2 на игровых точках</td></tr>
       <tr><td>Локации</td><td>{facts.locations}</td></tr>
       <tr><td>Серверы</td><td>{facts.servers}</td></tr>
       <tr><td>Каналы связи</td><td>до {facts.speed}</td></tr>
@@ -129,8 +129,7 @@ const faqs = [
     </li>
   </ul>
   <p>
-    Подробные инструкции по подключению — в разделе <a href={`${b}/#faq`}>FAQ
-    на главной</a> и в гайдах по платформам: <a href={`${b}/ios/`}>iOS</a>,
+    Подробные инструкции по подключению — в гайдах по платформам: <a href={`${b}/ios/`}>iOS</a>,
     <a href={`${b}/android/`}>Android</a>, <a href={`${b}/windows/`}>Windows</a>,
     <a href={`${b}/macos/`}>macOS</a>, <a href={`${b}/linux/`}>Linux</a>,
     <a href={`${b}/tv/`}>TV</a> и <a href={`${b}/router/`}>роутер</a>.

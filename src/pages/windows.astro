@@ -2,7 +2,7 @@
 import GuideLayout from '../layouts/GuideLayout.astro';
 import ClientSteps from '../components/ClientSteps.astro';
 import DeviceFrame from '../components/DeviceFrame.astro';
-import { site } from '../data/site';
+import { site, entryPlanPrice } from '../data/site';
 import { b } from '../lib/url';
 import { lastModifiedDate } from '../lib/dates';
 
@@ -23,16 +23,16 @@ const articleLd = {
   description: description,
   inLanguage: 'ru',
   publisher: { '@type': 'Organization', name: 'Capybara VPN', url: site.siteUrl,
-    logo: `${site.siteUrl}/logo-320.png` },
+    logo: { '@type': 'ImageObject', url: `${site.siteUrl}/logo-320.png` } },
   author: { '@type': 'Organization', name: 'Capybara VPN', url: site.siteUrl },
   image: `${site.siteUrl}${ogImage}`,
   mainEntityOfPage: `${site.siteUrl}/windows/`,
   datePublished: '2026-09-29',
   dateModified: modified,
   totalTime: 'PT5M',
-  estimatedCost: { '@type': 'MonetaryAmount', currency: 'RUB', value: '249' },
+  estimatedCost: { '@type': 'MonetaryAmount', currency: 'RUB', value: String(entryPlanPrice) },
   step: [
-    { '@type': 'HowToStep', name: 'Сначала установите VPN-клиент', text: 'Установите клиент, который умеет добавлять подписку по ссылке, например Happ, Nekoray или v2rayN.' },
+    { '@type': 'HowToStep', name: 'Сначала установите VPN-клиент', text: 'Установите совместимый VPN-клиент, который импортирует подписку по ссылке, например Happ.' },
     { '@type': 'HowToStep', name: 'Шаг 1. Откройте сайт сервиса', text: `Откройте ${host} в браузере на компьютере.` },
     { '@type': 'HowToStep', name: 'Шаг 2. Выберите, где начать', text: 'Нажмите «Попробовать бесплатно» в браузере или «Открыть в Telegram», если он уже доступен.' },
     { '@type': 'HowToStep', name: 'Шаг 3. Заберите пробный период', text: 'Первый день бесплатно, карта не нужна: получите ссылку-подписку.' },
@@ -86,23 +86,24 @@ const faqs = [
   summary="На ПК с Windows VPN настраивается один раз: получаете готовую ссылку для VPN-клиента, дальше соединение включается в один клик."
   faqs={faqs}
 >
-  <ClientSteps client="Happ, Nekoray или v2rayN" />
+  <ClientSteps client="совместимый VPN-клиент" />
 
   <DeviceFrame variant="laptop" />
 
   <h2>Сначала установите VPN-клиент</h2>
   <p>
-    Соединение держит отдельная программа на компьютере — VPN-клиент. Установите любой, который
-    умеет добавлять подписку по ссылке: например, <strong><a href={`${b}/happ/`}>Happ</a></strong>, <strong>Nekoray</strong> или
-    <strong>v2rayN</strong>. Дальше всё одинаково: сервис выдаёт готовую ссылку с серверами,
-    вы вставляете её в клиент — и больше ничего настраивать не нужно.
+    Соединение держит отдельная программа на компьютере — VPN-клиент. Для этой инструкции
+    в качестве примера используем <strong><a href={`${b}/happ/`}>Happ</a></strong>. Подойдёт
+    и другой клиент, если он импортирует подписку по ссылке. Сервис выдаёт готовую ссылку
+    с серверами, вы вставляете её в выбранный клиент — ручная настройка серверных параметров
+    не нужна.
   </p>
 
   <h2>Шаг 1. Откройте сайт сервиса</h2>
   <p>
     Зайдите на <a href={`${b}/`}>сайт Capybara VPN</a> в браузере на
     компьютере. Конфиги и настройки вручную вводить не нужно: сервис выдаёт
-    готовую ссылку для VPN-клиента сразу после выбора устройства.
+    единую готовую ссылку-подписку для VPN-клиента.
   </p>
   <p>
     Настройка одинаковая на Windows 10 и 11, на настольном ПК и на ноутбуке.

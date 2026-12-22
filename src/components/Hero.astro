@@ -125,12 +125,15 @@ import { b, withBase } from '../lib/url';
               </p>
             </div>
           </div>
-          <span class="chip mono text-[11px] uppercase tracking-[0.12em] text-brand">VLESS</span>
+          <div class="flex shrink-0 items-center gap-1.5">
+            <span class="chip text-[10px] font-semibold uppercase tracking-[0.12em] text-ink-2">Демо интерфейса</span>
+            <span class="chip mono text-[11px] uppercase tracking-[0.12em] text-brand">VLESS</span>
+          </div>
         </div>
 
         <!-- Location rows: a selectable client demo (no live ping —
              hosts change too often to publish them; see /status/). -->
-        <div class="mt-6 grid gap-2" role="group" aria-label="Локации Capybara VPN: нажмите, чтобы выбрать локацию в демо">
+        <div class="mt-6 grid gap-2" role="radiogroup" aria-label="Локации Capybara VPN: нажмите, чтобы выбрать локацию в демо">
           <button type="button" class="hero-loc flex min-h-[52px] items-center justify-between rounded-2xl border border-line bg-surface-2/70 px-4 text-left transition-colors hover:border-brand/40 sm:px-5" aria-pressed="true" data-loc="Нидерланды">
             <span class="flex items-center gap-3">
               <Flag code="nl" class="h-[18px] w-6 shrink-0 rounded-[4px] ring-1 ring-line-strong" />
@@ -164,7 +167,7 @@ import { b, withBase } from '../lib/url';
         <!-- connection switch: on (static — a toggle knob has no business bobbing) -->
         <div class="mt-5 flex items-center justify-between px-1">
           <span class="text-[13.5px] font-medium text-ink-2">Соединение</span>
-          <span class="relative inline-flex h-8 w-14 shrink-0 rounded-full bg-brand shadow-[inset_0_1px_0_rgba(255,255,255,.25)]">
+          <span aria-hidden="true" class="relative inline-flex h-8 w-14 shrink-0 rounded-full bg-brand shadow-[inset_0_1px_0_rgba(255,255,255,.25)]">
             <span class="absolute right-1 top-1/2 h-6 w-6 -translate-y-1/2 rounded-full bg-white shadow-md"></span>
           </span>
         </div>
@@ -193,6 +196,6 @@ import { b, withBase } from '../lib/url';
         </div>
       </div>
     </div>
-    <p class="relative mt-5 text-center text-[12px] text-ink-3">Так выглядит выбор локации в клиенте: нажмите на строку, чтобы переключить. Что доступно именно в вашей сети, точнее всего покажет бесплатный день.</p>
+    <p class="relative mt-5 text-center text-[13px] text-ink-2">Демо интерфейса: так выглядит выбор локации в клиенте, нажмите на строку, чтобы переключить. Что доступно именно в вашей сети, точнее всего покажет бесплатный день.</p>
   </div>
 </section>

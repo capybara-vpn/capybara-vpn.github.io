@@ -8,7 +8,7 @@ import { lastModifiedDate } from '../lib/dates';
 
 const title = 'Тарифы Capybara VPN: 30, 90, 180 или 360 дней — что выбрать';
 const description =
-  'Тарифы Capybara VPN: 30 дней — 249 ₽, 90 дней — 672 ₽, 180 дней — 1 195 ₽, 360 дней — 2 092 ₽. Безлимит, оплата картой и СБП, первый день бесплатно. Сравнение и что входит.';
+  'Тарифы Capybara VPN на 30, 90, 180 и 360 дней. Безлимитный трафик, скидка до 30%, оплата картой или СБП. Первый день — 10 ГБ бесплатно.';
 const ogImage = '/og/tarify.jpg';
 
 const canonicalPath = '/tarify/';
@@ -22,7 +22,7 @@ const articleLd = {
   description: description,
   inLanguage: 'ru',
   publisher: { '@type': 'Organization', name: 'Capybara VPN', url: site.siteUrl,
-    logo: `${site.siteUrl}/logo-320.png` },
+    logo: { '@type': 'ImageObject', url: `${site.siteUrl}/logo-320.png` } },
   image: `${site.siteUrl}${ogImage}`,
   mainEntityOfPage: `${site.siteUrl}/tarify/`,
   author: { '@type': 'Organization', name: 'Capybara VPN', url: site.siteUrl },
@@ -148,11 +148,11 @@ const faqs = [
     <li><strong>Безлимитный трафик.</strong> Во всех четырёх тарифах — без ограничений по гигабайтам.</li>
     <li><strong>1 устройство одновременно.</strong> Ограничение по числу устройств, а не по объёму трафика; дополнительные слоты поднимают лимит до 10 устройств.</li>
     <li><strong>38 локаций</strong> и 100+ серверов, каналы до 10 Гбит/с.</li>
-    <li><strong>Протокол VLESS</strong> уже выбран и настроен — руками ничего делать не нужно.</li>
+    <li><strong>Протокол VLESS Reality</strong> уже выбран и настроен — руками ничего делать не нужно. Запасная точка во Франции работает по VLESS TLS, а игровые точки — по Hysteria2.</li>
     <li><strong>Поддержка в Telegram</strong> — живые люди, а не тикет-система.</li>
   </ul>
 
-  <h2>30 дней — попробовать без риска</h2>
+  <h2>30 дней — короткий тариф</h2>
   <p>
     Короткий тариф удобен, если VPN нужен на конкретный отрезок времени: поездка,
     проект, месяц на удалёнке. По сути это продолжение бесплатного дня, только

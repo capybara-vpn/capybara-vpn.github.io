@@ -1,6 +1,6 @@
 ---
 import GuideLayout from '../layouts/GuideLayout.astro';
-import { site } from '../data/site';
+import { site, entryPlanPrice } from '../data/site';
 import { b } from '../lib/url';
 import { lastModifiedDate } from '../lib/dates';
 
@@ -21,14 +21,14 @@ const articleLd = {
   description: description,
   inLanguage: 'ru',
   publisher: { '@type': 'Organization', name: 'Capybara VPN', url: site.siteUrl,
-    logo: `${site.siteUrl}/logo-320.png` },
+    logo: { '@type': 'ImageObject', url: `${site.siteUrl}/logo-320.png` } },
   author: { '@type': 'Organization', name: 'Capybara VPN', url: site.siteUrl },
   image: `${site.siteUrl}${ogImage}`,
   mainEntityOfPage: `${site.siteUrl}/oplata/`,
   datePublished: '2026-10-20',
   dateModified: modified,
   totalTime: 'PT3M',
-  estimatedCost: { '@type': 'MonetaryAmount', currency: 'RUB', value: '249' },
+  estimatedCost: { '@type': 'MonetaryAmount', currency: 'RUB', value: String(entryPlanPrice) },
   step: [
     { '@type': 'HowToStep', name: 'Шаг 1. Откройте сервис', text: `Откройте ${host} в браузере или через Telegram-бот, если он уже открывается.` },
     { '@type': 'HowToStep', name: 'Шаг 2. Выберите тариф', text: '30, 90, 180 или 360 дней: 249 ₽, 672 ₽, 1 195 ₽ или 2 092 ₽.' },
@@ -52,7 +52,7 @@ const faqs = [
   },
   {
     q: 'Спишутся ли деньги автоматически?',
-    a: 'Оплата разовая: подписка оплачивается на выбранный срок и продлевается только если вы её продлите сами.',
+    a: 'Оплата разовая: подписка оплачивается на выбранный срок и продлевается только если вы её продлите сами. При смене тарифа оставшиеся дни текущей подписки автоматически пересчитываются и добавляются к новой, поэтому перейти можно в любой момент.',
   },
   {
     q: 'Можно ли оплатить с телефона, а подключить на компьютере?',
@@ -116,6 +116,10 @@ const faqs = [
   <p>
     Доступны популярные способы: банковские карты, СБП и другие провайдеры,
     подключённые к сервису. Актуальный список показывается прямо на шаге оплаты.
+    Если платёж не проходит, не меняйте тариф вслепую: вернитесь на шаг оплаты,
+    проверьте реквизиты и попробуйте другой показанный способ. Если деньги
+    списались, а подписка не активировалась, напишите в поддержку и приложите
+    номер платежа.
   </p>
 
   <h2>Шаг 4. Подтвердите оплату</h2>

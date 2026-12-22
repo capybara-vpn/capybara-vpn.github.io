@@ -7,6 +7,42 @@
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 let analyticsAllowed = false;
 
+function setMobileMenuOpen(v: boolean, returnFocus = false) {
+  const menu = document.getElementById('mobile-menu');
+  const btn = document.getElementById('menu-btn');
+  const inertIds = [
+    'header-logo',
+    'header-cta',
+    'header-search',
+    'header-nav',
+    'header-trial',
+    'search-open',
+    'theme-toggle',
+    'main',
+    'mobile-cta',
+    'consent',
+  ];
+  const inertTargets = [
+    ...inertIds
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => !!el),
+    ...document.querySelectorAll<HTMLElement>('footer'),
+  ];
+
+  menu?.classList.toggle('open', v);
+  document.documentElement.classList.toggle('menu-open', v);
+  inertTargets.forEach((el) => {
+    el.inert = v;
+  });
+  btn?.setAttribute('aria-expanded', String(v));
+  btn?.setAttribute('aria-label', v ? 'Закрыть меню' : 'Открыть меню');
+  if (v) {
+    menu?.querySelector<HTMLElement>('a[href], button')?.focus();
+  } else if (returnFocus) {
+    btn?.focus();
+  }
+}
+
 /* ---------- theme (light / dark) ----------
    The boot script in <head> has already set html[data-theme] before first
    paint (dark by default, light only when stored). This reacts to the toggle. */
@@ -37,45 +73,27 @@ let analyticsAllowed = false;
 {
   const menu = document.getElementById('mobile-menu');
   const btn = document.getElementById('menu-btn');
-  const inertTargets = ['header-logo', 'header-cta']
-    .map((id) => document.getElementById(id))
-    .filter((el): el is HTMLElement => !!el);
-  const open = (v: boolean, returnFocus = false) => {
-    menu?.classList.toggle('open', v);
-    document.documentElement.classList.toggle('menu-open', v);
-    inertTargets.forEach((el) => {
-      el.inert = v;
-    });
-    btn?.setAttribute('aria-expanded', String(v));
-    btn?.setAttribute('aria-label', v ? 'Закрыть меню' : 'Открыть меню');
-    if (v) {
-      menu?.querySelector<HTMLElement>('a, button')?.focus();
-    } else if (returnFocus) {
-      btn?.focus();
-    }
-  };
-  btn?.addEventListener('click', () => open(!menu?.classList.contains('open')));
-  menu?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => open(false)));
-  menu?.querySelector('.menu-veil')?.addEventListener('click', () => open(false, true));
+  btn?.addEventListener('click', () => setMobileMenuOpen(!menu?.classList.contains('open')));
+  menu?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMobileMenuOpen(false)));
+  menu?.querySelector('.menu-veil')?.addEventListener('click', () => setMobileMenuOpen(false, true));
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && menu?.classList.contains('open')) {
       e.preventDefault();
-      open(false, true);
+      setMobileMenuOpen(false, true);
       return;
     }
     // Focus trap while the sheet is open: Tab cycles inside the menu.
     if (e.key === 'Tab' && menu?.classList.contains('open')) {
-      const items = [
-        ...menu.querySelectorAll<HTMLElement>('a[href], button'),
-        ...(btn ? [btn] : []),
-      ].filter((el) => el.offsetParent !== null);
+      const items = [...menu.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')]
+        .filter((el) => el.getClientRects().length > 0 && !el.closest('[inert]'));
       if (!items.length) return;
       const first = items[0];
       const last = items[items.length - 1];
-      if (e.shiftKey && document.activeElement === first) {
+      const focusOutsideMenu = !menu.contains(document.activeElement);
+      if (e.shiftKey && (document.activeElement === first || focusOutsideMenu)) {
         e.preventDefault();
         last.focus();
-      } else if (!e.shiftKey && document.activeElement === last) {
+      } else if (!e.shiftKey && (document.activeElement === last || focusOutsideMenu)) {
         e.preventDefault();
         first.focus();
       }
@@ -206,6 +224,16 @@ function trackYm(name: string, params: Record<string, string> = {}) {
     }
     let data: SearchEntry[];
     setStatus('Загрузка поиска…');
+    if (!entries) {
+      resultsWrap?.classList.remove('hidden');
+      input.setAttribute('aria-expanded', 'true');
+      const li = document.createElement('li');
+      li.className = 'px-3 py-2 text-[13.5px] text-ink-3';
+      li.setAttribute('role', 'presentation');
+      li.setAttribute('aria-live', 'polite');
+      li.textContent = 'Загрузка поиска…';
+      results.appendChild(li);
+    }
     try {
       data = await loadIndex();
     } catch {
@@ -214,6 +242,7 @@ function trackYm(name: string, params: Record<string, string> = {}) {
       const li = document.createElement('li');
       li.className = 'px-3 py-2 text-[13.5px] text-ink-3';
       li.setAttribute('role', 'presentation');
+      li.setAttribute('aria-live', 'polite');
       li.textContent = 'Не удалось загрузить поиск. Попробуйте обновить страницу.';
       results.appendChild(li);
       setStatus('Ошибка загрузки поиска');
@@ -247,6 +276,7 @@ function trackYm(name: string, params: Record<string, string> = {}) {
       li.className = 'px-3 py-2 text-[13.5px] text-ink-3';
       li.setAttribute('role', 'presentation');
       li.textContent = 'Ничего не нашлось. Попробуйте другие слова — например, название устройства или «белые списки».';
+      li.setAttribute('aria-live', 'polite');
       results.appendChild(li);
       setStatus('Ничего не найдено');
       return;
@@ -254,7 +284,7 @@ function trackYm(name: string, params: Record<string, string> = {}) {
     setStatus(`Найдено страниц: ${scored.length}`);
     scored.forEach(({ e }, index) => {
       const li = document.createElement('li');
-      li.setAttribute('role', 'none');
+      li.setAttribute('role', 'presentation');
       const a = document.createElement('a');
       a.id = `search-option-${index}`;
       a.setAttribute('role', 'option');
@@ -302,11 +332,7 @@ function trackYm(name: string, params: Record<string, string> = {}) {
   // Mobile-menu entry point (header search button is hidden below lg):
   // close the sheet first, then expand the search in the pill.
   document.getElementById('search-open-mobile')?.addEventListener('click', () => {
-    document.documentElement.classList.remove('menu-open');
-    document.getElementById('mobile-menu')?.classList.remove('open');
-    const menuBtn = document.getElementById('menu-btn');
-    menuBtn?.setAttribute('aria-expanded', 'false');
-    menuBtn?.setAttribute('aria-label', 'Открыть меню');
+    setMobileMenuOpen(false);
     setOpen(true);
   });
   document.getElementById('search-close')?.addEventListener('click', () => setOpen(false));
@@ -411,6 +437,8 @@ if (reduced || !('IntersectionObserver' in window)) {
           const el = e.target as HTMLElement;
           nio.unobserve(el);
           const target = Number(el.dataset.count || '0');
+          const current = Number((el.textContent || '').replace(/\D/g, '')) || 0;
+          if (current === target) return;
           const t0 = performance.now();
           const dur = 900;
           const step = (t: number) => {
@@ -419,7 +447,7 @@ if (reduced || !('IntersectionObserver' in window)) {
             if (Number(el.dataset.count || '0') !== target) return;
             const k = Math.min(1, (t - t0) / dur);
             const eased = 1 - Math.pow(1 - k, 3);
-            el.textContent = `${Math.round(target * eased).toLocaleString('ru-RU')}`;
+            el.textContent = `${Math.round(current + (target - current) * eased).toLocaleString('ru-RU')}`;
             if (k < 1) requestAnimationFrame(step);
           };
           requestAnimationFrame(step);
@@ -586,15 +614,31 @@ if (!reduced && window.matchMedia('(pointer: fine)').matches) {
 
 /* ---------- hero location selector (demo, no network probes) ---------- */
 {
-  const rows = document.querySelectorAll<HTMLButtonElement>('.hero-loc');
+  const rows = [...document.querySelectorAll<HTMLButtonElement>('.hero-loc')];
   rows.forEach((row) => {
+    row.setAttribute('role', 'radio');
+    row.setAttribute('aria-checked', String(row.getAttribute('aria-pressed') === 'true'));
+    row.removeAttribute('aria-pressed');
+    row.tabIndex = row.getAttribute('aria-checked') === 'true' ? 0 : -1;
+    row.addEventListener('keydown', (e) => {
+      const idx = rows.indexOf(row);
+      let nextIdx: number | null = null;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') nextIdx = (idx + 1) % rows.length;
+      else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') nextIdx = (idx - 1 + rows.length) % rows.length;
+      if (nextIdx !== null) {
+        e.preventDefault();
+        rows[nextIdx].focus();
+        rows[nextIdx].click();
+      }
+    });
     row.addEventListener('click', () => {
       const loc = row.dataset.loc || '?';
       track('location_select', { loc });
       trackYm('location_select', { loc });
       rows.forEach((r) => {
         const active = r === row;
-        r.setAttribute('aria-pressed', String(active));
+        r.setAttribute('aria-checked', String(active));
+        r.tabIndex = active ? 0 : -1;
         const stateEl = r.querySelector<HTMLElement>('.hero-state');
         if (stateEl) {
           stateEl.textContent = active ? 'выбрано' : '';

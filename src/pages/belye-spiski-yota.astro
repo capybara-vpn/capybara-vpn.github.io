@@ -19,7 +19,7 @@ const articleLd = {
   description: description,
   inLanguage: 'ru',
   publisher: { '@type': 'Organization', name: 'Capybara VPN', url: site.siteUrl,
-    logo: `${site.siteUrl}/logo-320.png` },
+    logo: { '@type': 'ImageObject', url: `${site.siteUrl}/logo-320.png` } },
   image: `${site.siteUrl}${ogImage}`,
   mainEntityOfPage: `${site.siteUrl}/belye-spiski-yota/`,
   author: { '@type': 'Organization', name: 'Capybara VPN', url: site.siteUrl },
@@ -45,7 +45,7 @@ const faqs = [
     a: 'На официальной странице Yota «Белый список»: https://www.yota.ru/whitelist. Перечни операторов публичны и меняются со временем, поэтому сверяйтесь с официальной страницей, а не с пересказами.',
   },
   {
-    q: 'Что делать, если с VPN всё равно не открывается?',
+    q: 'Что делать, если сайт не открывается через VPN в сети Yota?',
     a: 'Смените локацию — их 38, и разница между сетями бывает заметной. Если конкретная локация не работает в вашей сети, поддержка подскажет рабочую.',
   },
 ];
@@ -88,6 +88,7 @@ const faqs = [
     <a href="https://www.yota.ru/whitelist" target="_blank" rel="noopener noreferrer">yota.ru/whitelist</a>
     и сверьте проблемный сервис со списком. Оператор обновляет перечень
     самостоятельно, поэтому ориентируйтесь именно на официальную страницу.
+    Ссылка повторно проверена <strong>23 декабря 2026</strong>.
   </p>
 
   <h2>Как понять, что ограничение включено у Yota</h2>

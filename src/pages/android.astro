@@ -2,7 +2,7 @@
 import GuideLayout from '../layouts/GuideLayout.astro';
 import ClientSteps from '../components/ClientSteps.astro';
 import DeviceFrame from '../components/DeviceFrame.astro';
-import { site } from '../data/site';
+import { site, entryPlanPrice } from '../data/site';
 import { b } from '../lib/url';
 import { lastModifiedDate } from '../lib/dates';
 
@@ -23,14 +23,14 @@ const articleLd = {
   description: description,
   inLanguage: 'ru',
   publisher: { '@type': 'Organization', name: 'Capybara VPN', url: site.siteUrl,
-    logo: `${site.siteUrl}/logo-320.png` },
+    logo: { '@type': 'ImageObject', url: `${site.siteUrl}/logo-320.png` } },
   author: { '@type': 'Organization', name: 'Capybara VPN', url: site.siteUrl },
   image: `${site.siteUrl}${ogImage}`,
   mainEntityOfPage: `${site.siteUrl}/android/`,
   datePublished: '2026-09-29',
   dateModified: modified,
   totalTime: 'PT5M',
-  estimatedCost: { '@type': 'MonetaryAmount', currency: 'RUB', value: '249' },
+  estimatedCost: { '@type': 'MonetaryAmount', currency: 'RUB', value: String(entryPlanPrice) },
   step: [
     { '@type': 'HowToStep', name: 'Сначала установите VPN-клиент', text: 'Установите клиент, который умеет добавлять подписку по ссылке, например Happ или v2rayNG.' },
     { '@type': 'HowToStep', name: 'Шаг 1. Откройте сайт сервиса', text: `Откройте ${host} в браузере.` },
@@ -92,8 +92,9 @@ const faqs = [
 
   <h2>Сначала установите VPN-клиент</h2>
   <p>
-    Соединение держит отдельная программа на телефоне — VPN-клиент. Установите любой, который
-    умеет добавлять подписку по ссылке: например, <strong><a href={`${b}/happ/`}>Happ</a></strong> или <strong>v2rayNG</strong>.
+    Соединение держит отдельная программа на телефоне — VPN-клиент. Установите
+    совместимый клиент, который добавляет подписку по ссылке, из официального источника
+    разработчика; например, можно посмотреть <strong><a href={`${b}/happ/`}>Happ</a></strong>.
     Дальше всё одинаково для любого такого клиента: сервис выдаёт готовую ссылку с серверами,
     вы вставляете её в клиент — и больше ничего настраивать не нужно.
   </p>
@@ -127,9 +128,10 @@ const faqs = [
 
   <h2>Шаг 4. Включите и проверьте</h2>
   <p>
-    Выберите локацию из 38 и включите соединение. Откройте видео или загрузите
-    файл: скорость может быть заметно лучше, чем без VPN, а страницы — не
-    «ползти». Если конкретная локация ведёт себя вяло, переключитесь на другую.
+    Выберите локацию из 38 и включите соединение. Откройте нужные сайты и
+    проверьте скорость на том же тесте, который использовали без VPN. Скорость
+    может стать выше или ниже из-за маршрута и нагрузки. Если соединение медленное,
+    переключитесь на другую локацию и сравните результат.
   </p>
 
   <h2>Если подключение не идёт</h2>

@@ -57,7 +57,6 @@ export async function GET() {
     '',
     '## Support',
     '- Channel: Telegram, живые люди, отвечают по конкретной ситуации',
-    '- Hours: ежедневно',
     '',
     '## Links',
     `- Официальный сайт: ${url}/`,

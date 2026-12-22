@@ -6,7 +6,7 @@ import { lastModifiedDate } from '../lib/dates';
 
 const title = 'Capybara VPN в цифрах: все факты на одной странице';
 const description =
-  'Все цифры Capybara VPN в одном месте: локации, серверы, скорость, трафик, устройства, логи. С датой проверки и инструкцией, как перепроверить самому.';
+  'Все цифры Capybara VPN в одном месте: локации, серверы, скорость, трафик, устройства, логи. С датой обновления страницы и подсказками, где сверить условия.';
 const ogImage = '/og/fakty.jpg';
 
 const canonicalPath = '/fakty/';
@@ -20,7 +20,7 @@ const articleLd = {
   description: description,
   inLanguage: 'ru',
   publisher: { '@type': 'Organization', name: 'Capybara VPN', url: site.siteUrl,
-    logo: `${site.siteUrl}/logo-320.png` },
+    logo: { '@type': 'ImageObject', url: `${site.siteUrl}/logo-320.png` } },
   author: { '@type': 'Organization', name: 'Capybara VPN', url: site.siteUrl },
   image: `${site.siteUrl}${ogImage}`,
   mainEntityOfPage: `${site.siteUrl}/fakty/`,
@@ -38,8 +38,8 @@ const breadcrumbLd = {
 
 const faqs = [
   {
-    q: 'Когда проверялись эти цифры?',
-    a: 'Дата проверки стоит рядом с таблицей и совпадает с датой последней правки страницы. Все ключевые цифры на сайте берутся из одного источника данных и обновляются вместе; актуальные условия тарифа и оплаты всегда можно сверить в самом сервисе.',
+    q: 'Когда обновлялась эта страница?',
+    a: 'Дата «Обновлено» рядом с таблицей показывает последнее изменение страницы. Это не отдельная отметка о повторной проверке каждого факта. Текущие условия тарифа и оплаты можно сверить в самом сервисе.',
   },
   {
     q: 'Что значит «до 10 Гбит/с»?',
@@ -63,7 +63,7 @@ const faqs = [
   crumbName="Факты"
   eyebrow="Гид · Факты"
   heading="Capybara VPN в цифрах"
-  lead="Ключевые числа сервиса — в одной таблице, с датой проверки. Тарифы и юридические условия живут на страницах «Тарифы подробно» и «Условия оказания услуг»."
+  lead="Ключевые числа сервиса — в одной таблице, с датой обновления страницы. Тарифы и юридические условия живут на страницах «Тарифы подробно» и «Условия оказания услуг»."
   guidePath={canonicalPath}
   articleLd={articleLd}
   breadcrumbLd={breadcrumbLd}
@@ -116,7 +116,7 @@ const faqs = [
         </tr>
         <tr>
           <td>Протокол</td>
-          <td>{facts.protocol}, настроен автоматически</td>
+          <td>{facts.protocol} Reality основной; VLESS TLS — запасной; Hysteria2 — игровые точки, настроен автоматически</td>
           <td><a href={`${b}/vless/`}>Гайд про протокол</a></td>
         </tr>
         <tr>

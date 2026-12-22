@@ -34,9 +34,10 @@ import { withBase } from '../lib/url';
         id="search-input"
         type="search"
         placeholder="Поиск по сайту: VPN на iPhone, белые списки, Happ…"
-        class="min-h-[44px] min-w-0 flex-1 bg-transparent text-[14.5px] text-ink outline-none placeholder:text-ink-3"
+        class="min-h-[44px] min-w-0 flex-1 bg-transparent text-[16px] text-ink outline-none placeholder:text-ink-3"
         autocomplete="off"
         role="combobox"
+        aria-haspopup="listbox"
         aria-label="Запрос для поиска по сайту"
         aria-autocomplete="list"
         aria-expanded="false"
@@ -47,7 +48,7 @@ import { withBase } from '../lib/url';
       </button>
       <div id="search-results-wrap" class="absolute inset-x-0 top-[calc(100%+10px)] hidden rounded-3xl border border-line-strong bg-surface/95 p-2 shadow-[var(--shadow-pop)] backdrop-blur-xl">
         <ul id="search-results" class="grid max-h-[60vh] gap-1 overflow-y-auto pr-1" role="listbox" aria-label="Результаты поиска"></ul>
-        <p class="px-3 py-2 text-[12px] text-ink-3">Ищем по заголовкам, вопросам и тексту гайдов</p>
+        <p class="px-3 py-2 text-[12px] text-ink-3">Ищем по заголовкам, вопросам и тексту гайдов · ↑↓ — выбор, Enter — открыть, Esc — закрыть</p>
         <p id="search-status" class="sr-only" role="status" aria-live="polite"></p>
       </div>
     </div>

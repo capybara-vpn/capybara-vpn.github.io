@@ -9,8 +9,8 @@ interface Props {
 const { client = 'ваш VPN-клиент' } = Astro.props;
 
 const steps: { icon: IconName; title: string; text: string }[] = [
-  { icon: 'globe', title: 'Получите ссылку', text: 'В сервисе: первый день — 10 ГБ бесплатно, карта не нужна.' },
   { icon: 'device', title: `Откройте ${client}`, text: 'Установите клиент, который добавляет подписку по ссылке.' },
+  { icon: 'globe', title: 'Получите ссылку', text: 'В сервисе: первый день — 10 ГБ бесплатно, карта не нужна.' },
   { icon: 'server', title: 'Добавьте подписку', text: 'Вставьте ссылку целиком — серверы появятся сами.' },
   { icon: 'bolt', title: 'Включите соединение', text: 'Выберите локацию из 38 — и пользуйтесь.' },
 ];

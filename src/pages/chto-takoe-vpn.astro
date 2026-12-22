@@ -21,7 +21,7 @@ const articleLd = {
   description: description,
   inLanguage: 'ru',
   publisher: { '@type': 'Organization', name: 'Capybara VPN', url: site.siteUrl,
-    logo: `${site.siteUrl}/logo-320.png` },
+    logo: { '@type': 'ImageObject', url: `${site.siteUrl}/logo-320.png` } },
   image: `${site.siteUrl}${ogImage}`,
   mainEntityOfPage: `${site.siteUrl}/chto-takoe-vpn/`,
   author: { '@type': 'Organization', name: 'Capybara VPN', url: site.siteUrl },
@@ -44,7 +44,7 @@ const faqs = [
   },
   {
     q: 'Замедляет ли VPN интернет?',
-    a: 'Обычно нет: лишний переход добавляет доли секунды. Но если сервер перегружен или канал слабый, скорость может просесть — именно поэтому в сервисе 38 локаций и можно переключиться на другую.',
+    a: 'VPN добавляет задержку на путь через сервер: на быстром канале она может быть незаметна, а на перегруженном сервере скорость проседает — тогда помогает смена локации.',
   },
   {
     q: 'Нужен ли VPN, если есть антивирус?',

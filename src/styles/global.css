@@ -905,13 +905,13 @@ details.footer-col[open] .footer-body {
 
 .btn-magnetic { will-change: transform; }
 
-.hero-loc[aria-pressed="true"] {
+.hero-loc[aria-checked="true"] {
   border-color: color-mix(in oklab, var(--brand) 55%, var(--line)) !important;
   background: var(--brand-soft) !important;
   color: var(--ink);
 }
 
-.dev-chip[aria-pressed="true"] {
+.dev-chip[aria-checked="true"] {
   border-color: var(--brand) !important;
   background: var(--brand) !important;
   color: var(--brand-ink) !important;
