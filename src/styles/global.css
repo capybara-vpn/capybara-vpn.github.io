@@ -1086,6 +1086,109 @@ details.footer-col[open] .footer-body {
   font-size: 13px;
   color: var(--ink-3);
 }
+/* Happ downloads table: platform icons in header and rows, mirror pills */
+.table-dl td {
+  vertical-align: top;
+  padding-top: 0.75em;
+  padding-bottom: 0.75em;
+}
+.dl-th {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+.dl-th-tile {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  border: 1px solid color-mix(in oklab, var(--brand) 30%, transparent);
+  background: var(--brand-soft);
+  color: var(--brand);
+}
+.dl-th-tile svg { width: 15px; height: 15px; fill: currentColor; }
+.dl-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.guide-body .dl-tlink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 14px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.guide-body .dl-tlink:hover { color: var(--brand); text-decoration: none; }
+.dl-ticon {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 27px;
+  height: 27px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--ink-2);
+  transition: color 0.2s, border-color 0.2s;
+}
+.dl-ticon svg { width: 14px; height: 14px; }
+.dl-ticon svg.brand { fill: currentColor; }
+.guide-body .dl-tlink:hover .dl-ticon { color: var(--brand); border-color: var(--brand); }
+.guide-body .dl-mirror {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 999px;
+  color: var(--ink-3);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  text-decoration: none;
+}
+.guide-body .dl-mirror:hover { border-color: var(--brand); color: var(--brand); text-decoration: none; }
+/* Happ downloads on narrow screens: fit all three columns, no sideways scroll */
+@media (max-width: 639px) {
+  .guide-body .table-scroll table.table-dl {
+    min-width: 0;
+    table-layout: fixed;
+  }
+  .guide-body .table-dl th,
+  .guide-body .table-dl td {
+    padding: 0.6em 0.45em;
+  }
+  .dl-th { gap: 6px; }
+  .dl-th-tile {
+    width: 22px;
+    height: 22px;
+    border-radius: 7px;
+  }
+  .dl-th-tile svg { width: 12px; height: 12px; }
+  .dl-cell {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .guide-body .dl-tlink {
+    white-space: normal;
+    font-size: 12.5px;
+    line-height: 1.35;
+    gap: 6px;
+    align-items: flex-start;
+  }
+  .dl-ticon {
+    width: 22px;
+    height: 22px;
+    border-radius: 7px;
+  }
+  .dl-ticon svg { width: 12px; height: 12px; }
+}
 .guide-body .table-scroll.table-compare th,
 .guide-body .table-scroll.table-compare td {
   padding: 0.65em 0.7em;
@@ -1094,6 +1197,72 @@ details.footer-col[open] .footer-body {
 .guide-body .table-scroll table {
   margin-top: 0 !important;
   min-width: 640px;
+}
+/* Guide tables on narrow screens: fit the viewport, no sideways scroll.
+   Wide compare tables (6 columns) become stacked criterion cards. */
+@media (max-width: 639px) {
+  .guide-body .table-scroll:not(.table-compare) table {
+    min-width: 0;
+    table-layout: fixed;
+  }
+  .guide-body th,
+  .guide-body td {
+    padding: 0.6em 0.5em;
+    font-size: 13px;
+    overflow-wrap: break-word;
+  }
+  /* Wide compare tables become stacked criterion cards (labels via data-col) */
+  .guide-body .table-scroll.table-compare table {
+    min-width: 0;
+    display: block;
+  }
+  .guide-body .table-scroll.table-compare thead {
+    display: none;
+  }
+  .guide-body .table-scroll.table-compare tbody,
+  .guide-body .table-scroll.table-compare tr {
+    display: block;
+  }
+  .guide-body .table-scroll.table-compare tr {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  .guide-body .table-scroll.table-compare tbody tr:last-child {
+    border-bottom: 0;
+  }
+  .guide-body .table-scroll.table-compare th[scope="row"] {
+    display: block;
+    padding: 0 0 8px;
+    border-bottom: 0;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: var(--brand);
+  }
+  .guide-body .table-scroll.table-compare td {
+    display: grid;
+    grid-template-columns: 118px 1fr;
+    gap: 10px;
+    align-items: start;
+    padding: 6px 0;
+    border-bottom: 0;
+  }
+  .guide-body .table-scroll.table-compare td::before {
+    content: attr(data-col);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-3);
+    padding-top: 2px;
+  }
+  .guide-body .table-scroll.table-compare td[data-col="Capybara"],
+  .guide-body .table-scroll.table-compare td[data-col="Capybara VPN"] {
+    background: color-mix(in oklab, var(--brand) 7%, transparent);
+    border-radius: 8px;
+    padding: 6px 8px;
+    margin: 0 -8px;
+  }
 }
 .guide-body .table-scroll:focus-visible {
   outline: 2px solid var(--brand);
