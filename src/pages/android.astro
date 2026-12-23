@@ -6,9 +6,9 @@ import { site, entryPlanPrice } from '../data/site';
 import { b } from '../lib/url';
 import { lastModifiedDate } from '../lib/dates';
 
-const title = 'VPN на Android: настройка Capybara VPN за 5 минут';
+const title = 'Скачать VPN на Android: настройка Capybara VPN за 5 минут';
 const description =
-  'Как подключить Capybara VPN на Android: 4 шага, 5 минут, первый день бесплатно. Что делать, если не подключается, и как проверить скорость.';
+  'Как скачать и подключить VPN на Android: установить клиент, добавить ссылку-подписку Capybara VPN, первый день — 10 ГБ бесплатно. Что делать, если не подключается.';
 const host = new URL(site.siteUrl).hostname;
 const ogImage = '/og/android.jpg';
 
@@ -35,8 +35,9 @@ const articleLd = {
     { '@type': 'HowToStep', name: 'Сначала установите VPN-клиент', text: 'Установите клиент, который умеет добавлять подписку по ссылке, например Happ или v2rayNG.' },
     { '@type': 'HowToStep', name: 'Шаг 1. Откройте сайт сервиса', text: `Откройте ${host} в браузере.` },
     { '@type': 'HowToStep', name: 'Шаг 2. Выберите, где начать', text: 'Нажмите «Попробовать бесплатно» в браузере или «Открыть в Telegram», если он уже доступен.' },
-    { '@type': 'HowToStep', name: 'Шаг 3. Заберите пробный период', text: 'Первый день бесплатно, карта не нужна: получите ссылку-подписку.' },
-    { '@type': 'HowToStep', name: 'Шаг 4. Включите и проверьте', text: 'Следуйте инструкции, выберите локацию и включите соединение.' },
+    { '@type': 'HowToStep', name: 'Шаг 3. Зарегистрируйтесь', text: 'Зарегистрируйтесь в личном кабинете по e-mail, через Telegram или Яндекс ID — карта не нужна.' },
+    { '@type': 'HowToStep', name: 'Шаг 4. Заберите пробный период', text: 'Активируйте пробную подписку: первый день бесплатно, 10 ГБ, карта не нужна — получите ссылку-подписку.' },
+    { '@type': 'HowToStep', name: 'Шаг 5. Добавьте ссылку в клиент и включите соединение', text: 'Добавьте ссылку-подписку в клиент кнопкой «Добавить подписку» или вручную, выберите локацию и включите соединение.' },
   ],
 };
 const breadcrumbLd = {
@@ -74,7 +75,7 @@ const faqs = [
   canonicalPath={canonicalPath}
   crumbName="Android"
   eyebrow="Гид · Android"
-  heading="VPN на Android за 5 минут"
+  heading="Скачать VPN на Android за 5 минут"
   lead="Четыре шага без ручной настройки: первый день бесплатно, карта не нужна, трафик безлимитный."
   guidePath="/android/"
   articleLd={articleLd}
@@ -83,7 +84,7 @@ const faqs = [
   datePublished="2026-09-29"
   dateModified={modified}
   ogImage={ogImage}
-  summary="На Android подключение занимает около пяти минут: получаете готовую ссылку-подписку для VPN-клиента и включаете соединение."
+  summary="Скачать VPN на Android можно за пять минут: установить совместимый клиент из официального источника, добавить единую ссылку-подписку Capybara VPN и включить соединение."
   faqs={faqs}
 >
   <ClientSteps client="Happ или v2rayNG" />
@@ -118,21 +119,56 @@ const faqs = [
     браузере, а продолжить в Telegram.
   </p>
 
-  <h2>Шаг 3. Заберите пробный период</h2>
+  <h2>Шаг 3. Зарегистрируйтесь</h2>
   <p>
-    Получите ссылку-подписку: первый день бесплатно, вы получаете 10 ГБ
-    трафика на тест. Карта не нужна. Проверить сервис можно на
+    После нажатия «Попробовать бесплатно» откроется регистрация в личном кабинете.
+    Вход возможен по e-mail, через Telegram или Яндекс ID — карта на этом этапе не нужна.
+  </p>
+  <figure class="not-prose my-5">
+    <img src="/screenshots/mobile-register.png" alt="Форма регистрации личного кабинета Capybara VPN на телефоне" width="1079" height="1993" loading="lazy" decoding="async" class="mx-auto w-full max-w-[340px] rounded-2xl border border-line" />
+    <figcaption class="mt-2 text-center text-[12.5px] leading-relaxed text-ink-3">Регистрация в личном кабинете на телефоне: вход по e-mail, через Telegram или Яндекс ID.</figcaption>
+  </figure>
+
+  <h2>Шаг 4. Заберите пробный период</h2>
+  <p>
+    После входа активируйте пробную подписку и получите ссылку-подписку: первый день
+    бесплатно, 10 ГБ трафика на тест, карта не нужна. Проверить сервис можно на
     своём мобильном интернете и на домашнем Wi-Fi — так вы увидите разницу в
     обоих случаях.
   </p>
+  <figure class="not-prose my-5">
+    <img src="/screenshots/mobile-trial.png" alt="Карточка пробной подписки Capybara VPN на телефоне с кнопкой Активировать" width="1043" height="464" loading="lazy" decoding="async" class="w-full rounded-2xl border border-line" />
+    <figcaption class="mt-2 text-[12.5px] leading-relaxed text-ink-3">Карточка пробной подписки: нажмите «Активировать» — первый день включает 10 ГБ без карты.</figcaption>
+  </figure>
 
-  <h2>Шаг 4. Включите и проверьте</h2>
+  <h2>Шаг 5. Добавьте ссылку в клиент и включите соединение</h2>
   <p>
-    Выберите локацию из 38 и включите соединение. Откройте нужные сайты и
-    проверьте скорость на том же тесте, который использовали без VPN. Скорость
-    может стать выше или ниже из-за маршрута и нагрузки. Если соединение медленное,
-    переключитесь на другую локацию и сравните результат.
+    В Happ есть два способа добавить подписку. <strong>Быстрый:</strong> на странице
+    установки сервиса нажмите «Добавить подписку» — приложение откроется само, и подписка
+    добавится автоматически. <strong>Вручную:</strong> скопируйте ссылку-подписку из
+    сервиса, откройте Happ и добавьте её из буфера обмена.
   </p>
+  <figure class="not-prose my-5">
+    <img src="/screenshots/mobile-install-android.png" alt="Страница установки Capybara VPN для Android: выбор клиента Happ в Google Play или APK и кнопка добавления подписки" width="1080" height="1990" loading="lazy" decoding="async" class="mx-auto w-full max-w-[340px] rounded-2xl border border-line" />
+    <figcaption class="mt-2 text-center text-[12.5px] leading-relaxed text-ink-3">Страница установки для Android: установите Happ из Google Play или по APK, затем нажмите «Добавить подписку».</figcaption>
+  </figure>
+  <figure class="not-prose my-5">
+    <img src="/screenshots/mobile-happ-add.png" alt="Кнопки Happ на телефоне: добавить подписку из буфера обмена или по QR-коду" width="1080" height="221" loading="lazy" decoding="async" class="w-full rounded-2xl border border-line" />
+    <figcaption class="mt-2 text-[12.5px] leading-relaxed text-ink-3">Ручной способ: скопируйте ссылку-подписку и в Happ нажмите «Из буфера».</figcaption>
+  </figure>
+  <p>
+    После импорта выберите локацию из <strong>38</strong> и нажмите кнопку питания
+    в Happ. Соединение считается включённым, только когда кнопка активна, а не просто
+    добавлена подписка. Откройте нужные сайты и проверьте скорость на том же тесте,
+    который использовали без VPN. Скорость может стать выше или ниже из-за маршрута
+    и нагрузки. Если соединение медленное, переключитесь на другую локацию и сравните
+    результат.
+  </p>
+    <div class="not-prose my-5 grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
+    <img src="/screenshots/mobile-happ-locations.png" alt="Главный экран Happ на телефоне после импорта подписки: кнопка подключения и список локаций" width="1080" height="1405" loading="lazy" decoding="async" class="w-full rounded-2xl border border-line sm:h-full sm:object-cover sm:object-top" />
+    <img src="/screenshots/mobile-happ-bypass.png" alt="Нижняя часть списка Happ на телефоне: Франция, Казахстан, Россия и профили ОБХОД — АВТО ОБХОД и ОБХОД №1–№7 с пометкой Обход LTE" width="1036" height="1383" loading="lazy" decoding="async" class="w-full rounded-2xl border border-line sm:h-full sm:object-cover sm:object-top" />
+  </div>
+  <p class="-mt-3 mb-6 text-center text-[12.5px] leading-relaxed text-ink-3">После импорта в Happ появятся локации и профили «ОБХОД» внизу списка — выберите нужную строку и включите соединение большой кнопкой.</p>
 
   <h2>Если подключение не идёт</h2>
   <ul>

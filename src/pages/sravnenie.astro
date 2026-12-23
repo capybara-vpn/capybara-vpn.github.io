@@ -86,7 +86,7 @@ const faqs = [
   summary="Свои интересы мы раскрываем прямо: Capybara в таблице — наш собственный сервис, мы зарабатываем на подписках Capybara, а с остальных сервисов выплат не получаем. К нашей строке применяются те же критерии: свои ограничения мы не вычеркнули. Первые строки таблицы — по тем параметрам, которые обычно и решают выбор."
   faqs={faqs}
 >
-  <div class="table-scroll table-compare" role="region" aria-label="Сравнение VPN-сервисов — таблица прокручивается вбок" tabindex="0">
+  <div class="table-scroll table-compare" role="region" aria-label="Сравнение VPN-сервисов" tabindex="0">
     <table>
       <thead>
         <tr>
@@ -96,93 +96,103 @@ const faqs = [
           <th scope="col">Happ</th>
           <th scope="col">AdGuard VPN</th>
           <th scope="col">Hiro VPN</th>
+          <th scope="col">Mullvad</th>
         </tr>
       </thead>
       <tbody>
         <tr>
           <th scope="row">Продукт</th>
-          <td>Свой сервис: серверы, локации, подписка</td>
-          <td>Управляемый VPN, Free-тариф, self-hosted</td>
-          <td>Только клиент, без серверов и подписки</td>
-          <td>Свой сервис с DNS-защитой и фильтрацией рекламы</td>
-          <td>Свой сервис со своим приложением</td>
+          <td data-col="Capybara">Свой сервис: серверы, локации, подписка</td>
+          <td data-col="Amnezia">Управляемый VPN, Free-тариф, self-hosted</td>
+          <td data-col="Happ">Только клиент, без серверов и подписки</td>
+          <td data-col="AdGuard VPN">Свой сервис с DNS-защитой и фильтрацией рекламы</td>
+          <td data-col="Hiro VPN">Свой сервис со своим приложением</td>
+                  <td data-col="Mullvad">Свой сервис: серверы и подписка</td>
         </tr>
         <tr>
           <th scope="row">Цена за месяц</th>
-          <td><strong>249 ₽ за 30 дней</strong></td>
-          <td>290 ₽ в месяц за 2 года</td>
-          <td>нет, доступ не продаётся</td>
-          <td>$3,99 в месяц за год</td>
-          <td>299 ₽ в месяц</td>
+          <td data-col="Capybara"><strong>249 ₽ за 30 дней</strong></td>
+          <td data-col="Amnezia">290 ₽ в месяц за 2 года</td>
+          <td data-col="Happ">нет, доступ не продаётся</td>
+          <td data-col="AdGuard VPN">$3,99 в месяц за год</td>
+          <td data-col="Hiro VPN">299 ₽ в месяц</td>
+                  <td data-col="Mullvad">€5 в месяц на любом сроке</td>
         </tr>
         <tr>
           <th scope="row">Бесплатно</th>
-          <td><strong>Первый день: 10 ГБ, карта не нужна</strong></td>
-          <td>Free-тариф, но только «важные» сайты</td>
-          <td>нет</td>
-          <td>3 ГБ в месяц на 2 устройства</td>
-          <td>Пробный период 7 дней</td>
+          <td data-col="Capybara"><strong>Первый день: 10 ГБ, карта не нужна</strong></td>
+          <td data-col="Amnezia">Free-тариф, но только «важные» сайты</td>
+          <td data-col="Happ">нет</td>
+          <td data-col="AdGuard VPN">3 ГБ в месяц на 2 устройства</td>
+          <td data-col="Hiro VPN">Пробный период 7 дней</td>
+                  <td data-col="Mullvad">Нет; возврат денег 14 дней</td>
         </tr>
         <tr>
           <th scope="row">Трафик</th>
-          <td>Безлимит</td>
-          <td>Безлимит</td>
-          <td>По чужой подписке</td>
-          <td>Безлимит</td>
-          <td>Безлимит</td>
+          <td data-col="Capybara">Безлимит</td>
+          <td data-col="Amnezia">Безлимит</td>
+          <td data-col="Happ">По чужой подписке</td>
+          <td data-col="AdGuard VPN">Безлимит</td>
+          <td data-col="Hiro VPN">Безлимит</td>
+                  <td data-col="Mullvad">Безлимит</td>
         </tr>
         <tr>
           <th scope="row">Логи</th>
-          <td><strong>Не хранятся, серверы RAM-only</strong></td>
-          <td>Не собирают, RAM-only</td>
-          <td>Не собирает</td>
-          <td>Минимальные служебные</td>
-          <td>Заявляют no-logs</td>
+          <td data-col="Capybara"><strong>Не хранятся, серверы RAM-only</strong></td>
+          <td data-col="Amnezia">Не собирают, RAM-only</td>
+          <td data-col="Happ">Не собирает</td>
+          <td data-col="AdGuard VPN">Минимальные служебные</td>
+          <td data-col="Hiro VPN">Заявляют no-logs</td>
+                  <td data-col="Mullvad">Не собирают активностей</td>
         </tr>
         <tr>
           <th scope="row">Поддержка</th>
-          <td><strong>Живой человек в Telegram</strong></td>
-          <td>Документация и каналы</td>
-          <td>Сообщество</td>
-          <td>Своя поддержка</td>
-          <td>24/7</td>
+          <td data-col="Capybara"><strong>Живой человек в Telegram</strong></td>
+          <td data-col="Amnezia">Документация и каналы</td>
+          <td data-col="Happ">Сообщество</td>
+          <td data-col="AdGuard VPN">Своя поддержка</td>
+          <td data-col="Hiro VPN">24/7</td>
+                  <td data-col="Mullvad">Своя поддержка</td>
         </tr>
         <tr>
           <th scope="row">Устройств</th>
-          <td>1 в базовой цене, слоты докупаются (до 10)</td>
-          <td>7</td>
-          <td>По клиенту</td>
-          <td>До 10</td>
-          <td>3 / 5 / 10</td>
+          <td data-col="Capybara">До 10</td>
+          <td data-col="Amnezia">7</td>
+          <td data-col="Happ">По клиенту</td>
+          <td data-col="AdGuard VPN">До 10</td>
+          <td data-col="Hiro VPN">3 / 5 / 10</td>
+                  <td data-col="Mullvad">5</td>
         </tr>
         <tr>
           <th scope="row">Локации</th>
-          <td>38 локаций, 100+ серверов</td>
-          <td>20 стран</td>
-          <td>Своих нет</td>
-          <td>75+ локаций</td>
-          <td>80–130+ серверов</td>
+          <td data-col="Capybara">38 локаций, 100+ серверов</td>
+          <td data-col="Amnezia">20 стран</td>
+          <td data-col="Happ">Своих нет</td>
+          <td data-col="AdGuard VPN">80+ локаций</td>
+          <td data-col="Hiro VPN">80–130+ серверов</td>
+                  <td data-col="Mullvad">50 стран, 570+ серверов</td>
         </tr>
         <tr>
           <th scope="row">Протокол</th>
-          <td>VLESS Reality; есть запасная VLESS TLS и игровые Hysteria2</td>
-          <td>AmneziaWG, XRay VLESS Reality</td>
-          <td>VLESS, VMess, Trojan</td>
-          <td>Не указан</td>
-          <td>VLESS</td>
+          <td data-col="Capybara">VLESS Reality; есть запасная VLESS TLS и игровые Hysteria2</td>
+          <td data-col="Amnezia">AmneziaWG, XRay VLESS Reality</td>
+          <td data-col="Happ">VLESS, VMess, Trojan</td>
+          <td data-col="AdGuard VPN">Не указан</td>
+          <td data-col="Hiro VPN">VLESS</td>
+                  <td data-col="Mullvad">WireGuard</td>
         </tr>
         <tr>
           <th scope="row">Свой сервер</th>
-          <td>Нет</td>
-          <td>Есть</td>
-          <td>Нет</td>
-          <td>Нет</td>
-          <td>Нет</td>
+          <td data-col="Capybara">Нет</td>
+          <td data-col="Amnezia">Есть</td>
+          <td data-col="Happ">Нет</td>
+          <td data-col="AdGuard VPN">Нет</td>
+          <td data-col="Hiro VPN">Нет</td>
+                  <td data-col="Mullvad">Нет</td>
         </tr>
       </tbody>
     </table>
   </div>
-  <p class="table-hint">Таблица шире экрана — прокручивается вбок, в том числе на телефоне.</p>
 
   <h2>Почему мы рекомендуем Capybara</h2>
   <p>

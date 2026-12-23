@@ -6,9 +6,9 @@ import { site, entryPlanPrice } from '../data/site';
 import { b } from '../lib/url';
 import { lastModifiedDate } from '../lib/dates';
 
-const title = 'Capybara VPN на Windows: настройка на ПК и ноутбуках';
+const title = 'Скачать VPN на Windows: настройка Capybara VPN на ПК за 5 минут';
 const description =
-  'Как подключить Capybara VPN на Windows 10/11: 4 шага, 5 минут, первый день бесплатно. Что делать, если не подключается, и как проверить скорость.';
+  'Как скачать и подключить VPN на Windows 10/11: установить совместимый клиент, добавить ссылку-подписку Capybara VPN, первый день — 10 ГБ бесплатно.';
 const host = new URL(site.siteUrl).hostname;
 const ogImage = '/og/windows.jpg';
 
@@ -35,8 +35,9 @@ const articleLd = {
     { '@type': 'HowToStep', name: 'Сначала установите VPN-клиент', text: 'Установите совместимый VPN-клиент, который импортирует подписку по ссылке, например Happ.' },
     { '@type': 'HowToStep', name: 'Шаг 1. Откройте сайт сервиса', text: `Откройте ${host} в браузере на компьютере.` },
     { '@type': 'HowToStep', name: 'Шаг 2. Выберите, где начать', text: 'Нажмите «Попробовать бесплатно» в браузере или «Открыть в Telegram», если он уже доступен.' },
-    { '@type': 'HowToStep', name: 'Шаг 3. Заберите пробный период', text: 'Первый день бесплатно, карта не нужна: получите ссылку-подписку.' },
-    { '@type': 'HowToStep', name: 'Шаг 4. Включите и проверьте', text: 'Следуйте инструкции, выберите локацию и включите соединение.' },
+    { '@type': 'HowToStep', name: 'Шаг 3. Зарегистрируйтесь', text: 'Зарегистрируйтесь в личном кабинете по e-mail, через Telegram или Яндекс ID — карта не нужна.' },
+    { '@type': 'HowToStep', name: 'Шаг 4. Заберите пробный период', text: 'Активируйте пробную подписку: первый день бесплатно, 10 ГБ, карта не нужна — получите ссылку-подписку.' },
+    { '@type': 'HowToStep', name: 'Шаг 5. Добавьте ссылку в клиент и включите соединение', text: 'Добавьте ссылку-подписку в клиент кнопкой «Добавить подписку» или вручную, выберите локацию и включите соединение.' },
   ],
 };
 const breadcrumbLd = {
@@ -74,7 +75,7 @@ const faqs = [
   canonicalPath={canonicalPath}
   crumbName="Windows"
   eyebrow="Гид · Windows"
-  heading="Capybara VPN на Windows: ПК и ноутбук"
+  heading="Скачать VPN на Windows: ПК и ноутбук за 5 минут"
   lead="Установка один раз — дальше соединение включается в один клик после запуска компьютера."
   guidePath="/windows/"
   articleLd={articleLd}
@@ -83,7 +84,7 @@ const faqs = [
   datePublished="2026-09-29"
   dateModified={modified}
   ogImage={ogImage}
-  summary="На ПК с Windows VPN настраивается один раз: получаете готовую ссылку для VPN-клиента, дальше соединение включается в один клик."
+  summary="Скачать VPN на Windows и настроить Capybara VPN можно за пять минут: установить совместимый клиент, добавить единую ссылку-подписку и включить соединение."
   faqs={faqs}
 >
   <ClientSteps client="совместимый VPN-клиент" />
@@ -117,20 +118,56 @@ const faqs = [
     пути ведут к одной подписке.
   </p>
 
-  <h2>Шаг 3. Заберите пробный период</h2>
+  <h2>Шаг 3. Зарегистрируйтесь</h2>
   <p>
-    Получите ссылку-подписку: первый день бесплатно, вы получаете 10 ГБ
-    трафика на тест, карта не нужна. Это удобный момент, чтобы
+    После нажатия «Попробовать бесплатно» откроется регистрация в личном кабинете.
+    Вход возможен по e-mail, через Telegram или Яндекс ID — карта на этом этапе не нужна.
+  </p>
+  <figure class="not-prose my-5">
+    <img src="/screenshots/windows-service-register.png" alt="Форма регистрации личного кабинета Capybara VPN в браузере" width="525" height="910" loading="lazy" decoding="async" class="mx-auto w-full max-w-[420px] rounded-2xl border border-line" />
+    <figcaption class="mt-2 text-center text-[12.5px] leading-relaxed text-ink-3">Регистрация в личном кабинете: вход возможен по e-mail, через Telegram или Яндекс ID.</figcaption>
+  </figure>
+
+  <h2>Шаг 4. Заберите пробный период</h2>
+  <p>
+    После входа активируйте пробную подписку и получите ссылку-подписку: первый день
+    бесплатно, 10 ГБ трафика на тест, карта не нужна. Это удобный момент, чтобы
     проверить, как VPN работает именно в вашей домашней сети и в вашем
     офисном интернете.
   </p>
+  <figure class="not-prose my-5">
+    <img src="/screenshots/windows-service-trial.png" alt="Карточка пробной подписки Capybara VPN с кнопкой Активировать" width="1100" height="250" loading="lazy" decoding="async" class="w-full rounded-2xl border border-line" />
+    <figcaption class="mt-2 text-[12.5px] leading-relaxed text-ink-3">Карточка пробной подписки: первый день включает 10 ГБ без карты.</figcaption>
+  </figure>
 
-  <h2>Шаг 4. Включите и проверьте</h2>
+  <h2>Шаг 5. Добавьте ссылку в клиент и включите соединение</h2>
   <p>
-    Выберите локацию из 38 и включите соединение. Проверьте на загрузке файла и
-    на видео: скорость может быть заметно выше, чем без VPN. Если локация
-    тормозит — переключитесь на соседнюю, их 38.
+    В Happ есть два способа добавить подписку. <strong>Быстрый:</strong> на странице
+    установки сервиса нажмите «Добавить подписку» — клиент откроется сам, и подписка
+    добавится автоматически. <strong>Вручную:</strong> скопируйте ссылку-подписку из
+    сервиса, откройте Happ, выберите добавление подписки по ссылке и вставьте ссылку
+    целиком, без пробелов в начале и конце.
   </p>
+  <figure class="not-prose my-5">
+    <img src="/screenshots/happ-windows-install.png" alt="Страница установки Capybara VPN для Windows: выбор клиента Happ и кнопка добавления подписки" width="841" height="940" loading="lazy" decoding="async" class="mx-auto w-full max-w-[560px] rounded-2xl border border-line" />
+    <figcaption class="mt-2 text-center text-[12.5px] leading-relaxed text-ink-3">Быстрый способ: на странице установки выберите ваше устройство и клиент Happ, затем нажмите «Добавить подписку».</figcaption>
+  </figure>
+  <figure class="not-prose my-5">
+    <img src="/screenshots/happ-windows-paste-link.png" alt="Диалог Happ Вставить: поле для ссылки-подписки и кнопка Поехали" width="420" height="226" loading="lazy" decoding="async" class="mx-auto w-full max-w-[420px] rounded-2xl border border-line" />
+    <figcaption class="mt-2 text-center text-[12.5px] leading-relaxed text-ink-3">Ручной способ: вставьте ссылку-подписку в поле Happ и нажмите «Поехали». На скриншоте показан учебный адрес вместо настоящей ссылки.</figcaption>
+  </figure>
+  <p>
+    После импорта выберите локацию из <strong>38</strong> и нажмите подключение в Happ.
+    Индикатор в клиенте должен показать активное соединение: «добавленная подписка» и
+    «включённое соединение» — разные вещи, работает только второе. Проверьте на загрузке
+    файла и на видео: скорость может быть заметно выше, чем без VPN. Если локация
+    тормозит — переключитесь на соседнюю, их 38. Полная пошаговая инструкция с загрузками
+    клиента: <a href={`${b}/happ/`}>гайд по Happ</a>.
+  </p>
+  <figure class="not-prose my-5">
+    <img src="/screenshots/happ-windows-location.png" alt="Список локаций Capybara VPN в Happ на Windows: Польша, Нидерланды, Финляндия, США и другие страны" width="870" height="1057" loading="lazy" decoding="async" class="mx-auto w-full max-w-[560px] rounded-2xl border border-line" />
+    <figcaption class="mt-2 text-[12.5px] leading-relaxed text-ink-3">После импорта ссылки в Happ появится список локаций; выберите нужную страну и включите соединение кнопкой питания справа.</figcaption>
+  </figure>
 
   <h2>Если подключение не идёт</h2>
   <ul>
