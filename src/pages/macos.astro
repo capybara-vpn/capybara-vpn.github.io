@@ -35,8 +35,9 @@ const articleLd = {
     { '@type': 'HowToStep', name: 'Сначала установите VPN-клиент', text: 'Установите клиент, который умеет добавлять подписку по ссылке, например Happ или Streisand.' },
     { '@type': 'HowToStep', name: 'Шаг 1. Откройте сайт сервиса', text: `Откройте ${host} в Safari.` },
     { '@type': 'HowToStep', name: 'Шаг 2. Выберите, где начать', text: 'Нажмите «Попробовать бесплатно» в браузере или «Открыть в Telegram», если он уже доступен.' },
-    { '@type': 'HowToStep', name: 'Шаг 3. Заберите пробный период', text: 'Первый день бесплатно, карта не нужна: получите ссылку-подписку.' },
-    { '@type': 'HowToStep', name: 'Шаг 4. Включите и проверьте', text: 'Следуйте инструкции, выберите локацию и включите соединение.' },
+    { '@type': 'HowToStep', name: 'Шаг 3. Зарегистрируйтесь', text: 'Зарегистрируйтесь в личном кабинете по e-mail, через Telegram или Яндекс ID — карта не нужна.' },
+    { '@type': 'HowToStep', name: 'Шаг 4. Заберите пробный период', text: 'Активируйте пробную подписку: первый день бесплатно, 10 ГБ, карта не нужна — получите ссылку-подписку.' },
+    { '@type': 'HowToStep', name: 'Шаг 5. Добавьте ссылку в клиент и включите соединение', text: 'Добавьте ссылку-подписку в клиент кнопкой «Добавить подписку» или вручную, выберите локацию и включите соединение.' },
   ],
 };
 const breadcrumbLd = {
@@ -118,19 +119,55 @@ const faqs = [
     браузере, а продолжить в Telegram.
   </p>
 
-  <h2>Шаг 3. Заберите пробный период</h2>
+  <h2>Шаг 3. Зарегистрируйтесь</h2>
   <p>
-    Получите ссылку-подписку: первый день бесплатно, вы получаете 10 ГБ
-    трафика на тест, карта не нужна. Проверять сервис удобно на
+    После нажатия «Попробовать бесплатно» откроется регистрация в личном кабинете.
+    Вход возможен по e-mail, через Telegram или Яндекс ID — карта на этом этапе не нужна.
+    Кабинет в браузере на Mac выглядит точно так же, как на других платформах.
+  </p>
+  <div class="not-prose my-5 flex flex-wrap justify-center gap-3">
+    <a href={site.browserUrl} target="_blank" rel="noopener noreferrer sponsored nofollow" class="btn btn-primary px-6 py-3 text-[15px]" data-cta data-placement="guide" data-destination="browser">Попробовать бесплатно</a>
+    <a href={site.telegramUrl} target="_blank" rel="noopener noreferrer sponsored nofollow" class="btn btn-ghost px-6 py-3 text-[15px]" data-cta data-placement="guide" data-destination="telegram">Открыть в Telegram</a>
+  </div>
+  <figure class="not-prose my-5">
+    <img src="/screenshots/windows-service-register.png" alt="Форма регистрации личного кабинета Capybara VPN в браузере на Mac" width="525" height="910" loading="lazy" decoding="async" class="mx-auto w-full max-w-[420px] rounded-2xl border border-line" />
+    <figcaption class="mt-2 text-center text-[12.5px] leading-relaxed text-ink-3">Регистрация в личном кабинете: вход возможен по e-mail, через Telegram или Яндекс ID.</figcaption>
+  </figure>
+
+  <h2>Шаг 4. Заберите пробный период</h2>
+  <p>
+    После входа активируйте пробную подписку и получите ссылку-подписку: первый день
+    бесплатно, 10 ГБ трафика на тест, карта не нужна. Проверять сервис удобно на
     рабочем интернете: загрузите файл и сравните скорость с привычной.
   </p>
+  <figure class="not-prose my-5">
+    <img src="/screenshots/windows-service-trial.png" alt="Карточка пробной подписки Capybara VPN с кнопкой Активировать" width="1100" height="250" loading="lazy" decoding="async" class="w-full rounded-2xl border border-line" />
+    <figcaption class="mt-2 text-[12.5px] leading-relaxed text-ink-3">Карточка пробной подписки: первый день включает 10 ГБ без карты.</figcaption>
+  </figure>
 
-  <h2>Шаг 4. Включите и проверьте</h2>
+  <h2>Шаг 5. Добавьте ссылку в клиент и включите соединение</h2>
   <p>
-    Выберите локацию из 38 и включите соединение. Откройте видео или загрузите
-    файл. Если конкретная локация ведёт себя вяло, переключитесь на соседнюю —
-    скорость зависит от канала и нагрузки, а не от самого сервиса.
+    Покажем на примере Happ — интерфейс настольной версии одинаков на разных ОС. Есть два
+    способа добавить подписку. <strong>Быстрый:</strong> на странице установки сервиса
+    нажмите «Добавить подписку» — клиент откроется сам, и подписка добавится автоматически.
+    <strong>Вручную:</strong> скопируйте ссылку-подписку из сервиса, откройте Happ,
+    выберите добавление подписки по ссылке и вставьте ссылку целиком, без пробелов
+    в начале и конце.
   </p>
+  <figure class="not-prose my-5">
+    <img src="/screenshots/happ-windows-paste-link.png" alt="Диалог Happ Вставить: поле для ссылки-подписки и кнопка Поехали" width="420" height="226" loading="lazy" decoding="async" class="mx-auto w-full max-w-[420px] rounded-2xl border border-line" />
+    <figcaption class="mt-2 text-center text-[12.5px] leading-relaxed text-ink-3">Ручной способ: вставьте ссылку-подписку в поле Happ и нажмите «Поехали». На скриншоте показан учебный адрес вместо настоящей ссылки.</figcaption>
+  </figure>
+  <p>
+    После импорта выберите локацию из <strong>38</strong> и включите соединение.
+    Откройте видео или загрузите файл. Если конкретная локация ведёт себя вяло,
+    переключитесь на соседнюю — скорость зависит от канала и нагрузки, а не от
+    самого сервиса.
+  </p>
+  <figure class="not-prose my-5">
+    <img src="/screenshots/happ-windows-location.png" alt="Список локаций Capybara VPN в Happ на компьютере: Польша, Нидерланды, Финляндия, США и другие страны" width="870" height="1057" loading="lazy" decoding="async" class="mx-auto w-full max-w-[560px] rounded-2xl border border-line" />
+    <figcaption class="mt-2 text-[12.5px] leading-relaxed text-ink-3">После импорта ссылки в Happ появится список локаций; выберите нужную страну и включите соединение.</figcaption>
+  </figure>
 
   <h2>Если подключение не идёт</h2>
   <ul>
