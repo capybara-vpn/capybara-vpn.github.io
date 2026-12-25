@@ -82,13 +82,6 @@ export const guides: Guide[] = [
     related: ['/ios/', '/android/', '/windows/', '/probny-den/'],
   },
   {
-    href: '/amnezia/',
-    title: 'Amnezia VPN скачать',
-    note: 'клиент для своих серверов: установка и настройка',
-    group: 'установка',
-    related: ['/capybara-vs-amnezia/', '/sravnenie/', '/kak-vybrat-vpn/', '/probny-den/'],
-  },
-  {
     href: '/vpn-dlya-telegram/',
     title: 'VPN для Telegram',
     note: 'как открыть мессенджер через туннель',
