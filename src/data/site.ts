@@ -7,7 +7,7 @@ export const TELEGRAM_URL =
   'https://t.me/capybaravpnbot?start=partner_p1_RR66EINZM499Lk-RNN4';
 
 export const BROWSER_URL =
-  'https://capybara.black/partner/p1_RR66EINZM499Lk-RNN4';
+  'https://capybara.direct/partner/p1_RR66EINZM499Lk-RNN4';
 
 // Clean public contacts (without partner tracking parameters).
 export const SUPPORT_URL = 'https://t.me/capybara_support';
