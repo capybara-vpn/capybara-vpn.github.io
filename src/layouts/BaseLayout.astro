@@ -78,10 +78,11 @@ const priceValidUntil = new Date(Date.now() + 365 * 24 * 60 * 60 * 1000)
 // shippingDetails, hasMerchantReturnPolicy). The subscription is a digital
 // service delivered instantly, and the stated refund rule (see /refund/) is
 // "before actual use" — a finite window that closes once traffic flows.
-const offerValidFrom = new Date().toISOString().slice(0, 10);
+const offerValidFrom = new Date().toISOString().replace(/\.\d{3}Z$/, 'Z');
 const offerShippingDetails = {
   '@type': 'OfferShippingDetails',
   shippingType: 'https://schema.org/DeliveryModeOwnFleet',
+  shippingRate: { '@type': 'MonetaryAmount', value: 0, currency: 'RUB' },
   shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'RU' },
   deliveryTime: {
     '@type': 'ShippingDeliveryTime',
@@ -92,7 +93,7 @@ const offerShippingDetails = {
 const offerReturnPolicy = {
   '@type': 'MerchantReturnPolicy',
   applicableCountry: 'RU',
-  returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteWindow',
+  returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
   merchantReturnDays: 0,
   returnFees: 'https://schema.org/FreeReturn',
 };
