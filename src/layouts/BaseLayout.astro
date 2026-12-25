@@ -74,6 +74,29 @@ const priceValidUntil = new Date(Date.now() + 365 * 24 * 60 * 60 * 1000)
   .toISOString()
   .slice(0, 10);
 
+// Merchant-listing enrichment for Offer snippets (GSC: missing validFrom,
+// shippingDetails, hasMerchantReturnPolicy). The subscription is a digital
+// service delivered instantly, and the stated refund rule (see /refund/) is
+// "before actual use" — a finite window that closes once traffic flows.
+const offerValidFrom = new Date().toISOString().slice(0, 10);
+const offerShippingDetails = {
+  '@type': 'OfferShippingDetails',
+  shippingType: 'https://schema.org/DeliveryModeOwnFleet',
+  shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'RU' },
+  deliveryTime: {
+    '@type': 'ShippingDeliveryTime',
+    handlingTime: { '@type': 'QuantitativeValue', minValue: 0, maxValue: 0, unitCode: 'DAY' },
+    transitTime: { '@type': 'QuantitativeValue', minValue: 0, maxValue: 0, unitCode: 'DAY' },
+  },
+};
+const offerReturnPolicy = {
+  '@type': 'MerchantReturnPolicy',
+  applicableCountry: 'RU',
+  returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteWindow',
+  merchantReturnDays: 0,
+  returnFees: 'https://schema.org/FreeReturn',
+};
+
 const jsonLdAll = [
   {
     '@context': 'https://schema.org',
@@ -135,6 +158,9 @@ const jsonLdAll = [
               price: `${p.price}`,
               priceCurrency: 'RUB',
               priceValidUntil,
+              validFrom: offerValidFrom,
+              shippingDetails: offerShippingDetails,
+              hasMerchantReturnPolicy: offerReturnPolicy,
               availability: 'https://schema.org/InStock',
               // Purchase happens off-site, but the markup keeps pointing at
               // this domain's own pricing page — external partner links are
@@ -179,6 +205,9 @@ const jsonLdAll = [
           price: `${p.price}`,
           priceCurrency: 'RUB',
           priceValidUntil,
+          validFrom: offerValidFrom,
+          shippingDetails: offerShippingDetails,
+          hasMerchantReturnPolicy: offerReturnPolicy,
           availability: 'https://schema.org/InStock',
           itemCondition: 'https://schema.org/NewCondition',
           url: `${site.siteUrl}/tarify/`,
