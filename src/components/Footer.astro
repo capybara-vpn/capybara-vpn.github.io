@@ -4,7 +4,10 @@ import { guides } from '../data/guides';
 import Icon from './Icon.astro';
 import Logo from './Logo.astro';
 
-const year = new Date().getFullYear();
+// Footer year follows Moscow time: computed at build, then refreshed on the
+// client (the inline script below) so it rolls over at midnight MSK even
+// between deploys.
+const year = new Intl.DateTimeFormat('ru-RU', { timeZone: 'Europe/Moscow', year: 'numeric' }).format(new Date());
 import { withBase } from '../lib/url';
 
 /** Columns of the footer navigation. */
@@ -137,7 +140,7 @@ const groupKeys = Object.keys(GROUPS) as Group[];
 
   <div class="border-t border-line">
     <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-5 text-[12.5px] text-ink-3 sm:px-6">
-      <p>© {year} Capybara VPN. Все права защищены.</p>
+      <p>© <span id="footer-year">{year}</span> Capybara VPN. Все права защищены.</p>
       {/* Legal links live next to the copyright — audit 2026-11-11: the site
           collects analytics consent, so policy/terms/contacts must be
           reachable from every page. */}
@@ -154,6 +157,12 @@ const groupKeys = Object.keys(GROUPS) as Group[];
       </div>
     </div>
   </div>
+  <script is:inline>
+    document.getElementById('footer-year').textContent = new Intl.DateTimeFormat('ru-RU', {
+      timeZone: 'Europe/Moscow',
+      year: 'numeric',
+    }).format(new Date());
+  </script>
   <!-- spacer so mobile sticky bar never covers footer content -->
   <div class="footer-spacer h-[calc(76px+env(safe-area-inset-bottom))] md:hidden" aria-hidden="true"></div>
 </footer>
