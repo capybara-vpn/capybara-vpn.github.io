@@ -29,11 +29,10 @@ import { b } from '../lib/url';
     <p class="eyebrow mt-2">Ошибка</p>
     <h1 class="display mt-4 text-3xl text-ink sm:text-4xl">Такой страницы нет</h1>
     <p class="lead mt-4">Зато есть быстрый VPN от 249 ₽. Вернёмся к главному?</p>
-    <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-      <a href={`${b}/`} class="btn btn-primary px-6 py-3.5">На главную</a>
+    <div class="mt-8 flex w-full flex-col items-center gap-3 sm:w-auto sm:flex-row sm:justify-center">
       <a
         href={site.browserUrl}
-        class="btn btn-ghost px-6 py-3.5"
+        class="btn btn-primary w-full max-w-[320px] justify-center whitespace-nowrap px-6 py-3.5 sm:w-auto sm:min-w-[210px]"
         target="_blank"
         rel="noopener noreferrer sponsored nofollow"
         data-cta
@@ -44,7 +43,7 @@ import { b } from '../lib/url';
       </a>
       <a
         href={site.telegramUrl}
-        class="btn btn-ghost px-6 py-3.5"
+        class="btn btn-ghost w-full max-w-[320px] justify-center whitespace-nowrap px-6 py-3.5 sm:w-auto sm:min-w-[210px]"
         target="_blank"
         rel="noopener noreferrer sponsored nofollow"
         data-cta
@@ -53,6 +52,7 @@ import { b } from '../lib/url';
       >
         Открыть в Telegram
       </a>
+      <a href={`${b}/`} class="btn btn-ghost w-full max-w-[320px] justify-center whitespace-nowrap px-6 py-3.5 sm:w-auto sm:min-w-[210px]">На главную</a>
     </div>
   </main>
   </div>
