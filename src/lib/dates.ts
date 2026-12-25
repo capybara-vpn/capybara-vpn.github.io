@@ -104,14 +104,18 @@ export function lastCommitISO(file: string): string {
 }
 
 /**
- * Full ISO timestamp of the last change that affects a page: its own source
- * plus every local layout/component/data module it imports (so a price change
- * in site.ts or a shared component updates dateModified and sitemap lastmod).
+ * Full ISO timestamp of the last content change that affects a page: its own
+ * source plus content dependencies in src/data and src/lib (so a price change
+ * in site.ts updates dateModified and sitemap lastmod). Presentation-only
+ * modules (components, layouts, styles, scripts) are excluded — a CSS or
+ * chrome tweak must not stamp every page as freshly updated.
  */
 export function lastModifiedISO(canonicalPath: string): string {
   const file = pageSource(canonicalPath);
   if (!file) return new Date().toISOString();
-  const deps = [...collectDependencies(file)];
+  const isContent = (f: string) =>
+    f === file || f.includes(`${path.sep}src${path.sep}data${path.sep}`) || f.includes(`${path.sep}src${path.sep}lib${path.sep}`);
+  const deps = [...collectDependencies(file)].filter(isContent);
   const dates = deps
     .map((f) => lastCommitISO(f))
     .filter(Boolean)
