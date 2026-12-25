@@ -84,7 +84,6 @@ const LLMS_PAGES = [
   ['vpn-dlya-windows-11/index.html', 'VPN на Windows 11'],
   ['happ/index.html', 'Capybara VPN в Happ'],
   ['skachat/index.html', 'Скачать VPN'],
-  ['amnezia/index.html', 'Amnezia VPN скачать'],
   ['vpn-dlya-telegram/index.html', 'VPN для Telegram'],
   ['capybara-vs-amnezia/index.html', 'Capybara vs Amnezia'],
   ['belye-spiski-yota/index.html', 'Белые списки Yota'],
