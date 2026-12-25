@@ -74,6 +74,21 @@ export const guides: Guide[] = [
     related: ['/probny-den/', '/android/', '/ios/', '/ne-rabotaet/'],
   },
   {
+    href: '/skachat/',
+    title: 'Скачать VPN',
+    note: 'на телефон и компьютер: выбрать платформу, бесплатный день',
+    short: 'Скачать VPN',
+    group: 'установка',
+    related: ['/ios/', '/android/', '/windows/', '/probny-den/'],
+  },
+  {
+    href: '/amnezia/',
+    title: 'Amnezia VPN скачать',
+    note: 'клиент для своих серверов: установка и настройка',
+    group: 'установка',
+    related: ['/capybara-vs-amnezia/', '/sravnenie/', '/kak-vybrat-vpn/', '/probny-den/'],
+  },
+  {
     href: '/vpn-dlya-telegram/',
     title: 'VPN для Telegram',
     note: 'как открыть мессенджер через туннель',
@@ -184,7 +199,7 @@ export const guides: Guide[] = [
     note: 'iPhone и iPad',
     short: 'iOS',
     group: 'установка',
-    related: ['/android/', '/kak-vklyuchit-vpn-na-telefone/', '/probny-den/', '/telegram-ili-brauzer/'],
+    related: ['/android/', '/kak-vklyuchit-vpn-na-telefone/', '/probny-den/', '/skachat/'],
   },
   {
     href: '/android/',
@@ -192,7 +207,7 @@ export const guides: Guide[] = [
     note: 'смартфоны и планшеты',
     short: 'Android',
     group: 'установка',
-    related: ['/ios/', '/kak-vklyuchit-vpn-na-telefone/', '/probny-den/', '/telegram-ili-brauzer/'],
+    related: ['/ios/', '/kak-vklyuchit-vpn-na-telefone/', '/probny-den/', '/skachat/'],
   },
   {
     href: '/windows/',
@@ -200,7 +215,7 @@ export const guides: Guide[] = [
     note: 'ПК и ноутбуки',
     short: 'Windows',
     group: 'установка',
-    related: ['/linux/', '/macos/', '/vpn-dlya-windows-11/', '/chto-takoe-vpn/'],
+    related: ['/linux/', '/macos/', '/vpn-dlya-windows-11/', '/skachat/'],
   },
   {
     href: '/macos/',

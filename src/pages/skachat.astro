@@ -1,0 +1,146 @@
+---
+import GuideLayout from '../layouts/GuideLayout.astro';
+import { site, entryPlanPrice } from '../data/site';
+import { b } from '../lib/url';
+import { lastModifiedDate } from '../lib/dates';
+
+const title = 'Скачать VPN бесплатно: на телефон и ПК за 5 минут';
+const description =
+  'Скачать VPN бесплатно на тест: первый день Capybara VPN без карты (10 ГБ). Одна ссылка-подписка для iPhone, Android, Windows, macOS и Linux — подключение за 5 минут.';
+const ogImage = '/og/skachat.jpg';
+
+const canonicalPath = '/skachat/';
+// Дата последней правки — из git, чтобы «Обновлено» всегда было правдой.
+const modified = lastModifiedDate(canonicalPath);
+
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: title,
+  description: description,
+  inLanguage: 'ru',
+  publisher: { '@type': 'Organization', name: 'Capybara VPN', url: site.siteUrl,
+    logo: { '@type': 'ImageObject', url: `${site.siteUrl}/logo-320.png` } },
+  author: { '@type': 'Organization', name: 'Capybara VPN', url: site.siteUrl },
+  image: `${site.siteUrl}${ogImage}`,
+  mainEntityOfPage: `${site.siteUrl}/skachat/`,
+  datePublished: '2026-12-26',
+  dateModified: modified,
+  totalTime: 'PT5M',
+  estimatedCost: { '@type': 'MonetaryAmount', currency: 'RUB', value: String(entryPlanPrice) },
+  step: [
+    { '@type': 'HowToStep', name: 'Сначала выберите устройство', text: 'От инструкции под вашу операционную систему зависит, какой клиент скачивать: iOS, Android, Windows, macOS, Linux, TV или роутер.' },
+    { '@type': 'HowToStep', name: 'Шаг 1. Установите клиент под вашу платформу', text: 'Скачайте совместимый VPN-клиент из официального источника, например Happ: он добавляет подписку по ссылке.' },
+    { '@type': 'HowToStep', name: 'Шаг 2. Заберите бесплатный день', text: 'Первый день Capybara VPN бесплатно: 10 ГБ без привязки карты. Сервис выдаст единую ссылку-подписку.' },
+    { '@type': 'HowToStep', name: 'Шаг 3. Добавьте ссылку и включите соединение', text: 'Вставьте ссылку-подписку в клиент, выберите локацию из 38 и включите соединение большой кнопкой.' },
+  ],
+};
+const breadcrumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Главная', item: `${site.siteUrl}/` },
+    { '@type': 'ListItem', position: 2, name: 'Скачать VPN', item: `${site.siteUrl}/skachat/` },
+  ],
+};
+
+const faqs = [
+  {
+    q: 'Скачать VPN бесплатно — это правда бесплатно?',
+    a: 'Первый день Capybara VPN бесплатный: 10 ГБ трафика без привязки карты, чтобы проверить сервис до покупки. Дальше действуют обычные тарифы от 249 ₽ за 30 дней.',
+  },
+  {
+    q: 'Что именно нужно скачать: программу или файл конфигурации?',
+    a: 'Программу-клиент под вашу платформу (например, Happ) — из официального источника. Конфиги и настройки вручную вводить не нужно: сервис выдаёт одну готовую ссылку-подписку, она вставляется в клиент целиком.',
+  },
+  {
+    q: 'Одна ссылка работает на телефоне и компьютере?',
+    a: 'Ссылка одна для всех устройств, но тариф рассчитан на одно устройство одновременно. Нужно одновременно на телефоне и ПК — докупите слоты в сервисе (всего до 10) или настройте VPN на роутере для всей домашней сети.',
+  },
+  {
+    q: 'Не знаю, что скачать под мою систему, где посмотреть?',
+    a: 'Выберите вашу платформу вверху этой страницы: у каждой своя короткая инструкция — откуда скачать клиент, как добавить ссылку и включить соединение.',
+  },
+];
+---
+
+<GuideLayout
+  title={title}
+  description={description}
+  canonicalPath={canonicalPath}
+  crumbName="Скачать VPN"
+  eyebrow="Гид · Скачать VPN"
+  heading="Скачать VPN: бесплатно, на телефон и компьютер, за 5 минут"
+  lead="Скачивать отдельно под каждое устройство не нужно: сервис выдаёт одну ссылку-подписку, а клиент под вашу операционную систему ставите один раз из официального источника."
+  guidePath="/skachat/"
+  articleLd={articleLd}
+  breadcrumbLd={breadcrumbLd}
+  articleSection="Инструкции"
+  datePublished="2026-12-26"
+  dateModified={modified}
+  ogImage={ogImage}
+  summary="Скачать VPN можно бесплатно на тест: первый день Capybara VPN — 10 ГБ без карты; одна ссылка-подписка работает на iOS, Android, Windows, macOS, Linux, TV и роутере."
+  faqs={faqs}
+>
+  <h2>Сначала выберите устройство</h2>
+  <ul>
+    <li><strong><a href={`${b}/ios/`}>iPhone и iPad (iOS)</a></strong> — клиент из App Store (RU, Global или TestFlight), ссылка добавляется кнопкой «Добавить подписку».</li>
+    <li><strong><a href={`${b}/android/`}>Android</a></strong> — клиент из Google Play или APK с официального GitHub, если магазин недоступен.</li>
+    <li><strong><a href={`${b}/windows/`}>Windows на ПК и ноутбуке</a></strong> — настольная сборка клиента, установка занимает минуту.</li>
+    <li><strong><a href={`${b}/macos/`}>macOS</a></strong> — та же схема на MacBook, iMac и Mac mini, независимо от процессора.</li>
+    <li><strong><a href={`${b}/linux/`}>Linux</a></strong> — сборка под ваш дистрибутив из официального источника клиента.</li>
+    <li><strong><a href={`${b}/tv/`}>TV</a> и <a href={`${b}/router/`}>роутер</a></strong> — для телевизора и всей домашней сети без настройки каждого устройства.</li>
+  </ul>
+
+  <h2>Шаг 1. Установите клиент под вашу платформу</h2>
+  <p>
+    Соединение держит отдельная программа на устройстве — VPN-клиент. В примерах на этом
+    сайте используем <strong><a href={`${b}/happ/`}>Happ</a></strong>: он добавляет подписку
+    по ссылке. Все официальные ссылки загрузки по платформам собраны на странице Happ —
+    берите клиент только оттуда или с официального сайта разработчика, не со случайных
+    сайтов: установщик получит доступ к вашему трафику.
+  </p>
+
+  <h2>Шаг 2. Заберите бесплатный день</h2>
+  <p>
+    Откройте Capybara VPN в браузере (в России это основной вход)
+    или в Telegram, если мессенджер уже открывается, зарегистрируйтесь по e-mail,
+    через Telegram или Яндекс ID и активируйте пробную подписку:
+    <strong>первый день бесплатно, 10 ГБ, карта не нужна</strong>. Сервис выдаст единую
+    готовую ссылку-подписку для выбранного клиента.
+  </p>
+  <div class="not-prose my-5 flex flex-wrap justify-center gap-3">
+    <a href={site.browserUrl} target="_blank" rel="noopener noreferrer sponsored nofollow" class="btn btn-primary px-6 py-3 text-[15px]" data-cta data-placement="guide" data-destination="browser">Попробовать бесплатно</a>
+    <a href={site.telegramUrl} target="_blank" rel="noopener noreferrer sponsored nofollow" class="btn btn-ghost px-6 py-3 text-[15px]" data-cta data-placement="guide" data-destination="telegram">Открыть в Telegram</a>
+  </div>
+
+  <h2>Шаг 3. Добавьте ссылку и включите соединение</h2>
+  <p>
+    Два способа. <strong>Быстрый:</strong> на странице установки сервиса нажмите
+    «Добавить подписку» — клиент откроется сам. <strong>Вручную:</strong> скопируйте
+    ссылку из сервиса и вставьте её в клиент целиком. Затем выберите локацию из
+    <strong>38</strong> и включите соединение: туннель считается включённым, только когда
+    кнопка подключения активна, а не просто добавлена подписка.
+  </p>
+
+  <h2>Какой VPN скачать: короткий чек-лист</h2>
+  <ul>
+    <li><strong>Протокол VLESS</strong> — основной транспорт Capybara VPN, с запасными вариантами для разных сетей.</li>
+    <li><strong>Проходит белые списки</strong> — соединение держится и в режимах ограничений мобильного интернета.</li>
+    <li><strong>Безлимитный трафик</strong> на всех тарифах; бесплатный день — для проверки, а не как замена подписке.</li>
+    <li><strong>Без собирания истории</strong> — сервис заявляет работу без журналов просмотров, IP-адресов и DNS-запросов, серверы на RAM.</li>
+    <li><strong>Поддержка живыми людьми</strong> в Telegram, если подключение не встанет с первого раза.</li>
+  </ul>
+  <p>
+    Подробно критерии разобраны в гиде <a href={`${b}/kak-vybrat-vpn/`}>«Как выбрать VPN»</a>,
+    а с цифрами конкурентов сервис сравнен на странице
+    <a href={`${b}/sravnenie/`}>«Сравнение VPN-сервисов»</a>.
+  </p>
+
+  <h2>Если скачивание или подключение не идёт</h2>
+  <p>
+    Не паникуйте и не качайте «лечебные» сборки со случайных сайтов. Проверьте по шагам
+    из гида <a href={`${b}/ne-rabotaet/`}>«VPN не работает: причины и решения»</a> —
+    большинство проблем решается сменой локации или переподключением.
+  </p>
+</GuideLayout>
