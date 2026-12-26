@@ -59,6 +59,26 @@ function collectDependencies(file: string, seen = new Set<string>()): Set<string
 
 const dateCache = new Map<string, string>();
 
+const LASTMOD_MAP_PATH = path.join(ROOT, 'src', 'data', 'lastmod-map.json');
+
+export interface LastmodEntry {
+  hash: string;
+  date: string;
+}
+
+/** Committed content-hash -> last-modified map, maintained at build time. */
+export function readLastmodMap(): Record<string, LastmodEntry> {
+  try {
+    if (!existsSync(LASTMOD_MAP_PATH)) return {};
+    const parsed = JSON.parse(readFileSync(LASTMOD_MAP_PATH, 'utf8'));
+    return parsed && typeof parsed === 'object' ? (parsed as Record<string, LastmodEntry>) : {};
+  } catch {
+    return {};
+  }
+}
+
+export { LASTMOD_MAP_PATH };
+
 /**
  * ISO timestamp of the last real change for a source file.
  * Uncommitted files use their mtime so local preview (and a fresh commit)
@@ -111,6 +131,8 @@ export function lastCommitISO(file: string): string {
  * chrome tweak must not stamp every page as freshly updated.
  */
 export function lastModifiedISO(canonicalPath: string): string {
+  const mapped = readLastmodMap()[canonicalPath];
+  if (mapped?.date) return mapped.date;
   const file = pageSource(canonicalPath);
   if (!file) return new Date().toISOString();
   const isContent = (f: string) =>

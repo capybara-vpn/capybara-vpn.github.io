@@ -1,7 +1,14 @@
 import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
-import { lastModifiedISO, pageSource } from './src/lib/dates.ts';
+import {
+  formatRuDate,
+  LASTMOD_MAP_PATH,
+  lastCommitISO,
+  lastModifiedISO,
+  pageSource,
+  readLastmodMap,
+} from './src/lib/dates.ts';
 import { facts, plans } from './src/data/site.ts';
 import { extractSearchEntry, htmlToMarkdown } from './src/lib/html-content.ts';
 
@@ -149,6 +156,99 @@ function llmsFullPlugin() {
 }
 
 /**
+ * Content-hash lastmod: date changes only when a page's rendered <main>
+ * changes, not when shared header/footer/styles are touched. The map lives in
+ * src/data/lastmod-map.json and is committed after the first build.
+ */
+function contentHashLastmodPlugin() {
+  return {
+    name: 'content-hash-lastmod',
+    hooks: {
+      'astro:build:done': async ({ dir, logger }) => {
+        const { readFile, writeFile, readdir } = await import('node:fs/promises');
+        const path = await import('node:path');
+        const { fileURLToPath } = await import('node:url');
+        const { createHash } = await import('node:crypto');
+        const outDir = fileURLToPath(dir);
+        const oldMap = readLastmodMap();
+        const nextMap = { ...oldMap };
+        const seen = new Set();
+        let changed = false;
+        const now = new Date().toISOString();
+
+        const walk = async (d) => {
+          const result = [];
+          for (const entry of await readdir(d, { withFileTypes: true })) {
+            const p = path.join(d, entry.name);
+            if (entry.isDirectory()) result.push(...(await walk(p)));
+            else if (entry.name === 'index.html') result.push(p);
+          }
+          return result;
+        };
+
+        const files = await walk(outDir);
+        for (const file of files) {
+          const rel = path.relative(outDir, file).replace(/\\/g, '/');
+          if (rel.startsWith('go/') || rel.startsWith('404/')) continue;
+          const url = rel === 'index.html' ? '/' : '/' + rel.replace(/index\.html$/, '');
+          seen.add(url);
+          const html = await readFile(file, 'utf8');
+          const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i);
+          if (!main) continue;
+          const entry = oldMap[url];
+          const source = pageSource(url);
+          const renderedIso = entry?.date || lastModifiedISO(url);
+          const renderedDay = renderedIso.slice(0, 10);
+          const normalizedMain = main[1]
+            .replace(/<script\b[\s\S]*?<\/script>/gi, '')
+            .replace(/<time\b[^>]*>[\s\S]*?<\/time>/gi, '<time></time>')
+            .replace(/\sdata-astro-cid-[a-z0-9]+(?:="[^"]*")?/gi, '');
+          const hash = createHash('sha1').update(normalizedMain).digest('hex');
+          let date;
+          if (entry && entry.hash === hash && entry.date) {
+            date = entry.date;
+          } else if (!entry) {
+            // First run: seed from the page's own source commit, not from shared files.
+            date = source ? lastCommitISO(source) : now;
+          } else {
+            date = now;
+          }
+          if (!entry || entry.hash !== hash || entry.date !== date) {
+            nextMap[url] = { hash, date };
+            changed = true;
+          }
+          const newDay = date.slice(0, 10);
+          const oldDay = renderedDay;
+          if (newDay !== oldDay) {
+            const updated = html
+              .replace(/"dateModified":"[^"]*"/g, `"dateModified":"${newDay}"`)
+              .replace(/(property="article:modified_time" content=")[^"]*(")/g, `$1${newDay}$2`)
+              .replace(/<time\b[^>]*>[\s\S]*?<\/time>/gi, `<time datetime="${newDay}">${formatRuDate(newDay)}</time>`);
+            if (updated !== html) await writeFile(file, updated, 'utf8');
+          }
+        }
+
+        for (const key of Object.keys(nextMap)) {
+          if (!seen.has(key)) {
+            delete nextMap[key];
+            changed = true;
+          }
+        }
+        if (changed) {
+          const sorted = Object.fromEntries(
+            Object.keys(nextMap)
+              .sort()
+              .map((k) => [k, nextMap[k]])
+          );
+          await writeFile(LASTMOD_MAP_PATH, JSON.stringify(sorted, null, 2) + '\n', 'utf8');
+          logger.info(`lastmod-map: ${Object.keys(sorted).length} страниц`);
+        }
+      },
+    },
+  };
+}
+
+/**
  * Build the client search index from the rendered pages (not .astro source),
  * so dynamic facts/lists are present and no template code leaks into snippets.
  */
@@ -204,6 +304,7 @@ export default defineConfig({
     inlineStylesheets: 'auto',
   },
   integrations: [
+    contentHashLastmodPlugin(),
     sitemap({
       // Text endpoints are not pages, /404 must never be indexed — keep them out.
       filter: (page) =>

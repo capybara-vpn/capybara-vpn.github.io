@@ -77,7 +77,7 @@ const faqs = [
   <p>
     Это сводная страница ключевых фактов о Capybara VPN: числа собраны здесь,
     чтобы их не приходилось искать по сайту. Дата последней правки —
-    <strong>{new Date(modified).toLocaleDateString('ru-RU')}</strong>;
+    <strong><time datetime={modified}>{new Date(modified).toLocaleDateString('ru-RU')}</time></strong>;
     цены и юридические условия — на страницах
     <a href={`${b}/tarify/`}>«Тарифы подробно»</a> и
     <a href={`${b}/oferta/`}>«Условия оказания услуг»</a>.
