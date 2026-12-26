@@ -23,7 +23,7 @@ const articleLd = {
   author: { '@type': 'Organization', name: 'Capybara VPN', url: site.siteUrl },
   image: `${site.siteUrl}${ogImage}`,
   mainEntityOfPage: `${site.siteUrl}/happ-podpiska/`,
-  datePublished: '2026-12-27',
+  datePublished: '2026-12-26',
   dateModified: modified,
 };
 const breadcrumbLd = {
@@ -75,7 +75,7 @@ const faqs = [
   articleLd={articleLd}
   breadcrumbLd={breadcrumbLd}
   articleSection="Инструкции"
-  datePublished="2026-12-27"
+  datePublished="2026-12-26"
   dateModified={modified}
   ogImage={ogImage}
   summary="Happ VPN — бесплатный клиент: подписку для него не покупают у Happ, а получают у VPN-сервиса в виде ссылки-подписки. Capybara VPN даёт первый день 10 ГБ без карты и тариф от 249 ₽."
@@ -137,6 +137,10 @@ const faqs = [
     добавления подписки. После импорта выберите локацию из 38 и включите
     соединение — подписка сама по себе туннель не включает.
   </p>
+  <figure class="not-prose my-5">
+    <img src="/screenshots/happ-desktop-paste-link.png" alt="Диалог Happ Вставить: поле для ссылки-подписки и кнопка Поехали" width="420" height="226" loading="lazy" decoding="async" class="mx-auto w-full max-w-[420px] rounded-2xl border border-line" />
+    <figcaption class="mt-2 text-center text-[12.5px] leading-relaxed text-ink-3">В ручном способе вставьте ссылку-подписку в поле Happ и нажмите «Поехали». На скриншоте учебный адрес вместо настоящей ссылки.</figcaption>
+  </figure>
   <p>
     Нужно скачать клиент под вашу систему? Ссылки на официальные источники
     собраны на странице <a href={`${b}/skachat/`}>«Скачать VPN»</a> и в

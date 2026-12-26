@@ -71,7 +71,7 @@ export const guides: Guide[] = [
     title: 'Capybara VPN в Happ',
     note: 'как добавить ссылку-подписку в клиент',
     group: 'установка',
-    related: ['/happ-podpiska/', '/skachat/', '/android/', '/ios/'],
+    related: ['/skachat/', '/android/', '/ios/', '/probny-den/'],
   },
   {
     href: '/happ-podpiska/',
