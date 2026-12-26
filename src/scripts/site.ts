@@ -459,7 +459,10 @@ if (reduced || !('IntersectionObserver' in window)) {
   }
 }
 
-/* ---------- CTA click tracking (never blocks navigation) ---------- */
+/* ---------- CTA click tracking (never blocks navigation) ----------
+   CTA hrefs are clean internal /go/browser/ and /go/telegram/ paths; the
+   static /go/ pages redirect to the partner URL. Tracking must not call
+   window.open(): pop-up blockers turn that into a blocked-popup warning. */
 document.querySelectorAll<HTMLAnchorElement>('a[data-cta]').forEach((a) => {
   a.addEventListener('click', () => {
     track('cta_click', {

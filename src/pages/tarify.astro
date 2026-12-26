@@ -99,7 +99,7 @@ const faqs = [
           <p class="mt-1.5 text-[12.5px] text-ink-3"><span data-per30-for={p.id}>{p.per30Label}</span>{p.savings > 0 && <span data-savings-for={p.id}> · экономия {p.savings} ₽</span>}</p>
           <p class="mb-4 mt-3 text-[13px] leading-relaxed text-ink-2">Безлимит · до 10 устройств · VLESS · {facts.locations} локаций</p>
           <a
-            href={site.browserUrl}
+            href={site.browserGo}
             target="_blank"
             rel="noopener noreferrer sponsored nofollow"
             class:list={['btn mt-auto w-full px-4 py-3 text-[14px]', p.featured ? 'btn-primary btn-shine' : 'btn-ghost']}

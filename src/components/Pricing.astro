@@ -88,7 +88,7 @@ const fmt = (n: number) => `${n.toLocaleString('ru-RU')} ₽`;
           </ul>
 
           <a
-            href={site.browserUrl}
+            href={site.browserGo}
             target="_blank"
             rel="noopener noreferrer sponsored nofollow"
             class:list={['btn mt-8 w-full px-6 py-3.5 text-[15px]', p.featured ? 'btn-primary btn-shine' : 'btn-ghost']}
@@ -113,7 +113,7 @@ const fmt = (n: number) => `${n.toLocaleString('ru-RU')} ₽`;
     <p class="text-[15px] text-ink-2">Начните в браузере — или откройте Capybara в Telegram.</p>
     <div class="mt-5 flex flex-col justify-center gap-3 sm:flex-row">
       <a
-        href={site.browserUrl}
+        href={site.browserGo}
         target="_blank"
         rel="noopener noreferrer sponsored nofollow"
         class="btn btn-primary px-6 py-3.5 text-[15px]"
@@ -126,7 +126,7 @@ const fmt = (n: number) => `${n.toLocaleString('ru-RU')} ₽`;
         <span class="sr-only"> — Capybara VPN</span>
       </a>
       <a
-        href={site.telegramUrl}
+        href={site.telegramGo}
         target="_blank"
         rel="noopener noreferrer sponsored nofollow"
         class="btn btn-ghost px-6 py-3.5 text-[15px]"

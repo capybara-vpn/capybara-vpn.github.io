@@ -174,6 +174,7 @@ function searchIndexPlugin() {
         const entries = [];
         for (const file of files) {
           const rel = path.relative(outDir, file).replace(/\\/g, '/');
+          if (rel.startsWith('go/')) continue; // internal CTA redirects, not content
           const url = '/' + rel.replace(/index\.html$/, '');
           try {
             const html = await readFile(file, 'utf8');
@@ -209,7 +210,8 @@ export default defineConfig({
         !page.endsWith('.txt') &&
         !page.endsWith('.md') &&
         !page.endsWith('.json') &&
-        !page.includes('/404'),
+        !page.includes('/404') &&
+        !page.includes('/go/'),
       serialize: (item) => {
         const url = item.url.endsWith('/') ? item.url : `${item.url}/`;
         const { pathname } = new URL(url);

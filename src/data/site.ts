@@ -9,6 +9,12 @@ export const TELEGRAM_URL =
 export const BROWSER_URL =
   'https://capybara.direct/partner/p1_RR66EINZM499Lk-RNN4';
 
+// Clean public CTA paths shown in href/status bar. The client script opens
+// the partner URL directly on click; these paths are also real static
+// redirect pages for no-JS, copied links and middle-click.
+export const BROWSER_GO_PATH = '/go/browser/';
+export const TELEGRAM_GO_PATH = '/go/telegram/';
+
 // Clean public contacts (without partner tracking parameters).
 export const SUPPORT_URL = 'https://t.me/capybara_support';
 export const SUPPORT_EMAIL = 'info@capybara.press';
@@ -55,6 +61,8 @@ export const site = {
   siteUrl: SITE_URL,
   telegramUrl: TELEGRAM_URL,
   browserUrl: BROWSER_URL,
+  telegramGo: TELEGRAM_GO_PATH,
+  browserGo: BROWSER_GO_PATH,
   gaId: GA_ID,
   ymId: YM_ID,
   themeColor: '#0b0e14',
