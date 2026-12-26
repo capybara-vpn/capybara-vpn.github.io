@@ -175,6 +175,10 @@ function contentHashLastmodPlugin() {
         const seen = new Set();
         let changed = false;
         const now = new Date().toISOString();
+        // One canonical day for both JSON-LD/visible date and sitemap:
+        // midnight UTC of the page's local date, so sitemap serialization
+        // cannot shift it to the previous day.
+        const dateOnly = (iso) => `${String(iso).slice(0, 10)}T00:00:00.000Z`;
 
         const walk = async (d) => {
           const result = [];
@@ -206,12 +210,12 @@ function contentHashLastmodPlugin() {
           const hash = createHash('sha1').update(normalizedMain).digest('hex');
           let date;
           if (entry && entry.hash === hash && entry.date) {
-            date = entry.date;
+            date = dateOnly(entry.date);
           } else if (!entry) {
             // First run: seed from the page's own source commit, not from shared files.
-            date = source ? lastCommitISO(source) : now;
+            date = dateOnly(source ? lastCommitISO(source) : now);
           } else {
-            date = now;
+            date = dateOnly(now);
           }
           if (!entry || entry.hash !== hash || entry.date !== date) {
             nextMap[url] = { hash, date };
