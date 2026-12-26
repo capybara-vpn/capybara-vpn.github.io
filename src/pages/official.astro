@@ -1,6 +1,6 @@
 ---
 import GuideLayout from '../layouts/GuideLayout.astro';
-import { site, plans, facts } from '../data/site';
+import { site, plans, facts, SUPPORT_URL } from '../data/site';
 import { b } from '../lib/url';
 import { lastModifiedDate } from '../lib/dates';
 
@@ -91,7 +91,7 @@ const faqs = [
       <tr><td>Пробный период</td><td>первый день бесплатно, 10 ГБ</td></tr>
       <tr><td>Оплата</td><td>карты, СБП и другие провайдеры</td></tr>
       <tr><td>Платформы</td><td>iOS, Android, Windows, macOS, Linux, TV, роутеры</td></tr>
-      <tr><td>Поддержка</td><td>Telegram, живые люди</td></tr>
+      <tr><td>Поддержка</td><td>Telegram, живые люди — <a href={SUPPORT_URL} target="_blank" rel="noopener noreferrer">написать в поддержку</a></td></tr>
     </tbody>
   </table>
   <p>
@@ -121,7 +121,7 @@ const faqs = [
       браузерную версию. Никаких промежуточных сайтов и «помощников с оплатой».
     </li>
     <li>
-      <strong>Поддержка отвечает в том же Telegram.</strong> Если вас
+      <strong><a href={SUPPORT_URL} target="_blank" rel="noopener noreferrer">Поддержка</a> отвечает в том же Telegram.</strong> Если вас
       переводят в сторонний чат или на сторонний сайт «помощь с оплатой» —
       это не поддержка сервиса.
     </li>
@@ -138,7 +138,7 @@ const faqs = [
     <li><strong>Этот сайт</strong> — тарифы, инструкции, факты о сервисе.</li>
     <li><strong>Браузерная версия</strong> — основной вход: подключение, оплата, управление подпиской и локациями.</li>
     <li><strong>Telegram-бот</strong> — то же самое, если мессенджер уже открывается.</li>
-    <li><strong>Поддержка</strong> — живой человек в Telegram, отвечает по конкретной ситуации.</li>
+    <li><strong><a href={SUPPORT_URL} target="_blank" rel="noopener noreferrer">Поддержка</a></strong> — живой человек в Telegram, отвечает по конкретной ситуации.</li>
   </ul>
 
   <h2>Тарифы</h2>
