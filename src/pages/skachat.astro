@@ -96,10 +96,53 @@ const faqs = [
   <p>
     Соединение держит отдельная программа на устройстве — VPN-клиент. В примерах на этом
     сайте используем <strong><a href={`${b}/happ/`}>Happ</a></strong>: он добавляет подписку
-    по ссылке. Все официальные ссылки загрузки по платформам собраны на странице Happ —
-    берите клиент только оттуда или с официального сайта разработчика, не со случайных
-    сайтов: установщик получит доступ к вашему трафику.
+    по ссылке. Ниже — прямые ссылки на официальные источники Happ; берите клиент только
+    оттуда, не со случайных сайтов: установщик получит доступ к вашему трафику.
   </p>
+  <div
+    class="table-scroll"
+    role="region"
+    aria-label="Где скачать клиент Happ по платформам"
+    tabindex="0"
+  >
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Платформа</th>
+          <th scope="col">Основной источник</th>
+          <th scope="col">Что скачивается</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>iOS (iPhone, iPad)</td>
+          <td><a href="https://apps.apple.com/ru/app/happ-lite/id6799917773" target="_blank" rel="noopener">App Store</a></td>
+          <td>Приложение Happ для iPhone и iPad</td>
+        </tr>
+        <tr>
+          <td>Android</td>
+          <td><a href="https://play.google.com/store/apps/details?id=com.happproxy" target="_blank" rel="noopener">Google Play</a></td>
+          <td>Приложение Happ для Android</td>
+        </tr>
+        <tr>
+          <td>Windows</td>
+          <td><a href="https://github.com/Happ-proxy/happ-desktop/releases/latest/download/setup-Happ.x64.exe" target="_blank" rel="noopener">GitHub, x64 .exe</a></td>
+          <td>Настольная сборка Happ для Windows</td>
+        </tr>
+        <tr>
+          <td>macOS</td>
+          <td><a href="https://github.com/Happ-proxy/happ-desktop/releases/latest/download/Happ.macOS.universal.dmg" target="_blank" rel="noopener">GitHub, universal .dmg</a></td>
+          <td>Настольная сборка Happ для Apple silicon и Intel</td>
+        </tr>
+        <tr>
+          <td>Linux</td>
+          <td><a href="https://github.com/Happ-proxy/happ-desktop/releases/latest/download/Happ.linux.x64.deb" target="_blank" rel="noopener">GitHub, x64 .deb</a></td>
+          <td>Настольная сборка Happ для Linux</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="table-hint">Другие архитектуры, APK, TestFlight, .rpm, Arch и зеркала — в <a href={`${b}/happ/#downloads`}>полной таблице на странице Happ</a>.</p>
 
   <h2>Шаг 2. Заберите бесплатный день</h2>
   <p>

@@ -1,5 +1,6 @@
 ---
 import { site } from '../data/site';
+import { withBase } from '../lib/url';
 import Icon from './Icon.astro';
 
 const steps = [
@@ -63,6 +64,10 @@ const steps = [
           <span class="sr-only"> — Capybara VPN</span>
         </a>
       </div>
+      <p class="mt-4 text-[13.5px] text-ink-3">
+        Нужно скачать клиент под вашу систему?
+        <a href={withBase('/skachat/')} class="font-medium text-brand transition-colors hover:text-ink">Скачать под вашу систему →</a>
+      </p>
     </div>
 
     <div class="relative">

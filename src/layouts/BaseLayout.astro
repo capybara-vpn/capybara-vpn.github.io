@@ -74,29 +74,11 @@ const priceValidUntil = new Date(Date.now() + 365 * 24 * 60 * 60 * 1000)
   .toISOString()
   .slice(0, 10);
 
-// Merchant-listing enrichment for Offer snippets (GSC: missing validFrom,
-// shippingDetails, hasMerchantReturnPolicy). The subscription is a digital
-// service delivered instantly, and the stated refund rule (see /refund/) is
-// "before actual use" — a finite window that closes once traffic flows.
+// Offer date range: validFrom + priceValidUntil. Shipping/return policy
+// fields are intentionally omitted — the service is digital and the refund
+// rule (/refund/: before actual use) does not map to Google's return enum;
+// omitting them keeps the markup honest (non-critical GSC recommendation).
 const offerValidFrom = new Date().toISOString().replace(/\.\d{3}Z$/, 'Z');
-const offerShippingDetails = {
-  '@type': 'OfferShippingDetails',
-  shippingType: 'https://schema.org/DeliveryModeOwnFleet',
-  shippingRate: { '@type': 'MonetaryAmount', value: 0, currency: 'RUB' },
-  shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'RU' },
-  deliveryTime: {
-    '@type': 'ShippingDeliveryTime',
-    handlingTime: { '@type': 'QuantitativeValue', minValue: 0, maxValue: 0, unitCode: 'DAY' },
-    transitTime: { '@type': 'QuantitativeValue', minValue: 0, maxValue: 0, unitCode: 'DAY' },
-  },
-};
-const offerReturnPolicy = {
-  '@type': 'MerchantReturnPolicy',
-  applicableCountry: 'RU',
-  returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
-  merchantReturnDays: 0,
-  returnFees: 'https://schema.org/FreeReturn',
-};
 
 const jsonLdAll = [
   {
@@ -160,8 +142,6 @@ const jsonLdAll = [
               priceCurrency: 'RUB',
               priceValidUntil,
               validFrom: offerValidFrom,
-              shippingDetails: offerShippingDetails,
-              hasMerchantReturnPolicy: offerReturnPolicy,
               availability: 'https://schema.org/InStock',
               // Purchase happens off-site, but the markup keeps pointing at
               // this domain's own pricing page — external partner links are
@@ -207,8 +187,6 @@ const jsonLdAll = [
           priceCurrency: 'RUB',
           priceValidUntil,
           validFrom: offerValidFrom,
-          shippingDetails: offerShippingDetails,
-          hasMerchantReturnPolicy: offerReturnPolicy,
           availability: 'https://schema.org/InStock',
           itemCondition: 'https://schema.org/NewCondition',
           url: `${site.siteUrl}/tarify/`,
