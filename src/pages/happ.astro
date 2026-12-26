@@ -4,9 +4,9 @@ import { site } from '../data/site';
 import { b } from '../lib/url';
 import { lastModifiedDate } from '../lib/dates';
 
-const title = 'Скачать Happ VPN (хапп): ссылка-подписка Capybara за 5 минут';
+const title = 'Happ VPN (хапп): официальный сайт и как скачать — подписка за 5 минут';
 const description =
-  'Happ (хапп) VPN: где скачать на Android, iOS и ПК — и как добавить ссылку-подписку Capybara за 5 минут. Пробный день 10 ГБ без карты.';
+  'Happ VPN (хапп): официальный сайт, где скачать на Android, iOS и ПК, и как добавить подписку Capybara за 5 минут. Пробный день 10 ГБ без карты.';
 const ogImage = '/og/happ.jpg';
 
 const canonicalPath = '/happ/';
@@ -177,4 +177,20 @@ const faqs = [
     672 ₽ за 90, 1 195 ₽ за 180 и 2 092 ₽ за 360, трафик безлимитный, а начать можно с бесплатного дня.
     Подробнее — на странице <a href={`${b}/tarify/`}>«Тарифы подробно»</a>.
   </blockquote>
+
+  <h2>Официальный сайт Happ и как отличить копии</h2>
+  <p>
+    Официальный сайт Happ — <a href="https://happ.info/" target="_blank" rel="noopener">happ.info</a>;
+    адрес <strong>happ.su</strong> перенаправляет на него. Документация разработчика —
+    <strong>docs.happ.info</strong>, настольные и мобильные сборки — в проектах
+    Happ-proxy на GitHub. Только оттуда безопасно скачивать клиент.
+  </p>
+  <p>
+    Сайты с похожими названиями — <strong>happ-plus.pro</strong>, <strong>happ.rest</strong>,
+    <strong>happ.cfd</strong> и подобные — не официальный сайт Happ. Они могут продавать
+    «готовые ключи», «подписку Happ» или подменять установщик: не скачивайте там клиент
+    и не вводите свою ссылку-подписку. У самого Happ подписок нет — её выдаёт
+    VPN-сервис, и в нашем случае это
+    <a href={`${b}/happ-podpiska/`}>подписка Capybara VPN для Happ</a>.
+  </p>
 </GuideLayout>

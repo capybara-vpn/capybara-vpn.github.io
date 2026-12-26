@@ -59,8 +59,12 @@
     "hash": "39f67c66a43e9bbf58c894fa8eab5c4df1cb36bd",
     "date": "2026-12-26T00:00:00.000Z"
   },
+  "/happ-podpiska/": {
+    "hash": "ee7098509f358b395fe5aedfdac8a04fba2a0b5c",
+    "date": "2026-12-26T00:00:00.000Z"
+  },
   "/happ/": {
-    "hash": "dbea67622f8f3b9f9a18414d67f205fdc4936e3f",
+    "hash": "2babd70a0fdf48cfd19881f0909a82f4e8a4ff44",
     "date": "2026-12-26T00:00:00.000Z"
   },
   "/ios/": {
@@ -128,7 +132,7 @@
     "date": "2026-12-26T00:00:00.000Z"
   },
   "/skachat/": {
-    "hash": "95928ecd3616791c1adf4cc04d083762b41c3956",
+    "hash": "e9896d8125ca841c158c22a06cb0648fe4d4cf81",
     "date": "2026-12-26T00:00:00.000Z"
   },
   "/sravnenie/": {

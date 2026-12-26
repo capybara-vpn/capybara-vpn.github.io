@@ -90,6 +90,7 @@ const LLMS_PAGES = [
   ['kak-vklyuchit-vpn-na-telefone/index.html', 'VPN на телефоне'],
   ['vpn-dlya-windows-11/index.html', 'VPN на Windows 11'],
   ['happ/index.html', 'Capybara VPN в Happ'],
+  ['happ-podpiska/index.html', 'Happ VPN: подписка и ключ'],
   ['skachat/index.html', 'Скачать VPN'],
   ['vpn-dlya-telegram/index.html', 'VPN для Telegram'],
   ['capybara-vs-amnezia/index.html', 'Capybara vs Amnezia'],

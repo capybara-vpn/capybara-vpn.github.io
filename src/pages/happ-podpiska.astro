@@ -1,0 +1,151 @@
+---
+import GuideLayout from '../layouts/GuideLayout.astro';
+import { site, entryPlanPrice } from '../data/site';
+import { b } from '../lib/url';
+import { lastModifiedDate } from '../lib/dates';
+
+const title = 'Happ VPN: подписка, ключ и цена — как получить доступ';
+const description =
+  'Happ VPN — бесплатный клиент, а подписку продаёт сервис. Ключ для Happ — это ссылка-подписка: у Capybara VPN первый день 10 ГБ бесплатно, тариф от 249 ₽.';
+const ogImage = '/og/happ-podpiska.jpg';
+
+const canonicalPath = '/happ-podpiska/';
+const modified = lastModifiedDate(canonicalPath);
+
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description: description,
+  inLanguage: 'ru',
+  publisher: { '@type': 'Organization', name: 'Capybara VPN', url: site.siteUrl,
+    logo: { '@type': 'ImageObject', url: `${site.siteUrl}/logo-320.png` } },
+  author: { '@type': 'Organization', name: 'Capybara VPN', url: site.siteUrl },
+  image: `${site.siteUrl}${ogImage}`,
+  mainEntityOfPage: `${site.siteUrl}/happ-podpiska/`,
+  datePublished: '2026-12-27',
+  dateModified: modified,
+};
+const breadcrumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Главная', item: `${site.siteUrl}/` },
+    { '@type': 'ListItem', position: 2, name: 'Happ VPN: подписка и ключ', item: `${site.siteUrl}/happ-podpiska/` },
+  ],
+};
+
+const faqs = [
+  {
+    q: 'Happ VPN бесплатный?',
+    a: 'Сам клиент Happ бесплатный: его можно скачать с официального сайта happ.info. Платной может быть только подписка — ссылка с серверами, которую вы добавляете в Happ. У Capybara VPN первый день бесплатный: 10 ГБ без привязки карты.',
+  },
+  {
+    q: 'Где взять ключ для Happ?',
+    a: 'Ключ для Happ — это не отдельный файл, а ссылка-подписка, которую выдаёт VPN-сервис после регистрации или оплаты. У Capybara VPN её выдают сразу после регистрации: первый день — 10 ГБ бесплатно, карта не нужна.',
+  },
+  {
+    q: 'Сколько стоит подписка Happ?',
+    a: `Happ не продаёт подписки. У Capybara VPN подписка стоит от ${entryPlanPrice} ₽ за 30 дней; есть тарифы на 90, 180 и 360 дней со скидкой, трафик безлимитный на всех. Точные цены — в разделе «Тарифы».`,
+  },
+  {
+    q: 'Ключ и подписка — это одно и то же?',
+    a: 'В Happ обычно добавляют именно ссылку-подписку целиком. Её часто называют ключом или ключом доступа, но отдельный конфиг или набор серверов вручную вводить не нужно: ссылка обновляет список локаций сама.',
+  },
+  {
+    q: 'Можно ли купить Happ VPN?',
+    a: 'Покупать сам клиент не нужно — он бесплатный. Платят за доступ к серверам, то есть за подписку сервиса. Capybara VPN даёт ссылку-подписку для Happ: тариф от 249 ₽ за 30 дней, первый день — 10 ГБ без карты.',
+  },
+  {
+    q: 'Подойдёт ли ссылка Capybara VPN для Happ?',
+    a: 'Да. Ссылка-подписка Capybara VPN добавляется в Happ кнопкой «Добавить подписку» на странице установки или вручную — через «Вставить» в Happ. Пошаговая инструкция со скриншотами — в гайде по Happ.',
+  },
+];
+---
+
+<GuideLayout
+  title={title}
+  description={description}
+  canonicalPath={canonicalPath}
+  crumbName="Happ VPN: подписка и ключ"
+  eyebrow="Гид · Подписка Happ"
+  heading="Happ VPN: подписка, ключ и цена"
+  lead="Happ — бесплатный клиент, а не VPN-сервис. Рассказываем, что называют ключом для Happ, откуда берётся подписка и сколько она стоит."
+  guidePath="/happ-podpiska/"
+  articleLd={articleLd}
+  breadcrumbLd={breadcrumbLd}
+  articleSection="Инструкции"
+  datePublished="2026-12-27"
+  dateModified={modified}
+  ogImage={ogImage}
+  summary="Happ VPN — бесплатный клиент: подписку для него не покупают у Happ, а получают у VPN-сервиса в виде ссылки-подписки. Capybara VPN даёт первый день 10 ГБ без карты и тариф от 249 ₽."
+  faqs={faqs}
+>
+  <h2>Happ VPN — это клиент, а не сервис</h2>
+  <p>
+    Happ — программа для iOS, Android, Windows, macOS и Linux, которая держит
+    VPN-соединение. Своих серверов и подписок у Happ нет: чтобы клиент заработал,
+    в него добавляют <strong>ссылку-подписку</strong> от VPN-сервиса. Поэтому на вопрос
+    «сколько стоит Happ VPN» правильный ответ — сам клиент бесплатный, платят за
+    подписку сервису.
+  </p>
+  <p>
+    Если нужен готовый сервис с подпиской для Happ, это
+    <a href={`${b}/`}>Capybara VPN</a>: одна ссылка-подписка, протокол VLESS,
+    38 локаций и безлимитный трафик, а начать можно с бесплатного дня.
+  </p>
+
+  <h2>Ключ для Happ — это ссылка-подписка</h2>
+  <p>
+    В обиходе подписку для Happ часто называют «ключом» или «ключами»: так
+    говорят про ссылку, которую вставляют в клиент. Отдельный файл конфигурации
+    для этого не нужен — ссылка-подписка уже содержит все серверы и обновляет
+    их автоматически. Не берите «бесплатные ключи» со случайных сайтов: тот, кто
+    выдаёт ключ, технически видит ваш трафик.
+  </p>
+  <p>
+    Как получить ссылку в Capybara VPN: откройте
+    <a href={`${b}/probny-den/`}>бесплатный день</a> в браузере, зарегистрируйтесь
+    и активируйте пробную подписку — <strong>10 ГБ на первый день, карта не
+    нужна</strong>. Сервис сразу выдаст ссылку-подписку для Happ.
+  </p>
+  <div class="not-prose my-5 flex flex-wrap justify-center gap-3">
+    <a href={site.browserGo} target="_blank" rel="noopener noreferrer sponsored nofollow" class="btn btn-primary px-6 py-3 text-[15px]" data-cta data-placement="guide" data-destination="browser">Попробовать бесплатно</a>
+    <a href={site.telegramGo} target="_blank" rel="noopener noreferrer sponsored nofollow" class="btn btn-ghost px-6 py-3 text-[15px]" data-cta data-placement="guide" data-destination="telegram">Открыть в Telegram</a>
+  </div>
+
+  <h2>Сколько стоит подписка для Happ</h2>
+  <p>
+    У Happ нет своего прайса — цена зависит от сервиса, чью подписку вы
+    добавляете. У Capybara VPN тарифы такие: <strong>249 ₽ за 30 дней</strong>,
+    672 ₽ за 90 дней, 1 195 ₽ за 180 дней и 2 092 ₽ за 360 дней. Трафик
+    безлимитный на всех тарифах, базово одно устройство, дополнительные слоты
+    докупаются до 10. Актуальные условия — на странице
+    <a href={`${b}/tarify/`}>«Тарифы подробно»</a>.
+  </p>
+  <p>
+    Если хотите сравнить с тем, что уже установлено, начните с
+    <a href={`${b}/happ/`}>инструкции по Happ</a>: там таблица всех официальных
+    сборок и порядок добавления подписки.
+  </p>
+
+  <h2>Как добавить ключ или подписку в Happ</h2>
+  <p>
+    <strong>Быстрый способ:</strong> на странице установки сервиса нажмите
+    «Добавить подписку» — Happ откроется сам, и ссылка добавится. <strong>Вручную:</strong>
+    скопируйте ссылку из сервиса, откройте Happ и вставьте её целиком в поле
+    добавления подписки. После импорта выберите локацию из 38 и включите
+    соединение — подписка сама по себе туннель не включает.
+  </p>
+  <p>
+    Нужно скачать клиент под вашу систему? Ссылки на официальные источники
+    собраны на странице <a href={`${b}/skachat/`}>«Скачать VPN»</a> и в
+    <a href={`${b}/happ/#downloads`}>полной таблице Happ</a>.
+  </p>
+  <p>
+    Официальный сайт Happ — <a href="https://happ.info/" target="_blank" rel="noopener">happ.info</a>,
+    справка — docs.happ.info, сборки — в репозитории Happ-proxy на GitHub. Если
+    видите сайт с похожим названием, который продаёт «Happ VPN» или «ключи Happ»,
+    это не официальный ресурс клиента.
+  </p>
+</GuideLayout>
