@@ -14,7 +14,7 @@ export const BROWSER_URL =
 // redirect pages for no-JS, copied links and middle-click.
 // Public, restricted tunnel: the Cloudflare Worker accepts only the
 // current BROWSER_URL host, so this link opens just the service site.
-export const TUNNEL_SUBSCRIPTION_URL = 'https://tunnel.capybaravpn.xyz/22f7768ac659f6ca5c23dfbf7a7e1ec0';
+export const TUNNEL_SUBSCRIPTION_URL = 'https://tunnel.capybaravpn.xyz/ffd393f46ce7d2a9600dd037e6841dc1';
 
 export const BROWSER_GO_PATH = '/go/browser/';
 export const TELEGRAM_GO_PATH = '/go/telegram/';
