@@ -74,11 +74,14 @@ try {
         <div>
           <span class="chip chip-warn">Без VPN не открывается</span>
           <h1 class="display mt-5 text-2xl leading-tight sm:text-[2rem]">Основной сайт сейчас в реестре Роскомнадзора</h1>
+          <div class="tip" role="note">
+            <strong>Уже сидите с другим VPN?</strong> Этот шаг можно пропустить — просто нажмите «Открыть сайт».
+          </div>
           <p class="lead mt-4">
-            Это значит, что у большинства российских провайдеров <strong class="text-[var(--ink)]">{targetHost}</strong> не открывается напрямую.
+            Это значит, что у большинства российских провайдеров сайт не открывается напрямую.
           </p>
           <p class="lead mt-3">
-            <strong class="text-[var(--ink)]">Мы предоставляем бесплатный сервер только для входа на сайт.</strong>
+            <strong class="text-[var(--ink)]">Мы предоставляем бесплатный сервер для входа на сайт.</strong>
             Добавьте подписку в Happ по ссылке ниже — и сайт откроется через наш сервер.
           </p>
           <ol class="steps">
@@ -134,6 +137,16 @@ try {
       background: var(--amber-soft);
       border-color: transparent;
     }
+    .tip {
+      margin: 16px 0 0;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--amber-soft);
+      color: var(--ink-2);
+      font-size: 14px;
+      text-align: left;
+    }
+    .tip strong { color: var(--amber-ink); }
     .btn-open-site {
       background: linear-gradient(135deg, color-mix(in oklab, var(--amber) 82%, white), var(--amber));
       color: #241a08;
