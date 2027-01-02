@@ -1,39 +1,279 @@
 ---
-import { BROWSER_URL } from '../../data/site';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import Consent from '../../components/Consent.astro';
+import Logo from '../../components/Logo.astro';
+import { BROWSER_URL, TUNNEL_SUBSCRIPTION_URL } from '../../data/site';
+import { withBase } from '../../lib/url';
 
 const target = BROWSER_URL;
+const targetUrl = new URL(target);
+const targetOrigin = targetUrl.origin;
+const targetHost = targetUrl.hostname;
+const homePath = withBase('/');
+const tunnelLink = TUNNEL_SUBSCRIPTION_URL;
+const happAddUrl = `happ://add/${encodeURIComponent(tunnelLink)}`;
+const installPath = withBase('/skachat/');
+
+// Registry status is resolved at build time: the Cheburcheck API sends no
+// CORS headers, so a browser fetch from this origin would always fail.
+let registryBlocked = false;
+try {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 5000);
+  const res = await fetch(
+    `https://cheburcheck.ru/api/v1/check?target=${encodeURIComponent(targetHost)}`,
+    { headers: { accept: 'application/json' }, signal: controller.signal },
+  );
+  clearTimeout(timer);
+  if (res.ok) {
+    const data = (await res.json()) as { blocked?: unknown };
+    registryBlocked = data.blocked === true;
+  }
+} catch {
+  registryBlocked = false;
+}
 ---
-<!doctype html>
-<html lang="ru">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="noindex, nofollow" />
-    <meta http-equiv="refresh" content={`0;url=${target}`} />
-    <title>Переход в браузерную версию — Capybara VPN</title>
-    <style>
-      :root { color-scheme: dark; }
-      body {
-        margin: 0;
-        min-height: 100vh;
-        display: grid;
-        place-items: center;
-        background: #0c1512;
-        color: #eaf2ee;
-        font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
-        text-align: center;
-        padding: 24px;
+
+<BaseLayout
+  title="Доступ к сайту Capybara VPN"
+  description="Проверка доступности браузерной версии Capybara VPN. Если основной сайт заблокирован у вашего провайдера — бесплатный сервер для входа на сайт."
+  canonicalPath="/go/browser/"
+  noindex
+  showFaq={false}
+>
+  <Header />
+  <main id="main" tabindex="-1" class="relative mx-auto flex min-h-dvh w-full max-w-5xl flex-col items-center justify-center px-4 pb-10 pt-32 sm:px-6">
+    <div class="pointer-events-none absolute inset-x-0 top-0 h-[420px]" aria-hidden="true">
+      <div class="ambient left-1/2 top-[-160px] h-[380px] w-[min(680px,100vw)] -translate-x-1/2" style="background: var(--glow)"></div>
+    </div>
+
+    <Logo class="relative mb-5 h-14 w-14 rounded-full object-cover shadow-[0_24px_70px_-22px_rgba(96,161,163,0.4)] ring-1 ring-line-strong" alt="Капибара — маскот Capybara VPN" large eager />
+
+    <section id="checking" role="status" aria-live="polite" class="card reveal relative w-full max-w-xl p-7 text-center sm:p-9" hidden={registryBlocked}>
+      <span class="chip">Вход в сервис</span>
+      <h1 class="display mt-5 text-2xl leading-tight sm:text-[2rem]">Проверяем, открывается ли сайт</h1>
+      <div class="spinner" aria-hidden="true"></div>
+      <p class="lead mt-4">
+        Сайт сервиса — <strong class="text-[var(--ink)]">{targetHost}</strong>. Он может быть недоступен у части
+        провайдеров: если у вас открывается, перекинем дальше автоматически.
+      </p>
+      <noscript>
+        <p class="lead mt-2">Включите JavaScript, чтобы проверить доступность автоматически, или воспользуйтесь кнопкой ниже.</p>
+      </noscript>
+      <div class="mt-6">
+        <button class="btn btn-ghost px-6 py-3 text-[15px]" type="button" data-open-target>
+          Перейти на сайт вручную
+        </button>
+      </div>
+    </section>
+
+    <section id="blocked" class="card reveal relative w-full p-6 sm:p-9" hidden={!registryBlocked}>
+      <div class="grid items-start gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10">
+        <div>
+          <span class="chip chip-warn">Без VPN не открывается</span>
+          <h1 class="display mt-5 text-2xl leading-tight sm:text-[2rem]">Основной сайт сейчас в реестре Роскомнадзора</h1>
+          <p class="lead mt-4">
+            Это значит, что у большинства российских провайдеров <strong class="text-[var(--ink)]">{targetHost}</strong> не открывается напрямую.
+          </p>
+          <p class="lead mt-3">
+            <strong class="text-[var(--ink)]">Мы предоставляем бесплатный сервер только для входа на сайт.</strong>
+            Добавьте подписку в Happ по ссылке ниже — и сайт откроется через наш сервер.
+          </p>
+          <ol class="steps">
+            <li><b>1</b> Скопируйте ссылку подписки или нажмите «Добавить подписку в Happ».</li>
+            <li><b>2</b> Подписка сама отправит через сервер только сайт Capybara VPN, остальной трафик пойдёт напрямую, без VPN.</li>
+            <li><b>3</b> Включите сервер «Доступ к сайту» и снова откройте сайт сервиса.</li>
+          </ol>
+        </div>
+
+        <div>
+          <label class="field-label" for="happ-link">Ссылка подписки для Happ</label>
+          <input class="field w-full" id="happ-link" type="text" readonly value={tunnelLink} aria-describedby="happ-note" />
+
+          <a class="btn btn-primary mt-4 w-full justify-center px-6 py-3.5 text-[15px]" href={happAddUrl} id="happ-add-btn">
+            Добавить подписку в Happ
+          </a>
+          <button class="btn btn-ghost mt-3 w-full justify-center px-6 py-3 text-[14px]" id="happ-copy-btn" type="button">
+            Скопировать ссылку подписки
+          </button>
+          <p class="micro">Если Happ не установлен, откроется страница установки. Или скопируйте ссылку выше и вставьте её в Happ вручную.</p>
+
+          <div class="mt-6 flex w-full flex-col gap-3 sm:flex-row">
+            <button class="btn btn-open-site flex-1 justify-center whitespace-nowrap px-4 py-3.5 text-[15px]" type="button" data-open-target>
+              Открыть сайт
+            </button>
+            <a class="btn btn-ghost flex-1 justify-center whitespace-nowrap px-4 py-3.5 text-[15px]" href={homePath}>На главную</a>
+          </div>
+
+          <p class="micro" id="happ-note">Ссылка бесплатная и работает только для входа на сайт сервиса: другой трафик через этот сервер не идёт.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+  <Consent />
+
+  <style>
+    .spinner {
+      width: 30px;
+      height: 30px;
+      margin: 22px auto 0;
+      border-radius: 50%;
+      border: 3px solid var(--brand-soft);
+      border-top-color: var(--brand);
+      animation: go-spin 0.9s linear infinite;
+    }
+    @keyframes go-spin { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) {
+      .spinner { animation: none; }
+    }
+    .chip-warn {
+      color: var(--amber-ink);
+      background: var(--amber-soft);
+      border-color: transparent;
+    }
+    .btn-open-site {
+      background: linear-gradient(135deg, color-mix(in oklab, var(--amber) 82%, white), var(--amber));
+      color: #241a08;
+      border: 1px solid transparent;
+      box-shadow:
+        inset 0 1px 0 color-mix(in oklab, white 45%, transparent),
+        0 12px 30px -12px color-mix(in oklab, var(--amber) 75%, transparent);
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease,
+        background 0.28s ease, filter 0.2s ease;
+    }
+    .btn-open-site:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+      box-shadow:
+        inset 0 1px 0 color-mix(in oklab, white 50%, transparent),
+        0 16px 36px -12px color-mix(in oklab, var(--amber) 85%, transparent);
+    }
+    .field-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin: 0 0 8px;
+      color: var(--ink);
+    }
+    .field {
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface-2);
+      color: var(--ink-2);
+      font: inherit;
+      font-size: 14px;
+    }
+    .field:focus-visible {
+      outline: 2px solid var(--brand-ring);
+      outline-offset: 3px;
+    }
+    .steps {
+      margin: 18px 0 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      color: var(--ink-2);
+      font-size: 14px;
+      text-align: left;
+    }
+    .steps li { display: flex; gap: 10px; align-items: baseline; }
+    .steps b {
+      color: var(--brand);
+      font-family: var(--font-display);
+      font-size: 12px;
+      flex: none;
+    }
+    .micro { font-size: 13px; color: var(--ink-3); margin-top: 12px; }
+  </style>
+
+  <script is:inline define:vars={{ target, targetOrigin, registryBlocked, installPath }}>
+    (() => {
+      const linkInput = document.getElementById('happ-link');
+      if (linkInput) {
+        document.querySelectorAll('#copy-btn, #happ-copy-btn').forEach((copyBtn) => {
+          copyBtn.addEventListener('click', async () => {
+            const old = copyBtn.textContent;
+            try {
+              await navigator.clipboard.writeText(linkInput.value);
+              copyBtn.textContent = 'Ссылка скопирована! Вставьте её в Happ';
+            } catch {
+              linkInput.select();
+              copyBtn.textContent = 'Выделено — Ctrl+C';
+            }
+            setTimeout(() => { copyBtn.textContent = old; }, 3000);
+          });
+        });
       }
-      a { color: #64d7a4; }
-    </style>
-  </head>
-  <body>
-    <main>
-      <p>Открываем браузерную версию Capybara VPN…</p>
-      <p><a href={target} rel="noopener noreferrer sponsored nofollow">Перейти сейчас</a></p>
-    </main>
-    <script is:inline define:vars={{ target }}>
-      window.location.replace(target);
-    </script>
-  </body>
-</html>
+
+      const addBtn = document.getElementById('happ-add-btn');
+      if (addBtn) {
+        let fallbackTimer = null;
+        const cancelFallback = () => {
+          if (fallbackTimer) {
+            clearTimeout(fallbackTimer);
+            fallbackTimer = null;
+          }
+        };
+        addBtn.addEventListener('click', () => {
+          const start = Date.now();
+          cancelFallback();
+          fallbackTimer = setTimeout(() => {
+            if (!document.hidden && Date.now() - start < 2500) {
+              window.location.href = installPath;
+            }
+          }, 1800);
+        });
+        document.addEventListener('visibilitychange', () => {
+          if (document.hidden) cancelFallback();
+        });
+        window.addEventListener('pagehide', cancelFallback);
+      }
+
+      document.querySelectorAll('[data-open-target]').forEach((el) => {
+        el.addEventListener('click', () => {
+          window.location.href = target;
+        });
+      });
+
+      if (registryBlocked) return;
+      const checking = document.getElementById('checking');
+      const blocked = document.getElementById('blocked');
+      let done = false;
+
+      const showBlocked = () => {
+        if (done || !checking || !blocked) return;
+        done = true;
+        checking.hidden = true;
+        blocked.hidden = false;
+      };
+
+      const go = () => {
+        if (done) return;
+        done = true;
+        window.location.replace(target);
+      };
+
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 4000);
+      fetch(targetOrigin + '/', {
+        mode: 'no-cors',
+        cache: 'no-store',
+        credentials: 'omit',
+        signal: controller.signal,
+      })
+        .then(() => {
+          clearTimeout(timer);
+          go();
+        })
+        .catch(() => {
+          clearTimeout(timer);
+          showBlocked();
+        });
+    })();
+  </script>
+</BaseLayout>

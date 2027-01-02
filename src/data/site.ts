@@ -12,6 +12,10 @@ export const BROWSER_URL =
 // Clean public CTA paths shown in href/status bar. The client script opens
 // the partner URL directly on click; these paths are also real static
 // redirect pages for no-JS, copied links and middle-click.
+// Public, restricted tunnel: the Cloudflare Worker accepts only the
+// current BROWSER_URL host, so this link opens just the service site.
+export const TUNNEL_SUBSCRIPTION_URL = 'https://tunnel.capybaravpn.xyz/22f7768ac659f6ca5c23dfbf7a7e1ec0';
+
 export const BROWSER_GO_PATH = '/go/browser/';
 export const TELEGRAM_GO_PATH = '/go/telegram/';
 
